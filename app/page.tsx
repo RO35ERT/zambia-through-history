@@ -21,23 +21,14 @@ export default function Home() {
 
   return (
     <>
-      <section className="mb-10 max-w-2xl">
-        <p className="catalog-ref">Finding aid</p>
-        <h1 className="mt-1 font-serif text-3xl font-bold md:text-4xl">Zambia, from prehistory to 2025</h1>
-        <p className="mt-3 text-lg italic text-[var(--ink-soft)]">Follow the timeline and select any entry to open its record. Entries marked draft are not yet verified.</p>
-      </section>
-
-      <p className="catalog-ref mb-2">Scroll sideways &rarr; each vertical line is a year; select its card to open the record</p>
       <div className="zth-h" tabIndex={0} role="region" aria-label="Timeline, scrolls horizontally">
         <ol className="zth-h-list">
           {items.map((it, n) => (
-            <li key={`${it.kind}-${it.href}`} className="zth-col" style={{ paddingTop: `${(n % 4) * 5.5}rem` }}>
-              <Link href={it.href} className="zth-flag no-underline">
-                <span className="catalog-ref">{it.kind}</span>
-                <span className="mt-0.5 block font-serif text-base font-bold leading-tight">{it.title}</span>
-                <span className="mt-1 block text-xs text-[var(--ink-soft)]">{it.text}</span>
-              </Link>
+            <li key={`${it.kind}-${it.href}`} className="zth-col" style={{ minHeight: `${4 + (n % 4) * 4.5}rem` }}>
               <span className="zth-year mono">{it.year}</span>
+              <Link href={it.href} className="zth-flag no-underline" title={it.text}>
+                <span className="font-serif text-base font-bold leading-tight">{it.title}</span>
+              </Link>
             </li>
           ))}
         </ol>

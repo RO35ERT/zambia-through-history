@@ -72,13 +72,12 @@ a.index-card:hover { transform: translate(-1px, -1px); box-shadow: 3px 4px 0 rgb
 .prose-zth td, .prose-zth th { border: 1px solid var(--rule); padding: .25rem .5rem; }
 table th { font-family: "Courier New", monospace; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; }
 
-/* Landing page: many vertical year-lines along a horizontal axis, each with a triangle flag */
-.zth-h { overflow-x: auto; padding: 0 1rem 3rem; border: 1px solid var(--rule); background: rgba(245, 237, 216, .5); scroll-snap-type: x proximity; }
-.zth-h-list { display: flex; align-items: flex-end; width: max-content; min-height: 25rem; border-bottom: 3px solid var(--ink); padding-top: 1.5rem; }
-.zth-col { position: relative; flex: 0 0 15rem; box-sizing: border-box; margin-left: 1rem; border-left: 2px solid var(--ink); padding-bottom: 1.2rem; scroll-snap-align: start; }
-.zth-col::after { content: ""; position: absolute; left: -7px; bottom: -8px; width: 12px; height: 12px; background: var(--rust); border-radius: 50%; border: 2px solid var(--paper-light); }
-.zth-year { position: absolute; left: -1.5rem; top: 100%; margin-top: .6rem; width: 5rem; text-align: center; font-weight: 700; font-size: .85rem; }
-.zth-flag { position: relative; display: block; width: 13.5rem; margin-left: 0; padding: .5rem .7rem; color: inherit; background: var(--paper-light); border: 1px solid var(--rule); border-left: 0; box-shadow: 2px 3px 0 rgba(60, 40, 10, .18); }
-.zth-flag::after { content: ""; position: absolute; left: -2px; bottom: -11px; border: 0 solid transparent; border-top: 11px solid var(--ink); border-left-width: 0; border-right: 11px solid transparent; }
+/* Landing page: years along the top axis, vertical lines hanging down to a title flag */
+.zth-h { overflow-x: auto; padding: 3rem 1rem 1rem; scroll-snap-type: x proximity; }
+.zth-h-list { display: flex; align-items: flex-start; width: max-content; min-height: 24rem; border-top: 3px solid var(--ink); }
+.zth-col { position: relative; display: flex; align-items: flex-end; flex: 0 0 12rem; box-sizing: border-box; margin-left: 1rem; border-left: 2px solid var(--ink); padding-top: 1.2rem; scroll-snap-align: start; }
+.zth-col::before { content: ""; position: absolute; left: -7px; top: -8px; width: 12px; height: 12px; background: var(--rust); border-radius: 50%; border: 2px solid var(--paper); }
+.zth-year { position: absolute; left: -1rem; top: -2.4rem; width: 5rem; text-align: center; font-weight: 700; font-size: .9rem; }
+.zth-flag { position: relative; display: block; width: 11rem; padding: .45rem .6rem; color: var(--ink); background: var(--paper-light); border: 1px solid var(--rule); border-left: 0; }
+.zth-flag::after { content: ""; position: absolute; left: -2px; top: -11px; border-bottom: 11px solid var(--ink); border-right: 11px solid transparent; }
 .zth-flag:hover { background: var(--paper-dark); }
-.zth-flag:focus-visible { outline-offset: 3px; }
