@@ -1,15 +1,16 @@
 ---
-title: "Ngombe Ilede"
+title: "Ngombe Ilede (Ingombe Ilede)"
 category: archaeological
 lat: -16.2
 lon: 28.9
 coordinatesVerified: false
-period: "Early second millennium CE"
+period: "Later Iron Age"
 status: draft
-summary: "Archaeological site associated with regional trade."
+summary: "Trading settlement on the Zambezi valley with rich burials containing copper, gold, glass beads and cloth."
 communities: [tonga]
 people: []
 events: []
-sources: [To be added from the source register]
+sources:
+  - "B. M. Fagan, D. W. Phillipson and S. G. H. Daniels, Iron Age Cultures in Zambia, vol. II (1969)"
 ---
-Historical profile to be researched. Coordinates are approximate and must be verified.
+Ngombe Ilede (also written Ingombe Ilede, "the place where the cow sleeps") is near the confluence of the Kafue and Zambezi rivers. Excavations in 1960 and later by Brian Fagan and David Phillipson uncovered burials with gold ornaments, copper objects, imported glass beads and cloth, evidence of long-distance trade. Dates are given as roughly the 14th to 15th centuries for the rich burials, with earlier occupation; refined dates must be checked in the later literature. See [Iron Age](/timeline/prehistory/05-first-farmers-and-iron/).

@@ -5,7 +5,7 @@ import { remark } from "remark";
 import remarkGfm from "remark-gfm";
 import remarkHtml from "remark-html";
 import type {
-  Base, Period, Government, Election, Community, Ceremony, Figure, HistEvent, Place,
+  Base, Period, PrehistoryChapter, Government, Election, Community, Ceremony, Figure, HistEvent, Place,
 } from "./types";
 import { COMMUNITY_NAMES, slugify } from "./communities-list";
 
@@ -33,6 +33,10 @@ function loadDir<T>(dir: string): T[] {
 const byTitle = (a: Base, b: Base) => a.title.localeCompare(b.title);
 
 export const getPeriods = () => loadDir<Period>("timeline").sort((a, b) => a.order - b.order);
+export const getPrehistoryChapters = () =>
+  loadDir<PrehistoryChapter>("timeline/prehistory")
+    .map((c) => ({ ...c, places: c.places ?? [] }))
+    .sort((a, b) => a.order - b.order);
 export const getGovernments = () => loadDir<Government>("governments").sort((a, b) => a.order - b.order);
 export const getFigures = () => loadDir<Figure>("historical-figures").sort(byTitle);
 export const getEvents = () => loadDir<HistEvent>("major-events").sort((a, b) => a.year - b.year);

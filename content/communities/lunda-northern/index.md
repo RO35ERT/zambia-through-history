@@ -4,7 +4,7 @@ altNames: [Lunda of Kazembe, Eastern Lunda]
 language: Lunda (Chilunda), Bantu
 region: Luapula Province
 governance: centralised
-related: [bemba, ushi]
+related: [bemba, aushi]
 status: draft
 summary: The Lunda of Mwata Kazembe settled the Luapula valley, linked in tradition with the Lunda empire of Mwata Yamvo.
 sources: [To be added from the source register]

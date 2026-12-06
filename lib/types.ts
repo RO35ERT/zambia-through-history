@@ -24,6 +24,13 @@ export interface Period extends Base {
   topics: string[];
 }
 
+export interface PrehistoryChapter extends Base {
+  order: number;
+  span: string;
+  evidence: Evidence;
+  places: string[];
+}
+
 export interface Government extends Base {
   order: number;
   president: string;

@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getPlaces, getFigures, getEvents, getCommunities, find } from "@/lib/content";
+import { getPlaces, getFigures, getEvents, getCommunities, getPrehistoryChapters, find } from "@/lib/content";
 import { PageHeader, Prose, Sources, Related } from "@/components/shared/ui";
 
 type P = { params: Promise<{ slug: string }> };
@@ -15,6 +15,7 @@ export default async function PlacePage({ params }: P) {
   const people = getFigures().filter((f) => p.people.includes(f.slug) || f.places.includes(p.slug));
   const events = getEvents().filter((e) => p.events.includes(e.slug) || e.places.includes(p.slug));
   const communities = getCommunities().filter((c) => p.communities.includes(c.slug));
+  const prehistory = getPrehistoryChapters().filter((ch) => ch.places.includes(p.slug));
   return (
     <>
       <PageHeader title={p.title} intro={p.summary} status={p.status} crumbs={[["Historical Places", "/historical-places/"]]} />
@@ -25,6 +26,7 @@ export default async function PlacePage({ params }: P) {
         <dd>{p.lat}, {p.lon} {p.coordinatesVerified ? "" : "(approximate, not yet verified)"}</dd>
       </dl>
       <Prose html={p.html} />
+      <Related title="Prehistory chapters" items={prehistory.map((ch) => ({ href: `/timeline/prehistory/${ch.slug}/`, label: ch.title }))} />
       <Related title="Communities" items={communities.map((c) => ({ href: `/tribes/${c.slug}/`, label: c.name }))} />
       <Related title="People" items={people.map((f) => ({ href: `/historical-figures/${f.slug}/`, label: f.title }))} />
       <Related title="Events" items={events.map((e) => ({ href: `/major-events/${e.slug}/`, label: e.title }))} />

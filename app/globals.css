@@ -81,7 +81,7 @@ table th { font-family: "Courier New", monospace; font-size: .8rem; letter-spaci
 .zth-col { position: relative; display: flex; align-items: flex-end; flex: 0 0 11rem; box-sizing: border-box; margin-left: 2.5rem; padding-top: 1rem; 
   background: linear-gradient(180deg, #a8531f, rgba(185, 131, 58, 0) 95%) no-repeat left top / 1px 100%; }
 .zth-col::before { content: ""; position: absolute; left: -4px; top: -5px; width: 9px; height: 9px; background: #a8531f; border-radius: 50%; }
-.zth-year { position: absolute; left: -1.5rem; top: -2.2rem; width: 4rem; text-align: center; font-weight: 700; font-size: .95rem; color: #a8531f; }
+.zth-year { position: absolute; left: -2.25rem; top: -2.2rem; width: 5.5rem; text-align: center; font-weight: 700; font-size: .88rem; white-space: nowrap; color: #a8531f; }
 .zth-flag { position: relative; display: block; padding: 0 0 .1rem 1.1rem; color: var(--ink); font-family: Georgia, serif; font-size: 1.05rem; font-weight: 700; line-height: 1.2; }
 .zth-flag::before { content: ""; position: absolute; left: -1px; top: .35rem; border-left: 7px solid transparent; border-right: 7px solid transparent; border-bottom: 11px solid #a8531f; transform: translateX(-6px); }
 .zth-flag:hover, .zth-flag:focus-visible { color: #a8531f; text-decoration: underline; }

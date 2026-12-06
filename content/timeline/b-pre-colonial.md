@@ -1,7 +1,7 @@
 ---
 title: Pre-colonial Zambia
 order: 2
-span: c. 500 CE to the 1880s
+span: About 300 CE to the 1880s
 status: draft
 summary: Early societies, kingdoms and chiefdoms, migration and settlement, regional trade and traditional governance.
 topics: [Development of early societies, Kingdoms and chiefdoms, Migration and settlement, Regional trade networks, Traditional governance, Economic and cultural development]

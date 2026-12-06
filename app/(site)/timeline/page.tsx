@@ -1,12 +1,13 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { getPeriods, getEvents } from "@/lib/content";
+import { getPeriods, getPrehistoryChapters, getEvents } from "@/lib/content";
 import { PageHeader } from "@/components/shared/ui";
 
 export const metadata: Metadata = { title: "Timeline" };
 
 export default function TimelinePage() {
   const periods = getPeriods();
+  const prehistory = getPrehistoryChapters();
   const events = getEvents();
   return (
     <>
@@ -22,6 +23,17 @@ export default function TimelinePage() {
             <h2 className="font-serif text-2xl font-bold"><Link href={`/timeline/${p.slug}/`} className="hover:underline">{p.title}</Link></h2>
             <p className="text-sm text-stone-600">{p.span}</p>
             <p className="mt-1 max-w-2xl">{p.summary}</p>
+            {p.slug === "a-prehistoric" && (
+              <ul className="mt-2 flex flex-wrap gap-2 text-xs">
+                {prehistory.map((ch) => (
+                  <li key={ch.slug}>
+                    <Link href={`/timeline/prehistory/${ch.slug}/`} className="btn no-underline">
+                      {ch.order}. {ch.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
             <ul className="mt-2 text-sm">
               {events.filter((e) => e.period === p.slug).map((e) => (
                 <li key={e.slug}>{e.date}: <Link href={`/major-events/${e.slug}/`} className="underline">{e.title}</Link></li>
