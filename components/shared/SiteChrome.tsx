@@ -1,11 +1,10 @@
 import Link from "next/link";
 
 export const NAV: [string, string][] = [
-  ["Home", "/"], ["Timeline", "/timeline/"], ["The 72 Tribes", "/tribes/"],
-  ["Historical Figures", "/historical-figures/"], ["Major Events", "/major-events/"],
-  ["Historical Places", "/historical-places/"], ["Archives", "/archives/"],
-  ["Museum", "/museum/"], ["About the Project", "/about/"], ["Search", "/search/"],
+  ["Timeline", "/timeline/"], ["The 72 Tribes", "/tribes/"], ["Figures", "/historical-figures/"],
+  ["Events", "/major-events/"], ["Places", "/historical-places/"], ["About", "/about/"],
 ];
+const MORE: [string, string][] = [["Archives", "/archives/"], ["Museum", "/museum/"], ["Search", "/search/"]];
 
 export function SiteHeader() {
   return (
@@ -39,6 +38,7 @@ export function SiteFooter() {
     <footer className="rule-double mt-16 py-6 text-sm">
       <div className="mx-auto max-w-6xl px-4 text-[var(--ink-soft)]">
         <p className="catalog-ref">Zambia Through History &middot; Edition 2025 (in preparation)</p>
+        <ul className="mono mt-2 flex gap-4 text-xs uppercase">{MORE.map(([l, h]) => <li key={h}><Link href={h}>{l}</Link></li>)}</ul>
         <p className="mt-1">Research first. Verification next. Publication last.</p>
         <p>Records marked <span className="stamp">Draft</span> have not been verified. External review is not an endorsement unless stated.</p>
       </div>

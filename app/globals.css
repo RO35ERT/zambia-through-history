@@ -71,3 +71,19 @@ a.index-card:hover { transform: translate(-1px, -1px); box-shadow: 3px 4px 0 rgb
 .prose-zth table { border-collapse: collapse; }
 .prose-zth td, .prose-zth th { border: 1px solid var(--rule); padding: .25rem .5rem; }
 table th { font-family: "Courier New", monospace; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; }
+
+/* Landing page: vertical timeline with year labels and triangle pointers */
+.zth-timeline { position: relative; margin-left: 5.5rem; padding-left: 2rem; border-left: 3px solid var(--ink); }
+.zth-tl-item { position: relative; margin-bottom: 1.25rem; }
+.zth-tl-year { position: absolute; left: -7.5rem; width: 4.8rem; text-align: right; top: .55rem; font-weight: 700; font-size: .9rem; }
+.zth-tl-item::before { content: ""; position: absolute; left: -2.55rem; top: .8rem; width: .9rem; height: .9rem; background: var(--rust); border: 2px solid var(--paper-light); border-radius: 50%; }
+.zth-tl-card { position: relative; display: block; color: inherit; background: var(--paper-light); border: 1px solid var(--rule); padding: .6rem .9rem; box-shadow: 2px 3px 0 rgba(60,40,10,.18); }
+.zth-tl-card::before { content: ""; position: absolute; left: -12px; top: .6rem; border: 6px solid transparent; border-right: 12px solid var(--rule); border-left: 0; }
+.zth-tl-card::after { content: ""; position: absolute; left: -10px; top: .6rem; border: 6px solid transparent; border-right: 12px solid var(--paper-light); border-left: 0; }
+.zth-tl-card:hover { background: var(--paper-dark); }
+.zth-tl-card:hover::after { border-right-color: var(--paper-dark); }
+@media (max-width: 560px) {
+  .zth-timeline { margin-left: 0; padding-left: 1.25rem; }
+  .zth-tl-year { position: static; display: block; text-align: left; width: auto; margin-bottom: .2rem; }
+  .zth-tl-item::before { left: -1.7rem; }
+}
