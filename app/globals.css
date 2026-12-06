@@ -11,6 +11,7 @@
 }
 
 body {
+  overflow-x: hidden;
   color: var(--ink);
   background-color: var(--paper);
   background-image:
@@ -72,12 +73,16 @@ a.index-card:hover { transform: translate(-1px, -1px); box-shadow: 3px 4px 0 rgb
 .prose-zth td, .prose-zth th { border: 1px solid var(--rule); padding: .25rem .5rem; }
 table th { font-family: "Courier New", monospace; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; }
 
-/* Landing page: years along the top axis, vertical lines hanging down to a title flag */
-.zth-h { overflow-x: auto; padding: 3rem 1rem 1rem; scroll-snap-type: x proximity; }
-.zth-h-list { display: flex; align-items: flex-start; width: max-content; min-height: 24rem; border-top: 3px solid var(--ink); }
-.zth-col { position: relative; display: flex; align-items: flex-end; flex: 0 0 12rem; box-sizing: border-box; margin-left: 1rem; border-left: 2px solid var(--ink); padding-top: 1.2rem; scroll-snap-align: start; }
-.zth-col::before { content: ""; position: absolute; left: -7px; top: -8px; width: 12px; height: 12px; background: var(--rust); border-radius: 50%; border: 2px solid var(--paper); }
-.zth-year { position: absolute; left: -1rem; top: -2.4rem; width: 5rem; text-align: center; font-weight: 700; font-size: .9rem; }
-.zth-flag { position: relative; display: block; width: 11rem; padding: .45rem .6rem; color: var(--ink); background: var(--paper-light); border: 1px solid var(--rule); border-left: 0; }
-.zth-flag::after { content: ""; position: absolute; left: -2px; top: -11px; border-bottom: 11px solid var(--ink); border-right: 11px solid transparent; }
-.zth-flag:hover { background: var(--paper-dark); }
+/* Landing page: full-screen, warm, no boxes. Years on top; fading lines hang down to a titled triangle. */
+.zth-h { position: relative; left: 50%; width: 100vw; margin: -2rem 0 -2rem -50vw; height: calc(100vh - 3.25rem); overflow-x: auto; overflow-y: hidden;
+  padding: 16vh 12vw 0; scrollbar-width: none; -ms-overflow-style: none; scroll-snap-type: x proximity;
+  background: linear-gradient(180deg, var(--paper-light) 0%, var(--paper) 55%, #e3c99a 100%); }
+.zth-h::-webkit-scrollbar { display: none; }
+.zth-h-list { display: flex; align-items: flex-start; width: max-content; padding-right: 12vw; border-top: 1px solid #b9733a; }
+.zth-col { position: relative; display: flex; align-items: flex-end; flex: 0 0 11rem; box-sizing: border-box; margin-left: 2.5rem; padding-top: 1rem; scroll-snap-align: start;
+  background: linear-gradient(180deg, #a8531f, rgba(185, 131, 58, 0) 95%) no-repeat left top / 1px 100%; }
+.zth-col::before { content: ""; position: absolute; left: -4px; top: -5px; width: 9px; height: 9px; background: #a8531f; border-radius: 50%; }
+.zth-year { position: absolute; left: -1.5rem; top: -2.2rem; width: 4rem; text-align: center; font-weight: 700; font-size: .95rem; color: #a8531f; }
+.zth-flag { position: relative; display: block; padding: 0 0 .1rem 1.1rem; color: var(--ink); font-family: Georgia, serif; font-size: 1.05rem; font-weight: 700; line-height: 1.2; }
+.zth-flag::before { content: ""; position: absolute; left: -1px; top: .35rem; border-left: 7px solid transparent; border-right: 7px solid transparent; border-bottom: 11px solid #a8531f; transform: translateX(-6px); }
+.zth-flag:hover, .zth-flag:focus-visible { color: #a8531f; text-decoration: underline; }

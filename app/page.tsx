@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TimelineScroller } from "@/components/timeline/TimelineScroller";
 import { getPeriods, getEvents, getGovernments } from "@/lib/content";
 
 interface Item { year: string; sort: number; title: string; text: string; href: string; kind: string }
@@ -21,18 +22,18 @@ export default function Home() {
 
   return (
     <>
-      <div className="zth-h" tabIndex={0} role="region" aria-label="Timeline, scrolls horizontally">
+      <TimelineScroller>
         <ol className="zth-h-list">
           {items.map((it, n) => (
-            <li key={`${it.kind}-${it.href}`} className="zth-col" style={{ minHeight: `${4 + (n % 4) * 4.5}rem` }}>
+            <li key={`${it.kind}-${it.href}`} className="zth-col" style={{ minHeight: `${22 + (n % 4) * 12}vh` }}>
               <span className="zth-year mono">{it.year}</span>
               <Link href={it.href} className="zth-flag no-underline" title={it.text}>
-                <span className="font-serif text-base font-bold leading-tight">{it.title}</span>
+                <span>{it.title}</span>
               </Link>
             </li>
           ))}
         </ol>
-      </div>
+      </TimelineScroller>
     </>
   );
 }
