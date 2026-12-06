@@ -23,7 +23,7 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="py-4 text-center">
+    <footer className="h-10 py-2 text-center">
       <ul className="mono flex justify-center gap-4 text-xs uppercase">
         {MORE.map(([l, h]) => <li key={h}><Link href={h}>{l}</Link></li>)}
       </ul>
