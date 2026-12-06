@@ -12,8 +12,8 @@ export function SearchBox() {
   const results = term && index ? index.filter((e) => `${e.title} ${e.summary}`.toLowerCase().includes(term)).slice(0, 50) : [];
   return (
     <div>
-      <label className="block"><span className="font-semibold">Search the record</span>
-        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} className="mt-1 block w-full max-w-md rounded border border-stone-400 bg-white px-3 py-2" />
+      <label className="block"><span className="catalog-ref">Search the record</span>
+        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} className="field mt-1 block w-full max-w-md" />
       </label>
       <p className="mt-2 text-sm text-stone-600" aria-live="polite">{term ? `${results.length} results` : index ? "Type to search." : "Loading index..."}</p>
       <ul className="mt-3 space-y-2">

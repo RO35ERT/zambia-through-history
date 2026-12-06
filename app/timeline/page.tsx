@@ -15,10 +15,10 @@ export default function TimelinePage() {
         <Link href="/timeline/governments/">Governments</Link>
         <Link href="/timeline/elections/">Elections</Link>
       </p>
-      <ol className="relative ml-3 border-l-2 border-amber-700 pl-6">
+      <ol className="relative ml-3 border-l-2 border-[var(--rust)] pl-6">
         {periods.map((p) => (
           <li key={p.slug} className="mb-10">
-            <span className="absolute -left-[9px] mt-2 h-4 w-4 rounded-full bg-amber-700" aria-hidden />
+            <span className="absolute -left-[9px] mt-2 h-4 w-4 rounded-full bg-[var(--rust)]" aria-hidden />
             <h2 className="font-serif text-2xl font-bold"><Link href={`/timeline/${p.slug}/`} className="hover:underline">{p.title}</Link></h2>
             <p className="text-sm text-stone-600">{p.span}</p>
             <p className="mt-1 max-w-2xl">{p.summary}</p>

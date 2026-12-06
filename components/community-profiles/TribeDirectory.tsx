@@ -10,13 +10,13 @@ export function TribeDirectory({ items }: { items: Item[] }) {
   return (
     <div>
       <label className="block">
-        <span className="font-semibold">Search by name</span>
-        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} className="mt-1 block w-full max-w-sm rounded border border-stone-400 bg-white px-3 py-2" />
+        <span className="catalog-ref">Search by name</span>
+        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} className="field mt-1 block w-full max-w-sm" />
       </label>
       <p className="mt-2 text-sm text-stone-600" aria-live="polite">{shown.length} of {items.length} communities</p>
       <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((i) => (
-          <li key={i.slug} className="rounded border border-stone-300 bg-white p-3">
+          <li key={i.slug} className="index-card p-3">
             <Link href={`/tribes/${i.slug}/`} className="font-serif text-lg font-bold underline">{i.name}</Link>
             <div className="text-sm text-stone-600">{i.region}</div>
             <div className="text-xs text-stone-500">{i.status === "stub" ? "Awaiting research" : "Draft profile"}</div>

@@ -9,13 +9,23 @@ export const NAV: [string, string][] = [
 
 export function SiteHeader() {
   return (
-    <header className="border-b border-stone-300 bg-stone-900 text-stone-50">
-      <div className="mx-auto max-w-6xl px-4 py-3">
-        <Link href="/" className="font-serif text-xl font-bold">Zambia Through History</Link>
-        <nav aria-label="Primary" className="mt-2">
-          <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-            {NAV.map(([label, href]) => (
-              <li key={href}><Link href={href} className="underline-offset-4 hover:underline">{label}</Link></li>
+    <header className="masthead">
+      <div className="mx-auto max-w-6xl px-4 pt-3 pb-2">
+        <div className="catalog-ref flex flex-wrap justify-between gap-2 border-b border-[var(--rule)] pb-1">
+          <span>National historical record</span>
+          <span>Edition 2025 &middot; working draft</span>
+        </div>
+        <Link href="/" className="mt-3 block text-center font-serif text-3xl font-bold uppercase tracking-[.2em] no-underline md:text-5xl" style={{ color: "var(--ink)" }}>
+          Zambia Through History
+        </Link>
+        <p className="text-center italic text-[var(--ink-soft)]">Prehistory to 31 December 2025</p>
+        <nav aria-label="Primary" className="mt-3 border-t border-[var(--rule)] pt-2">
+          <ul className="flex flex-wrap justify-center gap-x-1 gap-y-1 mono text-sm uppercase tracking-wide">
+            {NAV.map(([label, href], i) => (
+              <li key={href}>
+                {i > 0 && <span aria-hidden className="mr-1 text-[var(--rule)]">|</span>}
+                <Link href={href} className="px-1 hover:underline" style={{ color: "var(--ink)" }}>{label}</Link>
+              </li>
             ))}
           </ul>
         </nav>
@@ -26,10 +36,11 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="mt-16 border-t border-stone-300 bg-stone-100 py-6 text-sm text-stone-700">
-      <div className="mx-auto max-w-6xl px-4">
-        <p>Zambia Through History, 2025 edition (in preparation). Research first, verification next, publication last.</p>
-        <p className="mt-1">Content marked &ldquo;Draft&rdquo; has not been verified. Review by an institution is not an endorsement unless stated.</p>
+    <footer className="rule-double mt-16 py-6 text-sm">
+      <div className="mx-auto max-w-6xl px-4 text-[var(--ink-soft)]">
+        <p className="catalog-ref">Zambia Through History &middot; Edition 2025 (in preparation)</p>
+        <p className="mt-1">Research first. Verification next. Publication last.</p>
+        <p>Records marked <span className="stamp">Draft</span> have not been verified. External review is not an endorsement unless stated.</p>
       </div>
     </footer>
   );
