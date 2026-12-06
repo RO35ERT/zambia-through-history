@@ -14,4 +14,4 @@ sources:
   - "L. Barham, Current Anthropology 43 (2002)"
   - "L. Barham, The Middle Stone Age of Zambia (2000)"
 ---
-Twin Rivers is a rock outcrop and cave area southwest of Lusaka. Excavations by J. Desmond Clark in the 1950s and again by Lawrence Barham in the 1990s found Middle Stone Age tools and a very large number of pigment pieces. Barham interpreted this as systematic pigment use hundreds of thousands of years ago. Interpretations and dates are debated. See [Middle Stone Age](/timeline/prehistory/02-middle-stone-age/).
+Twin Rivers is a rock outcrop and cave area southwest of Lusaka. Excavations by J. Desmond Clark in the 1950s and again by Lawrence Barham in the 1990s found Middle Stone Age tools and a very large number of pigment pieces. Barham interpreted this as systematic pigment use hundreds of thousands of years ago. Interpretations and dates are debated. See [Middle Stone Age](/timeline/prehistory/03-sangoan-lupemban-and-msa/).

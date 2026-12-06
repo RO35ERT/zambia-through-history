@@ -20,4 +20,4 @@ Excavations in cave and fissure deposits at [Twin Rivers](/historical-places/twi
 ## Historical significance and debate
 **Documented fact:** Diverse mineral pigments were brought to the site from different local sources and ground during the Middle Pleistocene.
 
-**Interpretation:** Lawrence Barham argued that this represents some of the earliest systematic use of colour for body painting or symbolic communication. Other researchers note that ochre can also serve practical uses such as hide preservation or hafting adhesives, and uranium-series dates at Twin Rivers cover a wide time span that continues to be refined. See [Middle Stone Age](/timeline/prehistory/02-middle-stone-age/).
+**Interpretation:** Lawrence Barham argued that this represents some of the earliest systematic use of colour for body painting or symbolic communication. Other researchers note that ochre can also serve practical uses such as hide preservation or hafting adhesives, and uranium-series dates at Twin Rivers cover a wide time span that continues to be refined. See [Middle Stone Age](/timeline/prehistory/03-sangoan-lupemban-and-msa/).

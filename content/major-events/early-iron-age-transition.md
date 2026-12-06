@@ -24,4 +24,4 @@ During the early centuries CE, settled village communities practising iron metal
 - **Coexistence:** Stratified caves such as [Leopard's Hill](/historical-places/leopards-hill-cave/) and [Nachikufu](/historical-places/nachikufu-cave/) indicate that hunter-gatherer communities and early farmers coexisted and interacted for centuries rather than one group instantaneously replacing the other.
 
 ## Interpretation
-Most historians and linguists associate the spread of Early Iron Age farming with movements of Bantu-speaking communities, while emphasizing that pottery styles do not map one-to-one onto modern ethnic identities. See [First farmers and ironworkers](/timeline/prehistory/05-first-farmers-and-iron/) and [Pre-colonial Zambia](/timeline/b-pre-colonial/).
+Most historians and linguists associate the spread of Early Iron Age farming with movements of Bantu-speaking communities, while emphasizing that pottery styles do not map one-to-one onto modern ethnic identities. See [First farmers and ironworkers](/timeline/prehistory/07-early-iron-age-and-metallurgy/) and [Pre-colonial Zambia](/timeline/b-pre-colonial/).

@@ -4,7 +4,7 @@ date: "1953–1963"
 year: 1953
 location: "Central Africa"
 period: d-independence-movement
-timeline: true
+timeline: false
 status: draft
 people: [harry-nkumbula, kenneth-kaunda]
 places: []

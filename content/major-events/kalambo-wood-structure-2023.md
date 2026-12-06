@@ -4,7 +4,7 @@ date: "September 2023"
 year: 2023
 location: "Kalambo Falls"
 period: f-through-2025
-timeline: true
+timeline: false
 status: draft
 people: []
 places: [kalambo-falls]
@@ -15,4 +15,4 @@ sources:
 ---
 **Documented.** In September 2023 a team led by Larry Barham of the University of Liverpool published a report in *Nature* about two logs with cut marks, joined by a notch, found in waterlogged deposits at Kalambo Falls. Luminescence dating gave a minimum age of 476,000 years. The authors described it as the earliest known structural use of wood.
 
-**Interpretation.** The authors suggested the logs formed part of a platform or walkway. Others may read the evidence differently, and the project will record discussion of the finding as it develops. See [Earlier Stone Age](/timeline/prehistory/01-earlier-stone-age/).
+**Interpretation.** The authors suggested the logs formed part of a platform or walkway. Others may read the evidence differently, and the project will record discussion of the finding as it develops. See [Earlier Stone Age](/timeline/prehistory/02-earlier-stone-age/).

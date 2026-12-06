@@ -27,8 +27,9 @@ export default async function PeriodPage({ params }: P) {
   const isPrehistory = period.slug === "a-prehistoric";
   const chapters = isPrehistory ? getPrehistoryChapters() : [];
   const events = getEvents().filter((e) => e.period === period.slug);
+  const PREHISTORY_RESEARCHERS = ["j-desmond-clark", "david-phillipson", "francis-musonda"];
   const people = getFigures().filter(
-    (f) => f.period === period.slug || (isPrehistory && f.slug === "j-desmond-clark")
+    (f) => f.period === period.slug || (isPrehistory && PREHISTORY_RESEARCHERS.includes(f.slug))
   );
   const govs =
     period.slug === "e-post-independence" || period.slug === "f-through-2025" ? getGovernments() : [];
@@ -80,13 +81,19 @@ export default async function PeriodPage({ params }: P) {
           {isPrehistory && (
             <>
               <li>
-                1921 find (Middle Stone Age fossil):{" "}
+                17 June 1921 find (Middle Stone Age fossil):{" "}
                 <Link className="underline" href="/major-events/kabwe-skull-1921/">
                   Discovery of the Kabwe skull
                 </Link>
               </li>
               <li>
-                2023 publication (Earlier Stone Age wood):{" "}
+                February 2022 publication (Later Stone Age genome):{" "}
+                <Link className="underline" href="/major-events/kalemba-ancient-dna-2022/">
+                  Kalemba ancient DNA sequenced
+                </Link>
+              </li>
+              <li>
+                September 2023 publication (Earlier Stone Age carpentry):{" "}
                 <Link className="underline" href="/major-events/kalambo-wood-structure-2023/">
                   Kalambo Falls wood structure reported
                 </Link>

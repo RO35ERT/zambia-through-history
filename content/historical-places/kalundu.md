@@ -13,4 +13,4 @@ events: []
 sources:
   - "B. M. Fagan, Iron Age Cultures in Zambia, vol. I (1967)"
 ---
-The Kalundu mound is near Kalomo. Its layers helped establish the Early Iron Age sequence in southern Zambia. See [First farmers and ironworkers](/timeline/prehistory/05-first-farmers-and-iron/).
+The Kalundu mound is near Kalomo. Its layers helped establish the Early Iron Age sequence in southern Zambia. See [First farmers and ironworkers](/timeline/prehistory/07-early-iron-age-and-metallurgy/).

@@ -18,4 +18,4 @@ sources:
 Leopard's Hill Cave lies in the limestone hills southeast of Lusaka. Excavations there documented a multi-phase Later Stone Age sequence alongside overlying Iron Age pottery, making it an important reference site for studying how hunter-gatherer communities and early farming communities overlapped in central Zambia.
 
 ## What is uncertain
-Radiocarbon dates from mid-twentieth-century excavations have wide margins of error and require careful comparison with newer regional sequences. See [Later Stone Age](/timeline/prehistory/03-later-stone-age/) and [First farmers and ironworkers](/timeline/prehistory/05-first-farmers-and-iron/).
+Radiocarbon dates from mid-twentieth-century excavations have wide margins of error and require careful comparison with newer regional sequences. See [Later Stone Age](/timeline/prehistory/04-later-stone-age-foragers/) and [First farmers and ironworkers](/timeline/prehistory/07-early-iron-age-and-metallurgy/).

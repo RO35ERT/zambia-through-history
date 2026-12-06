@@ -14,4 +14,4 @@ sources:
   - "B. W. Smith, Zambia's Ancient Rock Art: The Paintings of Kasama (1997)"
   - "National Heritage Conservation Commission, Zambia, site records"
 ---
-Mwela Rocks, near Kasama in Northern Province, is a large outcrop with many painted panels. It is a protected national monument. Site descriptions follow Benjamin Smith's survey of the Kasama paintings. See [Rock art](/timeline/prehistory/04-rock-art/).
+Mwela Rocks, near Kasama in Northern Province, is a large outcrop with many painted panels. It is a protected national monument. Site descriptions follow Benjamin Smith's survey of the Kasama paintings. See [Rock art](/timeline/prehistory/06-rock-art-traditions/).

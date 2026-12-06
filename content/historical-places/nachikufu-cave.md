@@ -13,4 +13,4 @@ events: []
 sources:
   - "J. Desmond Clark, The Stone Age Cultures of Northern Rhodesia (1950)"
 ---
-J. Desmond Clark excavated Nachikufu Cave and used it to define the Nachikufan stone tool tradition of northern Zambia. The shelter also has painted rock art. See [Later Stone Age](/timeline/prehistory/03-later-stone-age/).
+J. Desmond Clark excavated Nachikufu Cave and used it to define the Nachikufan stone tool tradition of northern Zambia. The shelter also has painted rock art. See [Later Stone Age](/timeline/prehistory/04-later-stone-age-foragers/).

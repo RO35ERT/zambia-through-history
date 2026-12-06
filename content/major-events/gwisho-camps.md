@@ -24,4 +24,4 @@ Excavations in the 1960s by Creighton Gabel, Brian Fagan and Francis van Noten u
 - Human burials laid within the camp mounds.
 
 ## Significance
-Gwisho provides one of the clearest pictures of everyday Later Stone Age life in south-central Africa prior to the arrival of farming. See [Later Stone Age](/timeline/prehistory/03-later-stone-age/).
+Gwisho provides one of the clearest pictures of everyday Later Stone Age life in south-central Africa prior to the arrival of farming. See [Later Stone Age](/timeline/prehistory/04-later-stone-age-foragers/).

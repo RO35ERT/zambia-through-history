@@ -13,4 +13,4 @@ events: []
 sources:
   - "D. W. Phillipson, Journal of African History 9 (1968)"
 ---
-Kapwirimbwe, east of Lusaka, is a site of the Early Iron Age. Its pottery is the type for the Kapwirimbwe tradition described by David Phillipson. See [First farmers and ironworkers](/timeline/prehistory/05-first-farmers-and-iron/).
+Kapwirimbwe, east of Lusaka, is a site of the Early Iron Age. Its pottery is the type for the Kapwirimbwe tradition described by David Phillipson. See [First farmers and ironworkers](/timeline/prehistory/07-early-iron-age-and-metallurgy/).
