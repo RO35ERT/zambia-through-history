@@ -1,0 +1,56 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getCommunities, getCeremonies, find } from "@/lib/content";
+import { PageHeader, Prose, Sources, Related } from "@/components/shared/ui";
+import { MigrationMap } from "@/components/migration-map/MigrationMap";
+
+type P = { params: Promise<{ slug: string }> };
+export const dynamicParams = false;
+export const generateStaticParams = () => getCommunities().map((c) => ({ slug: c.slug }));
+export async function generateMetadata({ params }: P) {
+  return { title: find(getCommunities(), (await params).slug)?.name };
+}
+
+export default async function CommunityPage({ params }: P) {
+  const all = getCommunities();
+  const c = find(all, (await params).slug);
+  if (!c) notFound();
+  const related = c.related.map((r) => find(all, r)).filter((x) => !!x);
+  const ceremonies = getCeremonies().filter((x) => x.community === c.slug);
+  const facts: [string, string][] = [
+    ["Alternative names", c.altNames.join(", ") || "To be researched"],
+    ["Language", c.language],
+    ["Geographical distribution", c.region],
+    ["Governance (contextual)", c.governance],
+  ];
+  return (
+    <>
+      <PageHeader title={c.name} intro={c.summary || "This profile is awaiting research."} status={c.status} crumbs={[["The 72 Tribes", "/tribes/"]]} />
+      <dl className="grid max-w-3xl grid-cols-[11rem_1fr] gap-x-4 gap-y-2">
+        {facts.map(([k, v]) => (<div key={k} className="contents"><dt className="font-semibold">{k}</dt><dd>{v}</dd></div>))}
+      </dl>
+
+      <h2 className="mt-8 font-serif text-2xl font-bold">Migration journey</h2>
+      {c.migration.length ? (
+        <>
+          <p className="mb-3 max-w-3xl text-stone-700">Routes are traditional or approximate unless marked documented. Use Previous and Next to follow the account.</p>
+          <MigrationMap steps={c.migration} settlement={c.settlement} />
+          <ol className="mt-6 list-decimal space-y-3 pl-5">
+            {c.migration.map((s) => (
+              <li key={s.title}><strong>{s.title}</strong> ({s.place}; {s.period}; {s.certainty}, {s.evidence.replace(/-/g, " ")}). {s.description}</li>
+            ))}
+          </ol>
+        </>
+      ) : <p className="text-stone-600">No migration account has been researched yet, and no route is asserted.</p>}
+
+      <Prose html={c.html} />
+      {["Origins", "Settlement and development", "Cultural practices"].map((h) => !c.html.includes(h) && (
+        <section key={h} className="mt-4"><h2 className="font-serif text-xl font-bold">{h}</h2><p className="text-stone-600">To be researched.</p></section>
+      ))}
+      <Related title="Related communities" items={related.map((r) => ({ href: `/tribes/${r!.slug}/`, label: r!.name }))} />
+      <Related title="Traditional ceremonies" items={ceremonies.map((x) => ({ href: `/tribes/ceremonies/${x.slug}/`, label: x.title }))} />
+      <p className="mt-6"><Link className="underline" href="/tribes/societies/">How societies organised authority</Link></p>
+      <Sources sources={c.sources.length ? c.sources : ["To be added"]} />
+    </>
+  );
+}

@@ -1,0 +1,35 @@
+import Link from "next/link";
+import type { Metadata } from "next";
+import { getPeriods, getEvents } from "@/lib/content";
+import { PageHeader } from "@/components/shared/ui";
+
+export const metadata: Metadata = { title: "Timeline" };
+
+export default function TimelinePage() {
+  const periods = getPeriods();
+  const events = getEvents();
+  return (
+    <>
+      <PageHeader title="Zambia's Historical Timeline" intro="Choose a period, then an event, to read a more detailed account." />
+      <p className="mb-6 flex gap-4 underline">
+        <Link href="/timeline/governments/">Governments</Link>
+        <Link href="/timeline/elections/">Elections</Link>
+      </p>
+      <ol className="relative ml-3 border-l-2 border-amber-700 pl-6">
+        {periods.map((p) => (
+          <li key={p.slug} className="mb-10">
+            <span className="absolute -left-[9px] mt-2 h-4 w-4 rounded-full bg-amber-700" aria-hidden />
+            <h2 className="font-serif text-2xl font-bold"><Link href={`/timeline/${p.slug}/`} className="hover:underline">{p.title}</Link></h2>
+            <p className="text-sm text-stone-600">{p.span}</p>
+            <p className="mt-1 max-w-2xl">{p.summary}</p>
+            <ul className="mt-2 text-sm">
+              {events.filter((e) => e.period === p.slug).map((e) => (
+                <li key={e.slug}>{e.date}: <Link href={`/major-events/${e.slug}/`} className="underline">{e.title}</Link></li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
+    </>
+  );
+}

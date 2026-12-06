@@ -1,0 +1,17 @@
+[
+ {"year":1964,"type":"General election","winner":"UNIP (Kenneth Kaunda became Prime Minister, then President)","registeredVoters":null,"turnout":null,"note":"Figures to be verified."},
+ {"year":1968,"type":"Presidential and general election","winner":"Kenneth Kaunda","registeredVoters":null,"turnout":null},
+ {"year":1973,"type":"Presidential and general election (one-party)","winner":"Kenneth Kaunda","registeredVoters":null,"turnout":null},
+ {"year":1978,"type":"Presidential and general election (one-party)","winner":"Kenneth Kaunda","registeredVoters":null,"turnout":null},
+ {"year":1983,"type":"Presidential and general election (one-party)","winner":"Kenneth Kaunda","registeredVoters":null,"turnout":null},
+ {"year":1988,"type":"Presidential and general election (one-party)","winner":"Kenneth Kaunda","registeredVoters":null,"turnout":null},
+ {"year":1991,"type":"Presidential and general election (multiparty)","winner":"Frederick Chiluba","registeredVoters":null,"turnout":null},
+ {"year":1996,"type":"Presidential and general election","winner":"Frederick Chiluba","registeredVoters":null,"turnout":null},
+ {"year":2001,"type":"Presidential and general election","winner":"Levy Mwanawasa","registeredVoters":null,"turnout":null,"note":"Results were contested; discrepancies between sources to be documented."},
+ {"year":2006,"type":"Presidential and general election","winner":"Levy Mwanawasa","registeredVoters":null,"turnout":null},
+ {"year":2008,"type":"Presidential by-election","winner":"Rupiah Banda","registeredVoters":null,"turnout":null},
+ {"year":2011,"type":"Presidential and general election","winner":"Michael Sata","registeredVoters":null,"turnout":null},
+ {"year":2015,"type":"Presidential by-election","winner":"Edgar Lungu","registeredVoters":null,"turnout":null},
+ {"year":2016,"type":"Presidential and general election","winner":"Edgar Lungu","registeredVoters":null,"turnout":null,"note":"Margin and petition outcome to be documented from official sources."},
+ {"year":2021,"type":"Presidential and general election","winner":"Hakainde Hichilema","registeredVoters":null,"turnout":null}
+]
