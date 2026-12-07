@@ -65,60 +65,66 @@
   },
   {
     "year": 1996,
-    "type": "Presidential and general election",
-    "winner": "Frederick Chiluba",
-    "registeredVoters": null,
-    "turnout": null
+    "type": "Presidential and General Election (18 November 1996)",
+    "winner": "Frederick J. T. Chiluba (MMD, 72.59% — 913,770 votes) ahead of Dean Mung'omba (ZDC, 12.75%); MMD won 131 of 150 National Assembly seats (NP 5, AZ 2, ZDC 2, Independents 10)",
+    "registeredVoters": 2267382,
+    "turnout": "58.44%",
+    "note": "Boycotted by Kenneth Kaunda's UNIP and six allied opposition parties following enactment of the May 1996 constitutional parentage clause; a new NIKUV computerized voter roll registered 2.27m out of ~4.6m eligible adults."
   },
   {
     "year": 2001,
-    "type": "Presidential and general election",
-    "winner": "Levy Mwanawasa",
-    "registeredVoters": null,
-    "turnout": null,
-    "note": "Results were contested; discrepancies between sources to be documented."
+    "type": "Tripartite Presidential, Parliamentary & Local Election (27 December 2001)",
+    "winner": "Levy P. Mwanawasa (MMD, 29.15% — 506,694 votes) narrowly defeated Anderson K. Mazoka (UPND, 27.20% — 472,697 votes) & Christon Tembo (FDD, 13.17%); hung Parliament: MMD 69 seats, UPND 49, UNIP 13, FDD 12, Heritage 4, PF 1, ZRP 1, Ind. 1",
+    "registeredVoters": 2604761,
+    "turnout": "66.72%",
+    "note": "Narrowest plurality in Zambian presidential history (33,997-vote margin across 11 candidates under first-past-the-post). Opposition Supreme Court petition (SCZ Judgment No. 11 of 2005) noted electoral flaws but upheld the overall declaration."
   },
   {
     "year": 2006,
-    "type": "Presidential and general election",
-    "winner": "Levy Mwanawasa",
-    "registeredVoters": null,
-    "turnout": null
+    "type": "Tripartite Presidential, Parliamentary & Local Election (28 September 2006)",
+    "winner": "Levy P. Mwanawasa (MMD, 42.98% — 1,177,846 votes) defeated Michael C. Sata (PF, 29.37% — 804,748 votes) & Hakainde Hichilema (UDA, 25.32% — 693,772 votes); MMD won 73 parliamentary seats, PF 43, UDA 26",
+    "registeredVoters": 3941229,
+    "turnout": "70.77%",
+    "note": "Widely commended by domestic and international observers under ECZ Chairperson Justice Irene Mambilima; 2,789,114 total presidential ballots cast."
   },
   {
     "year": 2008,
-    "type": "Presidential by-election",
-    "winner": "Rupiah Banda",
-    "registeredVoters": null,
-    "turnout": null
+    "type": "Presidential By-Election (30 October 2008)",
+    "winner": "Rupiah B. Banda (MMD, 40.09% — 718,359 votes) defeated Michael C. Sata (PF, 38.13% — 683,150 votes) & Hakainde Hichilema (UPND, 19.70% — 353,018 votes)",
+    "registeredVoters": 3944135,
+    "turnout": "45.43%",
+    "note": "Triggered under Article 38 within 90 days of President Mwanawasa's death in office (19 August 2008); margin of 35,209 votes. (Total ballots cast: 1,791,806 [45.43%]; valid-vote ratio: 44.83%)."
   },
   {
     "year": 2011,
-    "type": "Presidential and general election",
-    "winner": "Michael Sata",
-    "registeredVoters": null,
-    "turnout": null
+    "type": "Tripartite Presidential, Parliamentary & Local Election (20 September 2011)",
+    "winner": "Michael C. Sata (PF, 41.98% — 1,150,045 votes) defeated incumbent Rupiah B. Banda (MMD, 35.42% — 961,796 votes) & Hakainde Hichilema (UPND, 18.17% — 489,931 votes); PF won 60 parliamentary seats, MMD 55, UPND 28",
+    "registeredVoters": 5167154,
+    "turnout": "53.65%",
+    "note": "Zambia's second peaceful ballot-box handover of executive power from an incumbent ruling party, ending 20 years of MMD administration (2,772,264 total votes cast)."
   },
   {
     "year": 2015,
-    "type": "Presidential by-election",
-    "winner": "Edgar Lungu",
-    "registeredVoters": null,
-    "turnout": null
+    "type": "Presidential By-Election (20 January 2015)",
+    "winner": "Edgar C. Lungu (PF, 48.33% — 807,925 votes) narrowly defeated Hakainde Hichilema (UPND, 46.67% — 780,168 votes) by 27,757 votes",
+    "registeredVoters": 5166084,
+    "turnout": "32.36%",
+    "note": "Triggered by President Michael Sata's death in office (28 October 2014) during rainy-season polling (1,671,662 total ballots cast); final presidential by-election prior to the 2016 running-mate amendment."
   },
   {
     "year": 2016,
-    "type": "Presidential and general election",
-    "winner": "Edgar Lungu",
-    "registeredVoters": null,
-    "turnout": null,
-    "note": "Margin and petition outcome to be documented from official sources."
+    "type": "General Election & Concurrent Bill of Rights Referendum (11 August 2016 — First under 50%+1 Rule)",
+    "winner": "Edgar C. Lungu & running mate Inonge Wina (PF, 50.35% — 1,860,877 votes) defeated Hakainde Hichilema & Geoffrey B. Mwamba (UPND, 47.63% — 1,760,347 votes); PF won 80 of 156 National Assembly seats, UPND 58, Independents 14",
+    "registeredVoters": 6698372,
+    "turnout": "56.45%",
+    "note": "Lungu cleared the new 50%+1 runoff threshold by ~13,000 votes (3,781,505 ballots cast). UPND's election petition was controversially dismissed 3–2 by the Constitutional Court on 5 Sep 2016 on expiry of the 14-day hearing timeframe without merits trial. Concurrent Bill of Rights Referendum won 71.09% Yes among cast ballots (1,852,559 Yes) but failed to meet the statutory threshold of 50% of all ~7.5m eligible adults."
   },
   {
     "year": 2021,
-    "type": "Presidential and general election",
-    "winner": "Hakainde Hichilema",
-    "registeredVoters": null,
-    "turnout": null
+    "type": "General Election (12 August 2021 — Presidential, 156-Seat Parliamentary & Local)",
+    "winner": "Hakainde Hichilema & running mate W. K. Mutale Nalumango (UPND, 59.02% — 2,852,348 votes) defeated incumbent Edgar C. Lungu & Prof. Nkandu Luo (PF, 38.71% — 1,870,780 votes); UPND won 82 National Assembly seats, PF 59, Independents 13",
+    "registeredVoters": 7023499,
+    "turnout": "70.61%",
+    "note": "Zambia's third peaceful defeat of an incumbent governing party, won by a 981,568-vote margin amid surging youth turnout (4,959,332 ballots cast in ECZ consolidated tally)."
   }
 ]
