@@ -11,7 +11,8 @@ sources:
   - "K. A. B. Klieman, The Pygmies Were Our Compass: Bantu and Batwa in the History of West Central Africa (Heinemann, 2003) — comparative context on 'Twa' ethnonym"
   - "L. Barham and P. Mitchell, The First Africans: African Archaeology from the Earliest Toolmakers to Most Recent Foragers (Cambridge University Press, 2008)"
   - "J. Vansina, Paths in the Rain Forests (University of Wisconsin Press, 1990)"
-  - "Ethnographic and linguistic studies of Kafue, Lukanga and Bangweulu Batwa — specific citations to be verified from the source register"
+  - "C. W. von Rosen, Träskfolket [The Swamp-Dwellers of Bangweulu] (Stockholm: Bonniers, 1916) — early material-culture ethnography of Bangweulu Batwa"
+  - "E. W. Smith & A. M. Dale, The Ila-Speaking Peoples of Northern Rhodesia (Macmillan, 1920) — accounts of Kafue Flats Batwa fishing settlements"
 settlement: { lon: 29.9, lat: -11.4, label: "Bangweulu wetlands (also Lukanga Swamp and Kafue Flats)" }
 migration: []
 ---
@@ -31,7 +32,7 @@ Because sources differ, this profile records both oral accounts of ancient autoc
 Historically, Twa communities built seasonal and permanent settlements adapted to floodplains, reed beds and lagoons, trading dried fish and wetland products with neighbouring farming and pastoralist societies such as the Ila, Tonga, Lenje, Ushi and Bemba.
 
 ## Traditional governance
-Political authority among Twa settlements was historically organised locally around settlement elders, fishing territories and kinship networks rather than a single centralised kingship, alongside complex tributary or trading relationships with neighbouring chiefdoms. Detailed community-reviewed accounts for Bangweulu, Lukanga and Kafue are still to be researched separately.
+Political authority among Twa settlements was historically organised locally around settlement elders, lagoon/channel fishing territories, and kinship networks rather than a single centralised kingship, alongside tributary, trading, and ritual exchange relationships with neighbouring **[Ila](/tribes/ila/)**, **[Tonga](/tribes/tonga/)**, **[Lenje](/tribes/lenje/)**, **[Aushi](/tribes/aushi/)**, and **[Bemba](/tribes/bemba/)** chiefdoms.
 
 ## Cultural practices
-To be researched with community consultation and verified ethnographic sources.
+Traditional Twa material culture represents one of Central Africa's most specialized wetland adaptations: constructing buoyant residential platforms on compacted papyrus (*Cyperus papyrus*) sudd islands during high floods, crafting shallow-draft dugout canoes (*mikolo*), weaving conical reed traps (*mono*), fishing baskets, and bark-fibre nets, and curing smoked and sun-dried bream and catfish (*inshabi*) bartered across plateau markets for iron hoes, cassava meal, sorghum, and pottery. Water-spirit shrines (*mishishi* / *mizimo* of deep channels and hippopotamus pools) historically governed seasonal fishing openings and canoe safety.

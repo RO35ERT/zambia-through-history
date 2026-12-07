@@ -5,7 +5,6 @@ import { PageHeader, Prose, Sources, Related, RoutePlates } from "@/components/s
 import { MigrationMap } from "@/components/migration-map/MigrationMap";
 
 type P = { params: Promise<{ slug: string }> };
-export const dynamicParams = false;
 export const generateStaticParams = () => getCommunities().map((c) => ({ slug: c.slug }));
 export async function generateMetadata({ params }: P) {
   return { title: find(getCommunities(), (await params).slug)?.name };

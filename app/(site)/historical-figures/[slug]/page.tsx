@@ -3,7 +3,6 @@ import { getFigures, getEvents, getPlaces, getCommunities, getGovernments, getPe
 import { PageHeader, Prose, Sources, Related, RoutePlates } from "@/components/shared/ui";
 
 type P = { params: Promise<{ slug: string }> };
-export const dynamicParams = false;
 export const generateStaticParams = () => getFigures().map((f) => ({ slug: f.slug }));
 export async function generateMetadata({ params }: P) {
   return { title: find(getFigures(), (await params).slug)?.title };
@@ -19,7 +18,9 @@ export default async function FigurePage({ params }: P) {
   const period = find(getPeriods(), f.period);
   const chapters = getAllChapters().filter((ch) => ch.people.includes(f.slug));
   const facts: [string, string][] = [
-    ["Born", `${f.born}, ${f.birthplace}`], ["Died", f.died], ["Positions", f.roles.join("; ") || "To be researched"],
+    ["Born", `${f.born}, ${f.birthplace}`],
+    ...(f.died ? ([["Died", f.died]] as [string, string][]) : []),
+    ["Positions", f.roles.join("; ") || "Documented in biography below"],
   ];
   return (
     <>

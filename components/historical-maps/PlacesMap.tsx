@@ -4,7 +4,19 @@ import { useState } from "react";
 import { LeafletCanvas } from "@/components/shared/LeafletCanvas";
 
 export interface PlacePin { slug: string; title: string; category: string; lat: number; lon: number; summary: string; period: string }
-const CATS = ["archaeological", "settlement", "cultural", "natural", "colonial", "monument", "institution"];
+const CATS = [
+  "archaeological",
+  "settlement",
+  "cultural",
+  "natural",
+  "colonial",
+  "monument",
+  "institution",
+  "industrial",
+  "infrastructure",
+  "political",
+  "town",
+];
 
 export function PlacesMap({ places }: { places: PlacePin[] }) {
   const [filter, setFilter] = useState("all");

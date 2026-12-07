@@ -1,8 +1,12 @@
 import type { NextConfig } from "next";
 
-// Static-first: the whole site is pre-rendered into ./out (no server, no database).
+const isProd = process.env.NODE_ENV === "production";
+
+// Static-first: `next build` pre-renders the entire site into ./out (no server, no database).
+// Omitting `output: "export"` during `next dev` ensures newly added or updated Markdown records
+// resolve on-demand without stale boot-time `generateStaticParams` 404s.
 const nextConfig: NextConfig = {
-  output: "export",
+  ...(isProd ? { output: "export" } : {}),
   trailingSlash: true,
   images: { unoptimized: true },
 };

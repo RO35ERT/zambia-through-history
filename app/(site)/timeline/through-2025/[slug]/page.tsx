@@ -4,7 +4,6 @@ import { getThrough2025Chapters, find } from "@/lib/content";
 import { PeriodChapterView } from "@/components/timeline/PeriodChapterView";
 
 type P = { params: Promise<{ slug: string }> };
-export const dynamicParams = false;
 export const generateStaticParams = () => getThrough2025Chapters().map((c) => ({ slug: c.slug }));
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const c = find(getThrough2025Chapters(), (await params).slug);

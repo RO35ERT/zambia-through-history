@@ -104,7 +104,7 @@ export interface Ceremony extends Base {
 
 export interface Figure extends Base {
   born: string;
-  died: string;
+  died: string | null;
   birthplace: string;
   period: string;
   roles: string[];
@@ -140,4 +140,8 @@ export type PlaceCategory =
   | "natural"
   | "colonial"
   | "monument"
-  | "institution";
+  | "institution"
+  | "industrial"
+  | "infrastructure"
+  | "political"
+  | "town";

@@ -3,7 +3,6 @@ import { getCeremonies, getCommunities, find } from "@/lib/content";
 import { PageHeader, Prose, Sources, Related, RoutePlates } from "@/components/shared/ui";
 
 type P = { params: Promise<{ slug: string }> };
-export const dynamicParams = false;
 export const generateStaticParams = () => getCeremonies().map((c) => ({ slug: c.slug }));
 export async function generateMetadata({ params }: P) {
   return { title: find(getCeremonies(), (await params).slug)?.title };

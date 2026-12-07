@@ -5,7 +5,6 @@ import { PageHeader, Prose, Sources, Related, RoutePlates } from "@/components/s
 import { CabinetChart } from "@/components/government/CabinetChart";
 
 type P = { params: Promise<{ slug: string }> };
-export const dynamicParams = false;
 export const generateStaticParams = () => getGovernments().map((g) => ({ slug: g.slug }));
 export async function generateMetadata({ params }: P) {
   return { title: find(getGovernments(), (await params).slug)?.title };

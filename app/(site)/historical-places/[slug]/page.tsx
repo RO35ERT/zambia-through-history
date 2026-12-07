@@ -3,7 +3,6 @@ import { getPlaces, getFigures, getEvents, getCommunities, getAllChapters, find 
 import { PageHeader, Prose, Sources, Related, RoutePlates } from "@/components/shared/ui";
 
 type P = { params: Promise<{ slug: string }> };
-export const dynamicParams = false;
 export const generateStaticParams = () => getPlaces().map((p) => ({ slug: p.slug }));
 export async function generateMetadata({ params }: P) {
   return { title: find(getPlaces(), (await params).slug)?.title };

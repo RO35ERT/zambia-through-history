@@ -4,7 +4,6 @@ import { getPostIndependenceChapters, find } from "@/lib/content";
 import { PeriodChapterView } from "@/components/timeline/PeriodChapterView";
 
 type P = { params: Promise<{ slug: string }> };
-export const dynamicParams = false;
 export const generateStaticParams = () => getPostIndependenceChapters().map((c) => ({ slug: c.slug }));
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const c = find(getPostIndependenceChapters(), (await params).slug);
