@@ -35,6 +35,7 @@ const byTitle = (a: Base, b: Base) => a.title.localeCompare(b.title);
 export const PERIOD_CHAPTER_DIRS: Record<string, { dir: string; base: string }> = {
   "a-prehistoric": { dir: "timeline/prehistory", base: "/timeline/prehistory/" },
   "b-pre-colonial": { dir: "timeline/pre-colonial", base: "/timeline/pre-colonial/" },
+  "c-colonial": { dir: "timeline/colonial", base: "/timeline/colonial/" },
 };
 
 export function getPeriodChapters(periodSlug: string): PrehistoryChapter[] {
@@ -55,6 +56,7 @@ export function getPeriodChapters(periodSlug: string): PrehistoryChapter[] {
 
 export const getPrehistoryChapters = () => getPeriodChapters("a-prehistoric");
 export const getPrecolonialChapters = () => getPeriodChapters("b-pre-colonial");
+export const getColonialChapters = () => getPeriodChapters("c-colonial");
 export const getAllChapters = (): PrehistoryChapter[] =>
   Object.keys(PERIOD_CHAPTER_DIRS).flatMap((k) => getPeriodChapters(k));
 
