@@ -1,33 +1,34 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { getPeriods, getPrehistoryChapters, getEvents } from "@/lib/content";
+import { getPeriods, getPeriodChapters, getEvents } from "@/lib/content";
 import { PageHeader } from "@/components/shared/ui";
 
 export const metadata: Metadata = { title: "Timeline" };
 
 export default function TimelinePage() {
   const periods = getPeriods();
-  const prehistory = getPrehistoryChapters();
   const events = getEvents();
   return (
     <>
-      <PageHeader title="Zambia's Historical Timeline" intro="Choose a period, then an event, to read a more detailed account." />
+      <PageHeader title="Zambia's Historical Timeline" intro="Choose a period, chapter, or event to read its full archival account." />
       <p className="mb-6 flex gap-4 underline">
         <Link href="/timeline/governments/">Governments</Link>
         <Link href="/timeline/elections/">Elections</Link>
       </p>
       <ol className="relative ml-3 border-l-2 border-[var(--rust)] pl-6">
-        {periods.map((p) => (
+        {periods.map((p) => {
+          const chapters = getPeriodChapters(p.slug);
+          return (
           <li key={p.slug} className="mb-10">
             <span className="absolute -left-[9px] mt-2 h-4 w-4 rounded-full bg-[var(--rust)]" aria-hidden />
             <h2 className="font-serif text-2xl font-bold"><Link href={`/timeline/${p.slug}/`} className="hover:underline">{p.title}</Link></h2>
             <p className="text-sm text-stone-600">{p.span}</p>
             <p className="mt-1 max-w-2xl">{p.summary}</p>
-            {p.slug === "a-prehistoric" && (
+            {chapters.length > 0 && (
               <ul className="mt-2 flex flex-wrap gap-2 text-xs">
-                {prehistory.map((ch) => (
+                {chapters.map((ch) => (
                   <li key={ch.slug}>
-                    <Link href={`/timeline/prehistory/${ch.slug}/`} className="btn no-underline">
+                    <Link href={ch.href} className="btn no-underline">
                       {ch.order}. {ch.title}
                     </Link>
                   </li>
@@ -40,7 +41,8 @@ export default function TimelinePage() {
               ))}
             </ul>
           </li>
-        ))}
+          );
+        })}
       </ol>
     </>
   );

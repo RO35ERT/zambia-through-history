@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getCommunities, getCeremonies, find } from "@/lib/content";
+import { getCommunities, getCeremonies, getAllChapters, getPlaces, getFigures, find } from "@/lib/content";
 import { PageHeader, Prose, Sources, Related } from "@/components/shared/ui";
 import { MigrationMap } from "@/components/migration-map/MigrationMap";
 
@@ -17,6 +17,9 @@ export default async function CommunityPage({ params }: P) {
   if (!c) notFound();
   const related = c.related.map((r) => find(all, r)).filter((x) => !!x);
   const ceremonies = getCeremonies().filter((x) => x.community === c.slug);
+  const chapters = getAllChapters().filter((ch) => ch.communities.includes(c.slug));
+  const places = getPlaces().filter((p) => p.communities.includes(c.slug));
+  const figures = getFigures().filter((f) => f.communities.includes(c.slug));
   const facts: [string, string][] = [
     ["Alternative names", c.altNames.join(", ") || "To be researched"],
     ["Language", c.language],
@@ -47,6 +50,9 @@ export default async function CommunityPage({ params }: P) {
       {["Origins", "Settlement and development", "Cultural practices"].map((h) => !c.html.includes(h) && (
         <section key={h} className="mt-4"><h2 className="font-serif text-xl font-bold">{h}</h2><p className="text-stone-600">To be researched.</p></section>
       ))}
+      <Related title="Timeline chapters" items={chapters.map((ch) => ({ href: ch.href, label: ch.title }))} />
+      <Related title="Historical figures" items={figures.map((f) => ({ href: `/historical-figures/${f.slug}/`, label: f.title }))} />
+      <Related title="Historical places" items={places.map((p) => ({ href: `/historical-places/${p.slug}/`, label: p.title }))} />
       <Related title="Related communities" items={related.map((r) => ({ href: `/tribes/${r!.slug}/`, label: r!.name }))} />
       <Related title="Traditional ceremonies" items={ceremonies.map((x) => ({ href: `/tribes/ceremonies/${x.slug}/`, label: x.title }))} />
       <p className="mt-6"><Link className="underline" href="/tribes/societies/">How societies organised authority</Link></p>

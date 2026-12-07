@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import {
   getPeriods,
-  getPrehistoryChapters,
+  getPeriodChapters,
   getEvents,
   getFigures,
   getGovernments,
@@ -25,21 +25,32 @@ export default async function PeriodPage({ params }: P) {
   const period = find(getPeriods(), (await params).period);
   if (!period) notFound();
   const isPrehistory = period.slug === "a-prehistoric";
-  const chapters = isPrehistory ? getPrehistoryChapters() : [];
+  const chapters = getPeriodChapters(period.slug);
   const events = getEvents().filter((e) => e.period === period.slug);
+
+  const chapterPeopleSlugs = new Set(chapters.flatMap((c) => c.people));
   const PREHISTORY_RESEARCHERS = ["j-desmond-clark", "david-phillipson", "francis-musonda"];
+  const PRECOLONIAL_SCHOLARS = ["mutumba-mainga"];
   const people = getFigures().filter(
-    (f) => f.period === period.slug || (isPrehistory && PREHISTORY_RESEARCHERS.includes(f.slug))
+    (f) =>
+      f.period === period.slug ||
+      chapterPeopleSlugs.has(f.slug) ||
+      (isPrehistory && PREHISTORY_RESEARCHERS.includes(f.slug)) ||
+      (period.slug === "b-pre-colonial" && PRECOLONIAL_SCHOLARS.includes(f.slug))
   );
+
   const govs =
     period.slug === "e-post-independence" || period.slug === "f-through-2025" ? getGovernments() : [];
 
-  const prehistoryPlaceSlugs = isPrehistory
-    ? Array.from(new Set(chapters.flatMap((c) => c.places)))
-    : [];
-  const allPlaces = isPrehistory ? getPlaces() : [];
-  const places = prehistoryPlaceSlugs.map((s) => find(allPlaces, s)).filter((x) => !!x);
-  const twa = isPrehistory ? find(getCommunities(), "twa") : undefined;
+  const placeSlugs = Array.from(new Set(chapters.flatMap((c) => c.places)));
+  const allPlaces = placeSlugs.length ? getPlaces() : [];
+  const places = placeSlugs.map((s) => find(allPlaces, s)).filter((x) => !!x);
+
+  const communitySlugs = isPrehistory
+    ? ["twa"]
+    : Array.from(new Set(chapters.flatMap((c) => c.communities)));
+  const allCommunities = communitySlugs.length ? getCommunities() : [];
+  const communities = communitySlugs.map((s) => find(allCommunities, s)).filter((x) => !!x);
 
   return (
     <>
@@ -58,7 +69,7 @@ export default async function PeriodPage({ params }: P) {
           </h2>
           <Grid>
             {chapters.map((c) => (
-              <Card key={c.slug} href={`/timeline/prehistory/${c.slug}/`} title={`${c.order}. ${c.title}`}>
+              <Card key={c.slug} href={c.href} title={`${c.order}. ${c.title}`}>
                 <div className="mono text-xs">{c.span}</div>
                 <div className="mt-1">{c.summary}</div>
               </Card>
@@ -71,7 +82,7 @@ export default async function PeriodPage({ params }: P) {
       <ul className="list-disc pl-5">{period.topics.map((t) => <li key={t}>{t}</li>)}</ul>
 
       <h2 className="mt-6 font-serif text-xl font-bold">Events and dated benchmarks</h2>
-      {events.length ? (
+      {events.length || isPrehistory ? (
         <ul className="list-disc pl-5">
           {events.map((e) => (
             <li key={e.slug}>
@@ -108,12 +119,15 @@ export default async function PeriodPage({ params }: P) {
       <Prose html={period.html} />
 
       <Related
-        title="Archaeological sites and places"
-        items={places.map((p) => ({ href: `/historical-places/${p!.slug}/`, label: p!.title }))}
+        title="Communities and societies"
+        items={communities.map((c) => ({
+          href: `/tribes/${c!.slug}/`,
+          label: isPrehistory && c!.slug === "twa" ? `${c!.name} (oral traditions & debate)` : c!.name,
+        }))}
       />
       <Related
-        title="Related communities"
-        items={twa ? [{ href: `/tribes/${twa.slug}/`, label: `${twa.name} (oral traditions & debate)` }] : []}
+        title="Historical places and sites"
+        items={places.map((p) => ({ href: `/historical-places/${p!.slug}/`, label: p!.title }))}
       />
       <Related
         title="Related people and researchers"

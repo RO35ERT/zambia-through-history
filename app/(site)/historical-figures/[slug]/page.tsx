@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getFigures, getEvents, getPlaces, getCommunities, getGovernments, getPeriods, find } from "@/lib/content";
+import { getFigures, getEvents, getPlaces, getCommunities, getGovernments, getPeriods, getAllChapters, find } from "@/lib/content";
 import { PageHeader, Prose, Sources, Related } from "@/components/shared/ui";
 
 type P = { params: Promise<{ slug: string }> };
@@ -17,6 +17,7 @@ export default async function FigurePage({ params }: P) {
   const communities = getCommunities().filter((c) => f.communities.includes(c.slug));
   const govs = getGovernments().filter((g) => f.governments.includes(g.slug));
   const period = find(getPeriods(), f.period);
+  const chapters = getAllChapters().filter((ch) => ch.people.includes(f.slug));
   const facts: [string, string][] = [
     ["Born", `${f.born}, ${f.birthplace}`], ["Died", f.died], ["Positions", f.roles.join("; ") || "To be researched"],
   ];
@@ -28,6 +29,7 @@ export default async function FigurePage({ params }: P) {
       </dl>
       <Prose html={f.html} />
       <Related title="Period" items={period ? [{ href: `/timeline/${period.slug}/`, label: period.title }] : []} />
+      <Related title="Timeline chapters" items={chapters.map((ch) => ({ href: ch.href, label: ch.title }))} />
       <Related title="Governments" items={govs.map((g) => ({ href: `/timeline/governments/${g.slug}/`, label: g.title }))} />
       <Related title="Events" items={events.map((e) => ({ href: `/major-events/${e.slug}/`, label: e.title }))} />
       <Related title="Places" items={places.map((p) => ({ href: `/historical-places/${p.slug}/`, label: p.title }))} />

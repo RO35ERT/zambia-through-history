@@ -29,7 +29,13 @@ export interface PrehistoryChapter extends Base {
   span: string;
   evidence: Evidence;
   places: string[];
+  communities: string[];
+  people: string[];
+  events: string[];
+  periodSlug: string;
+  href: string;
 }
+export type PeriodChapter = PrehistoryChapter;
 
 export interface Government extends Base {
   order: number;
