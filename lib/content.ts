@@ -37,6 +37,7 @@ export const PERIOD_CHAPTER_DIRS: Record<string, { dir: string; base: string }> 
   "b-pre-colonial": { dir: "timeline/pre-colonial", base: "/timeline/pre-colonial/" },
   "c-colonial": { dir: "timeline/colonial", base: "/timeline/colonial/" },
   "d-independence-movement": { dir: "timeline/independence-movement", base: "/timeline/independence-movement/" },
+  "e-post-independence": { dir: "timeline/post-independence", base: "/timeline/post-independence/" },
 };
 
 export function getPeriodChapters(periodSlug: string): PrehistoryChapter[] {
@@ -59,6 +60,7 @@ export const getPrehistoryChapters = () => getPeriodChapters("a-prehistoric");
 export const getPrecolonialChapters = () => getPeriodChapters("b-pre-colonial");
 export const getColonialChapters = () => getPeriodChapters("c-colonial");
 export const getIndependenceChapters = () => getPeriodChapters("d-independence-movement");
+export const getPostIndependenceChapters = () => getPeriodChapters("e-post-independence");
 export const getAllChapters = (): PrehistoryChapter[] =>
   Object.keys(PERIOD_CHAPTER_DIRS).flatMap((k) => getPeriodChapters(k));
 

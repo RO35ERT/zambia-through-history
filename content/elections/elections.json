@@ -1,17 +1,124 @@
 [
- {"year":1964,"type":"General election","winner":"UNIP (Kenneth Kaunda became Prime Minister, then President)","registeredVoters":null,"turnout":null,"note":"Figures to be verified."},
- {"year":1968,"type":"Presidential and general election","winner":"Kenneth Kaunda","registeredVoters":null,"turnout":null},
- {"year":1973,"type":"Presidential and general election (one-party)","winner":"Kenneth Kaunda","registeredVoters":null,"turnout":null},
- {"year":1978,"type":"Presidential and general election (one-party)","winner":"Kenneth Kaunda","registeredVoters":null,"turnout":null},
- {"year":1983,"type":"Presidential and general election (one-party)","winner":"Kenneth Kaunda","registeredVoters":null,"turnout":null},
- {"year":1988,"type":"Presidential and general election (one-party)","winner":"Kenneth Kaunda","registeredVoters":null,"turnout":null},
- {"year":1991,"type":"Presidential and general election (multiparty)","winner":"Frederick Chiluba","registeredVoters":null,"turnout":null},
- {"year":1996,"type":"Presidential and general election","winner":"Frederick Chiluba","registeredVoters":null,"turnout":null},
- {"year":2001,"type":"Presidential and general election","winner":"Levy Mwanawasa","registeredVoters":null,"turnout":null,"note":"Results were contested; discrepancies between sources to be documented."},
- {"year":2006,"type":"Presidential and general election","winner":"Levy Mwanawasa","registeredVoters":null,"turnout":null},
- {"year":2008,"type":"Presidential by-election","winner":"Rupiah Banda","registeredVoters":null,"turnout":null},
- {"year":2011,"type":"Presidential and general election","winner":"Michael Sata","registeredVoters":null,"turnout":null},
- {"year":2015,"type":"Presidential by-election","winner":"Edgar Lungu","registeredVoters":null,"turnout":null},
- {"year":2016,"type":"Presidential and general election","winner":"Edgar Lungu","registeredVoters":null,"turnout":null,"note":"Margin and petition outcome to be documented from official sources."},
- {"year":2021,"type":"Presidential and general election","winner":"Hakainde Hichilema","registeredVoters":null,"turnout":null}
+  {
+    "year": 1964,
+    "type": "Pre-independence General Election (20–21 January 1964)",
+    "winner": "UNIP won 55 of 65 Main Roll seats (ANC 10; NPP 10 Reserved European seats); Kenneth Kaunda became Prime Minister, then elected unopposed first President upon independence (Oct 1964)",
+    "registeredVoters": 1392244,
+    "turnout": "~94.8% on contested Main Roll seats",
+    "note": "First universal-adult-suffrage election. 24 UNIP seats were returned unopposed, so raw ballot counts cover the 41 contested Main Roll constituencies."
+  },
+  {
+    "year": 1968,
+    "type": "Presidential and General Election (19 December 1968 — Multiparty)",
+    "winner": "Kenneth Kaunda (UNIP, 81.8% of valid presidential ballots); UNIP won 81 of 105 elected seats, Harry Nkumbula's ANC won 23 seats (plus 1 Independent)",
+    "registeredVoters": 1587966,
+    "turnout": "87.1% (presidential) / 82.5% (parliamentary contested seats)",
+    "note": "30 UNIP parliamentary candidates were returned unopposed; ANC swept Barotseland (Western Province) and Southern Province."
+  },
+  {
+    "year": 1969,
+    "type": "National Constitutional Referendum (17 June 1969)",
+    "winner": "'Yes' carried (1,103,335 Yes vs. 192,158 No — 85.17% of valid votes, representing 59.5% of all registered voters)",
+    "registeredVoters": 1854114,
+    "turnout": "69.8%",
+    "note": "Repealed the constitutional requirement for public referenda to amend entrenched clauses (enabling the Matero mining reforms and termination of the Barotseland Agreement 1964)."
+  },
+  {
+    "year": 1973,
+    "type": "Presidential Confirmation & General Election (5 December 1973 — One-Party)",
+    "winner": "Kenneth Kaunda confirmed (88.8% Yes, 11.2% No); all 125 elected National Assembly seats contested solely among vetted UNIP candidates",
+    "registeredVoters": 1746107,
+    "turnout": "39.8%",
+    "note": "First election under the 1973 Second Republic One-Party Constitution; sharp drop in turnout from 1968 noted across academic studies."
+  },
+  {
+    "year": 1978,
+    "type": "Presidential Confirmation & General Election (12 December 1978 — One-Party)",
+    "winner": "Kenneth Kaunda confirmed (80.7% Yes, 19.3% No); 125 UNIP National Assembly seats",
+    "registeredVoters": 1971881,
+    "turnout": "66.9%",
+    "note": "Preceded by September 1978 UNIP party constitutional amendments excluding Simon Kapwepwe, Harry Nkumbula, and Robert Chiluwe from the presidential ballot."
+  },
+  {
+    "year": 1983,
+    "type": "Presidential Confirmation & General Election (27 October 1983 — One-Party)",
+    "winner": "Kenneth Kaunda confirmed (95.4% Yes, 4.6% No); 125 UNIP National Assembly seats (party primaries abolished, allowing multiple UNIP candidates directly onto the general ballot)",
+    "registeredVoters": 2417912,
+    "turnout": "65.5%",
+    "note": "Abolition of restrictive party primaries saw over 750 UNIP candidates contest the 125 parliamentary seats, unseating several incumbent ministers."
+  },
+  {
+    "year": 1988,
+    "type": "Presidential Confirmation & General Election (26 October 1988 — One-Party)",
+    "winner": "Kenneth Kaunda confirmed (95.5% Yes, 4.5% No); 125 UNIP National Assembly seats",
+    "registeredVoters": 2600000,
+    "turnout": "58.8%",
+    "note": "Final election of the Second Republic; published registered-voter totals vary slightly between ~2.60 million and ~2.63 million across Electoral Commission and African Elections Database summaries."
+  },
+  {
+    "year": 1991,
+    "type": "Presidential and General Election (31 October 1991 — Multiparty Restoration)",
+    "winner": "Frederick J. T. Chiluba (MMD, 75.76% — 972,705 votes) defeated Kenneth D. Kaunda (UNIP, 24.24% — 311,022 votes); MMD won 125 of 150 parliamentary seats (UNIP 25)",
+    "registeredVoters": 2926457,
+    "turnout": "45.3%",
+    "note": "Historic peaceful transfer of power ending 18 years of one-party rule and 27 years of UNIP administration. Outdated 1988/1990 voter rolls partly accounted for the 45.3% measured turnout despite high enthusiasm."
+  },
+  {
+    "year": 1996,
+    "type": "Presidential and general election",
+    "winner": "Frederick Chiluba",
+    "registeredVoters": null,
+    "turnout": null
+  },
+  {
+    "year": 2001,
+    "type": "Presidential and general election",
+    "winner": "Levy Mwanawasa",
+    "registeredVoters": null,
+    "turnout": null,
+    "note": "Results were contested; discrepancies between sources to be documented."
+  },
+  {
+    "year": 2006,
+    "type": "Presidential and general election",
+    "winner": "Levy Mwanawasa",
+    "registeredVoters": null,
+    "turnout": null
+  },
+  {
+    "year": 2008,
+    "type": "Presidential by-election",
+    "winner": "Rupiah Banda",
+    "registeredVoters": null,
+    "turnout": null
+  },
+  {
+    "year": 2011,
+    "type": "Presidential and general election",
+    "winner": "Michael Sata",
+    "registeredVoters": null,
+    "turnout": null
+  },
+  {
+    "year": 2015,
+    "type": "Presidential by-election",
+    "winner": "Edgar Lungu",
+    "registeredVoters": null,
+    "turnout": null
+  },
+  {
+    "year": 2016,
+    "type": "Presidential and general election",
+    "winner": "Edgar Lungu",
+    "registeredVoters": null,
+    "turnout": null,
+    "note": "Margin and petition outcome to be documented from official sources."
+  },
+  {
+    "year": 2021,
+    "type": "Presidential and general election",
+    "winner": "Hakainde Hichilema",
+    "registeredVoters": null,
+    "turnout": null
+  }
 ]
