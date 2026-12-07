@@ -2,6 +2,7 @@
 import { useState } from "react";
 import type { MigrationStep } from "@/lib/types";
 import { LeafletCanvas } from "@/components/shared/LeafletCanvas";
+import { resolveSourceLink } from "@/lib/source-links";
 
 const COLOR: Record<string, string> = { documented: "#2f5d2f", traditional: "#b4561a", approximate: "#6b6358", disputed: "#9b1c1c" };
 
@@ -32,7 +33,28 @@ export function MigrationMap({ steps, settlement }: Props) {
             <p className="mt-2 text-sm"><span className="stamp" style={{ color: COLOR[step.certainty], borderColor: COLOR[step.certainty] }}>{step.certainty}</span>{" "}
               <span className="catalog-ref">evidence: {step.evidence.replace(/-/g, " ")}</span></p>
             <p className="mt-3">{step.description}</p>
-            <p className="mt-2 text-sm italic">Sources: {step.sources.join("; ")}</p>
+            {step.sources.length > 0 && (
+              <div className="mt-2.5 border-t border-dotted border-[var(--rule)] pt-2 text-xs">
+                <span className="catalog-ref block text-[10px]">Verify step sources:</span>
+                <ul className="mt-1 space-y-1">
+                  {step.sources.map((src) => {
+                    const r = resolveSourceLink(src);
+                    return (
+                      <li key={src}>
+                        <a
+                          href={r.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="italic underline hover:text-[var(--rust)]"
+                        >
+                          {r.text} &nearr;
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            )}
           </>
         ) : (
           <>

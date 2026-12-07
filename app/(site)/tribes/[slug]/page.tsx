@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getCommunities, getCeremonies, getAllChapters, getPlaces, getFigures, find } from "@/lib/content";
 import { PageHeader, Prose, Sources, Related, RoutePlates } from "@/components/shared/ui";
 import { MigrationMap } from "@/components/migration-map/MigrationMap";
+import { resolveSourceLink } from "@/lib/source-links";
 
 type P = { params: Promise<{ slug: string }> };
 export const generateStaticParams = () => getCommunities().map((c) => ({ slug: c.slug }));
@@ -40,7 +41,26 @@ export default async function CommunityPage({ params }: P) {
           <MigrationMap steps={c.migration} settlement={c.settlement} />
           <ol className="mt-6 list-decimal space-y-3 pl-5">
             {c.migration.map((s) => (
-              <li key={s.title}><strong>{s.title}</strong> ({s.place}; {s.period}; {s.certainty}, {s.evidence.replace(/-/g, " ")}). {s.description}</li>
+              <li key={s.title}>
+                <strong>{s.title}</strong> ({s.place}; {s.period}; {s.certainty}, {s.evidence.replace(/-/g, " ")}). {s.description}
+                {s.sources.length > 0 && (
+                  <span className="ml-1.5 text-xs italic text-stone-700">
+                    [Verify:{" "}
+                    {s.sources.map((src, idx) => {
+                      const r = resolveSourceLink(src);
+                      return (
+                        <span key={src}>
+                          {idx > 0 ? "; " : ""}
+                          <a href={r.href} target="_blank" rel="noopener noreferrer" className="underline hover:text-[var(--rust)]">
+                            {r.text} &nearr;
+                          </a>
+                        </span>
+                      );
+                    })}
+                    ]
+                  </span>
+                )}
+              </li>
             ))}
           </ol>
         </>

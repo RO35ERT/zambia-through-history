@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { Status } from "@/lib/types";
 import type { ArchivalPlateItem } from "@/lib/archive-plates";
 import { getPlatesForRoute } from "@/lib/archive-plates";
+import { resolveSourceLink } from "@/lib/source-links";
 
 export function ArchivalPlate({ plate, compact = false }: { plate: ArchivalPlateItem; compact?: boolean }) {
   return (
@@ -70,9 +71,46 @@ export function Prose({ html }: { html: string }) {
 export function Sources({ sources }: { sources: string[] }) {
   return (
     <section className="index-card mt-10 p-4" aria-labelledby="sources">
-      <h2 id="sources" className="catalog-ref">Sources and further reading</h2>
-      <ul className="mt-2 list-disc pl-5 text-stone-700">
-        {sources.map((s) => <li key={s}>{s}</li>)}
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 id="sources" className="catalog-ref">Sources &amp; external verification</h2>
+        <span className="catalog-ref text-[10px] opacity-80">Select any source to verify in external archive or catalog &nearr;</span>
+      </div>
+      <ul className="mt-3 space-y-2.5 pl-0 list-none text-sm text-stone-800">
+        {sources.map((s) => {
+          const resolved = resolveSourceLink(s);
+          return (
+            <li key={s} className="border-b border-dotted border-[var(--rule)] pb-2 last:border-b-0 last:pb-0">
+              <a
+                href={resolved.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-[var(--rust)] underline-offset-2 hover:text-[var(--rust)]"
+              >
+                {resolved.text} <span aria-hidden="true">&nearr;</span>
+              </a>
+              <span className="ml-2 inline-flex flex-wrap items-center gap-1.5 align-baseline">
+                <a
+                  href={resolved.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="catalog-ref inline-block border border-[var(--rule)] bg-[var(--paper)] px-1.5 py-0.5 text-[10px] no-underline hover:border-[var(--rust)] hover:text-[var(--rust)]"
+                >
+                  Verify: {resolved.repository} &nearr;
+                </a>
+                {resolved.catalogHref && (
+                  <a
+                    href={resolved.catalogHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="catalog-ref inline-block border border-[var(--rule)] bg-[var(--paper)] px-1.5 py-0.5 text-[10px] no-underline hover:border-[var(--rust)] hover:text-[var(--rust)]"
+                  >
+                    {resolved.catalogLabel ?? "Library Catalog"} &nearr;
+                  </a>
+                )}
+              </span>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );

@@ -1,31 +1,80 @@
 import type { Metadata } from "next";
 import { getElections } from "@/lib/content";
-import { PageHeader } from "@/components/shared/ui";
+import { PageHeader, Sources } from "@/components/shared/ui";
 
-export const metadata: Metadata = { title: "Elections" };
+export const metadata: Metadata = { title: "National Elections & Referenda (1964–2021)" };
+
+const ELECTION_SOURCES = [
+  "Electoral Commission of Zambia (ECZ), General Election, Presidential By-Election, and National Referendum Official Results Compendia (1996–2021)",
+  "D. C. Mulford, Zambia: The Politics of Independence, 1957–1964 (Oxford University Press, 1967) — January 1964 universal-suffrage poll",
+  "W. Tordoff (ed.), Politics in Zambia (Manchester University Press, 1974) — December 1968 general election & June 1969 constitutional referendum",
+  "M. Bratton, 'Economic Crisis and Political Realignment in Zambia', Comparative Politics 24:4 (1992) & October 1991 transition returns",
+  "Supreme Court of Zambia, Anderson Kambela Mazoka & Others v. Levy Patrick Mwanawasa & Others (SCZ Judgment No. 11 of 2005)",
+  "N. Cheeseman & M. Hinfelaar, 'Parties, Platforms, and Political Mobilization: The Zambian Presidential Election of 2008', African Affairs 109:434 (2010)",
+  "Constitution of Zambia (Amendment) Act, No. 2 of 2016 — 50%+1 presidential runoff threshold, running-mate ticket & fixed August election date",
+];
 
 export default function ElectionsPage() {
   const elections = getElections();
   return (
     <>
-      <PageHeader title="National elections" intro="Basic electoral records up to 2025. Voter numbers and turnout are shown only once reliable figures are confirmed. Where sources differ, the difference is noted." crumbs={[["Timeline", "/timeline/"]]} />
+      <PageHeader
+        title="National Elections & Constitutional Referenda (1964–2021)"
+        intro="Chronological record of every universal-suffrage parliamentary and presidential election and national referendum from January 1964 up to the 31 December 2025 First Edition cut-off—spanning the multiparty First Republic (1964–1972), one-party Second Republic confirmation polls (1973–1988), and multiparty Third Republic (1991–2021)."
+        status="draft"
+        crumbs={[["Timeline", "/timeline/"]]}
+      />
+
+      <div className="mb-6 grid gap-3 sm:grid-cols-3">
+        <div className="index-card p-3.5">
+          <div className="catalog-ref">Electoral System Shifts</div>
+          <p className="mt-1 text-xs leading-relaxed">
+            First-past-the-post pluralities (1964–1972 &amp; 1991–2015), one-party Yes/No presidential confirmations (1973–1988), and the <strong>50%+1 majoritarian &amp; running-mate rule</strong> enacted in January 2016.
+          </p>
+        </div>
+        <div className="index-card p-3.5">
+          <div className="catalog-ref">Three Ruling-Party Turnovers</div>
+          <p className="mt-1 text-xs leading-relaxed">
+            Peaceful incumbent defeats via the ballot box in <strong>October 1991</strong> (UNIP &rarr; MMD), <strong>September 2011</strong> (MMD &rarr; PF), and <strong>August 2021</strong> (PF &rarr; UPND).
+          </p>
+        </div>
+        <div className="index-card p-3.5">
+          <div className="catalog-ref">Turnout &amp; Roll Notes</div>
+          <p className="mt-1 text-xs leading-relaxed">
+            Where published ECZ total-ballot and valid-ballot turnout denominators differ (e.g. 2008, 2011, 2021), both figures and judicial petition outcomes are noted transparently.
+          </p>
+        </div>
+      </div>
+
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[40rem] text-left">
-          <thead><tr className="border-b border-stone-400"><th className="py-2">Year</th><th>Type</th><th>Declared outcome</th><th>Registered voters</th><th>Turnout</th></tr></thead>
+        <table className="w-full min-w-[44rem] text-left text-sm">
+          <thead>
+            <tr className="border-b-2 border-[var(--ink)]">
+              <th className="py-2 pr-3 font-serif">Year</th>
+              <th className="py-2 pr-3 font-serif">Poll &amp; Constitutional Framework</th>
+              <th className="py-2 pr-3 font-serif">Declared Outcome &amp; Archival Notes</th>
+              <th className="py-2 pr-3 font-serif">Registered Voters</th>
+              <th className="py-2 font-serif">Turnout</th>
+            </tr>
+          </thead>
           <tbody>
             {elections.map((e) => (
-              <tr key={`${e.year}-${e.type}`} className="border-b border-stone-200 align-top">
-                <td className="py-2">{e.year}</td>
-                <td>{e.type}</td>
-                <td>{e.winner}{e.note && <div className="text-sm text-stone-600">{e.note}</div>}</td>
-                <td>{e.registeredVoters?.toLocaleString("en") ?? "To be verified"}</td>
-                <td>{e.turnout ?? "To be verified"}</td>
+              <tr key={`${e.year}-${e.type}`} className="border-b border-[var(--rule)] align-top">
+                <td className="py-3 pr-3 font-serif font-bold text-[var(--rust)]">{e.year}</td>
+                <td className="py-3 pr-3 font-medium">{e.type}</td>
+                <td className="py-3 pr-3">
+                  <div>{e.winner}</div>
+                  {e.note && <div className="mt-1 text-xs leading-relaxed text-[var(--ink-soft)]">{e.note}</div>}
+                </td>
+                <td className="py-3 pr-3 font-mono text-xs">{e.registeredVoters?.toLocaleString("en") ?? "To be verified"}</td>
+                <td className="py-3 text-xs">{e.turnout ?? "To be verified"}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <p className="mt-4 text-sm text-stone-600">Status: draft. All records need verification against official sources.</p>
+
+      <Sources sources={ELECTION_SOURCES} />
     </>
   );
 }
