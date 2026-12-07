@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { getFigures, getEvents, getPlaces, getCommunities, getGovernments, getPeriods, getAllChapters, find } from "@/lib/content";
-import { PageHeader, Prose, Sources, Related } from "@/components/shared/ui";
+import { PageHeader, Prose, Sources, Related, RoutePlates } from "@/components/shared/ui";
 
 type P = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -27,6 +27,7 @@ export default async function FigurePage({ params }: P) {
       <dl className="grid max-w-3xl grid-cols-[8rem_1fr] gap-x-4 gap-y-2">
         {facts.map(([k, v]) => (<div key={k} className="contents"><dt className="font-semibold">{k}</dt><dd>{v}</dd></div>))}
       </dl>
+      <RoutePlates route={`/historical-figures/${f.slug}/`} />
       <Prose html={f.html} />
       <Related title="Period" items={period ? [{ href: `/timeline/${period.slug}/`, label: period.title }] : []} />
       <Related title="Timeline chapters" items={chapters.map((ch) => ({ href: ch.href, label: ch.title }))} />

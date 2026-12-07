@@ -1,0 +1,253 @@
+export interface ArchivalPlateItem {
+  id: string;
+  src: string;
+  alt: string;
+  title: string;
+  era: string;
+  year: string;
+  caption: string;
+  credit: string;
+  primaryHref: string;
+  primaryLabel: string;
+  /** Route paths (with trailing slash) where this plate appears in the record header/body */
+  routes: string[];
+}
+
+export const ARCHIVE_PLATES: ArchivalPlateItem[] = [
+  {
+    id: "ZTH-PLT-001",
+    src: "/images/archive/kalambo-wood-476k.webp",
+    alt: "Excavated 476,000-year-old notched interlocking wood logs from Kalambo Falls showing stone-tool shaping marks",
+    title: "Interlocking Structural Wood at Kalambo Falls (~476,000 ya)",
+    era: "Prehistoric Zambia",
+    year: "c. 476,000 years ago (excavated 2019; published 2023)",
+    caption: "Stone-tool shaping marks on the upper surface and transverse notch of the interlocking bushwillow (Combretum zeyheri) structure excavated in waterlogged deposits at Site BLB, Kalambo Falls.",
+    credit: "L. Barham, G. A. T. Duller, I. Candy et al., Nature 622 (2023) · CC BY 4.0 via Wikimedia Commons",
+    primaryHref: "/timeline/prehistory/02-earlier-stone-age/",
+    primaryLabel: "The Earlier Stone Age",
+    routes: [
+      "/timeline/a-prehistoric/",
+      "/timeline/prehistory/02-earlier-stone-age/",
+      "/major-events/kalambo-wood-structure-2023/",
+    ],
+  },
+  {
+    id: "ZTH-PLT-002",
+    src: "/images/archive/kalambo-falls.jpg",
+    alt: "Kalambo Falls dropping into the Rift escarpment gorge on the Zambia–Tanzania border",
+    title: "Kalambo Falls Gorge and Basin",
+    era: "Prehistoric Zambia",
+    year: "Geological & Pleistocene landscape",
+    caption: "The 235-metre Kalambo Falls plunging toward the Lake Tanganyika Rift trough; upstream riverine sediments preserved nearly half a million years of Acheulean, Sangoan, Lupemban, and Iron Age occupation.",
+    credit: "Photograph by Worldtraveller · CC BY-SA 3.0 via Wikimedia Commons",
+    primaryHref: "/historical-places/kalambo-falls/",
+    primaryLabel: "Kalambo Falls",
+    routes: [
+      "/historical-places/kalambo-falls/",
+      "/timeline/prehistory/01-paleoenvironment-and-geography/",
+    ],
+  },
+  {
+    id: "ZTH-PLT-003",
+    src: "/images/archive/kabwe-skull.jpg",
+    alt: "Kabwe 1 (Broken Hill) Middle Pleistocene hominin cranium showing prominent brow ridges",
+    title: "Kabwe 1 ('Broken Hill') Hominin Cranium (~299,000 ya)",
+    era: "Prehistoric Zambia",
+    year: "c. 299,000 ± 25,000 years ago (unearthed 17 June 1921)",
+    caption: "Cast/specimen view of Kabwe 1 (Homo rhodesiensis / Homo heidelbergensis), recovered from the Bone Cave at Broken Hill (Kabwe) in June 1921 and dated by uranium-series methods in 2020.",
+    credit: "Photograph by Hhmb · CC BY-SA 3.0 via Wikimedia Commons",
+    primaryHref: "/historical-places/kabwe-broken-hill/",
+    primaryLabel: "Kabwe (Broken Hill)",
+    routes: [
+      "/timeline/prehistory/03-sangoan-lupemban-and-msa/",
+      "/historical-places/kabwe-broken-hill/",
+      "/major-events/kabwe-skull-1921/",
+    ],
+  },
+  {
+    id: "ZTH-PLT-004",
+    src: "/images/archive/lewanika-court-reception.jpg",
+    alt: "Late 1880s archival photograph of a formal royal reception at Litunga Lewanika's court in Bulozi",
+    title: "Royal Reception at Litunga Lewanika's Court in Bulozi",
+    era: "Pre-colonial Zambia",
+    year: "c. 1886–1887",
+    caption: "Rare pre-colonial photograph of a royal reception at Litunga Lewanika's court on the Barotse Floodplain prior to the 1890 Lochner treaty, recorded by the Mission du Zambèze.",
+    credit: "Jullien Frères, Geneva (Mission du Zambèze, c. 1886–1887) · Public Domain",
+    primaryHref: "/timeline/b-pre-colonial/",
+    primaryLabel: "Pre-colonial Zambia",
+    routes: [
+      "/timeline/b-pre-colonial/",
+      "/timeline/pre-colonial/05-bulozi-upper-zambezi-and-western-societies/",
+      "/historical-places/lealui/",
+      "/major-events/lochner-concession-1890/",
+    ],
+  },
+  {
+    id: "ZTH-PLT-005",
+    src: "/images/archive/lewanika-edinburgh-1902.jpg",
+    alt: "Portrait photograph of Litunga Lewanika of Barotseland during his 1902 diplomatic visit to Britain",
+    title: "Litunga Lewanika (Lubosi) of Barotseland",
+    era: "Pre-colonial & Early Colonial",
+    year: "1902",
+    caption: "Litunga Lewanika photographed in Edinburgh during his 1902 diplomatic visit to the United Kingdom for the coronation of King Edward VII.",
+    credit: "G. H. Tod (1902) · Public Domain via Wikimedia Commons",
+    primaryHref: "/historical-figures/lewanika/",
+    primaryLabel: "Litunga Lewanika (Lubosi)",
+    routes: [
+      "/historical-figures/lewanika/",
+      "/tribes/lozi/",
+      "/timeline/colonial/01-imperial-scramble-and-bsac-treaties/",
+    ],
+  },
+  {
+    id: "ZTH-PLT-006",
+    src: "/images/archive/kuomboka-barge.jpg",
+    alt: "The royal striped barge Nalikwanda manned by paddlers on the flooded Barotse Plain during Kuomboka",
+    title: "The Royal Barge Nalikwanda During Kuomboka",
+    era: "Pre-colonial & Living Heritage",
+    year: "Traditional royal transhumance",
+    caption: "Paddlers in red berets propel the black-and-white striped royal barge across the flooded Barotse Plain from Lealui to Limulunga—continuing Bulozi's centuries-old floodplain statecraft.",
+    credit: "Photograph by Jae zambia · CC BY-SA 4.0 via Wikimedia Commons",
+    primaryHref: "/tribes/ceremonies/kuomboka/",
+    primaryLabel: "Kuomboka Ceremony",
+    routes: [
+      "/tribes/ceremonies/kuomboka/",
+    ],
+  },
+  {
+    id: "ZTH-PLT-007",
+    src: "/images/archive/chokwe-pwo-mask.jpg",
+    alt: "Carved wooden Chokwe Pwo female ancestor mask with incised scarification motifs and woven raffia",
+    title: "Classical Chokwe Pwo Ancestral Mask",
+    era: "Pre-colonial & North-Western Heritage",
+    year: "Early–mid 20th century tradition",
+    caption: "Wood and raffia Pwo ('woman') mask honouring the founding female ancestor in matrilineal Chokwe, Luvale, Luchazi, and Mbunda mukanda/makishi masquerade traditions.",
+    credit: "Chazen Museum of Art (Photo: Daderot) · CC0 Public Domain Dedication",
+    primaryHref: "/tribes/chokwe/",
+    primaryLabel: "Chokwe Community Profile",
+    routes: [
+      "/tribes/chokwe/",
+      "/tribes/ceremonies/likumbi-lya-mize/",
+    ],
+  },
+  {
+    id: "ZTH-PLT-008",
+    src: "/images/archive/mosi-oa-tunya-archival.jpg",
+    alt: "Early twentieth-century archival photographic plate of the Main Fall at Mosi-oa-Tunya (Victoria Falls)",
+    title: "Mosi-oa-Tunya (Victoria Falls) — Early Archival Plate",
+    era: "Natural & Sacred Heritage",
+    year: "Early 20th century",
+    caption: "Archival view of the Main Fall and rising spray column at Mosi-oa-Tunya ('The Smoke That Thunders'), sacred shrine landscape of Leya and Toka custodians and site of Early Stone Age river-gravel assemblages.",
+    credit: "Smithsonian Institution Libraries (Souvenir of Victoria Falls) · No known copyright restrictions / Public Domain",
+    primaryHref: "/historical-places/victoria-falls/",
+    primaryLabel: "Victoria Falls (Mosi-oa-Tunya)",
+    routes: [
+      "/historical-places/victoria-falls/",
+      "/tribes/leya/",
+    ],
+  },
+  {
+    id: "ZTH-PLT-009",
+    src: "/images/archive/victoria-falls-bridge-1905.jpg",
+    alt: "The newly completed steel arch of the Victoria Falls Railway Bridge spanning the Zambezi gorge in November 1905",
+    title: "Completion of the Victoria Falls Railway Bridge (1905)",
+    era: "Colonial Zambia / Northern Rhodesia",
+    year: "November 1905",
+    caption: "The steel arch bridge across the Zambezi gorge at Livingstone shortly after its opening in 1905, carrying the Cape-to-Congo railway onto the Zambian plateau toward Broken Hill and the Copperbelt.",
+    credit: "Archival photograph (November 1905) · Public Domain via Wikimedia Commons",
+    primaryHref: "/timeline/colonial/03-company-administration-tax-and-land/",
+    primaryLabel: "BSAC Rule, Hut Tax & the Railway",
+    routes: [
+      "/timeline/c-colonial/",
+      "/timeline/colonial/03-company-administration-tax-and-land/",
+      "/historical-places/livingstone-maramba/",
+    ],
+  },
+  {
+    id: "ZTH-PLT-010",
+    src: "/images/archive/nkana-mine-headgear.jpg",
+    alt: "Steel mine shaft headgear rising above the Nkana underground copper mine at Kitwe on the Copperbelt",
+    title: "Underground Shaft Headgear at Nkana Mine, Kitwe",
+    era: "Colonial Zambia / Copperbelt",
+    year: "Copperbelt industrial era",
+    caption: "Shaft winding headgear at Nkana (Kitwe), flagship Anglo American underground copper mine and central arena of the April 1940 mineworkers' strike and the 1949 founding of the African Mineworkers' Union.",
+    credit: "Photograph by Per Arne Wilson · CC BY-SA 3.0 via Wikimedia Commons",
+    primaryHref: "/timeline/colonial/06-the-copperbelt-industrial-revolution/",
+    primaryLabel: "The Copperbelt Industrial Revolution",
+    routes: [
+      "/timeline/colonial/06-the-copperbelt-industrial-revolution/",
+      "/timeline/colonial/07-mineworkers-strikes-and-labour-movement/",
+      "/major-events/copperbelt-strikes/",
+    ],
+  },
+  {
+    id: "ZTH-PLT-011",
+    src: "/images/archive/roy-welensky.jpg",
+    alt: "Archival portrait photograph of Sir Roy Welensky, Prime Minister of the Federation of Rhodesia and Nyasaland",
+    title: "Sir Roy Welensky (c. 1960)",
+    era: "Colonial & Federal Era",
+    year: "c. 1960",
+    caption: "Broken Hill railway unionist and settler politician Sir Roy Welensky, chief Northern Rhodesian proponent and second Prime Minister (1956–1963) of the Federation of Rhodesia and Nyasaland.",
+    credit: "Archival press portrait (c. 1960) · Public Domain via Wikimedia Commons",
+    primaryHref: "/historical-figures/roy-welensky/",
+    primaryLabel: "Sir Roy Welensky",
+    routes: [
+      "/historical-figures/roy-welensky/",
+      "/major-events/federation-1953/",
+    ],
+  },
+  {
+    id: "ZTH-PLT-012",
+    src: "/images/archive/kariba-dam-construction.jpg",
+    alt: "1955 archival photograph of early cofferdam and gorge construction works on the Zambezi River for Kariba Dam",
+    title: "Construction of the Kariba Hydroelectric Dam on the Zambezi",
+    era: "Independence Movement / Federal Era",
+    year: "1955",
+    caption: "Early gorge and cofferdam works at Kariba (1955)—the flagship Federal infrastructure project built to power the Copperbelt, whose rising waters displaced ~57,000 Gwembe Valley Tonga villagers without compensation for lost alluvial gardens.",
+    credit: "Photograph by Terrence Spencer (1955) · Public Domain via Wikimedia Commons",
+    primaryHref: "/timeline/independence-movement/02-federation-kariba-and-gwembe-displacement/",
+    primaryLabel: "Federation, Kariba & Gwembe Displacement",
+    routes: [
+      "/timeline/independence-movement/02-federation-kariba-and-gwembe-displacement/",
+      "/major-events/kariba-resettlement-chisamu-1958/",
+    ],
+  },
+  {
+    id: "ZTH-PLT-013",
+    src: "/images/archive/kenneth-kaunda-1968.jpg",
+    alt: "Archival photograph of President Kenneth David Kaunda in July 1968",
+    title: "Dr. Kenneth David Kaunda, First President of Zambia",
+    era: "Independence Movement & First Republic",
+    year: "July 1968",
+    caption: "Kenneth David Kaunda (1924–2021), leader of ZANC (1958) and UNIP (1960), Prime Minister during self-government (January–October 1964), and founding President of the Republic of Zambia, photographed in July 1968.",
+    credit: "Photograph by Urpo Rouhiainen (28 July 1968) · CC BY 4.0 via Wikimedia Commons",
+    primaryHref: "/historical-figures/kenneth-kaunda/",
+    primaryLabel: "Kenneth David Kaunda",
+    routes: [
+      "/historical-figures/kenneth-kaunda/",
+      "/major-events/independence-1964/",
+      "/timeline/governments/01-kaunda-first-republic/",
+    ],
+  },
+  {
+    id: "ZTH-PLT-014",
+    src: "/images/archive/freedom-statue-lusaka.jpg",
+    alt: "The Freedom Statue on Independence Avenue in Lusaka depicting a freedom fighter snapping colonial chains",
+    title: "The Freedom Statue, Independence Avenue, Lusaka",
+    era: "Independence Movement",
+    year: "Memorializing the liberation struggle",
+    caption: "Zambia's national Freedom Statue in Lusaka—inspired by freedom fighter Zanco Mpundu Mutembo breaking chains before colonial officials—commemorating all who sacrificed during the Cha-Cha-Cha and liberation struggle.",
+    credit: "Photograph by Mweenzi · CC BY-SA 4.0 via Wikimedia Commons",
+    primaryHref: "/timeline/d-independence-movement/",
+    primaryLabel: "The Independence Movement (1953–1964)",
+    routes: [
+      "/timeline/d-independence-movement/",
+      "/timeline/independence-movement/05-macleod-constitution-and-cha-cha-cha/",
+      "/major-events/cha-cha-cha-1961/",
+    ],
+  },
+];
+
+export function getPlatesForRoute(routePath: string): ArchivalPlateItem[] {
+  return ARCHIVE_PLATES.filter((p) => p.routes.includes(routePath));
+}

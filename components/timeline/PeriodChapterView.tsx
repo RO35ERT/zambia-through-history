@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getPeriods, getPeriodChapters, getPlaces, getCommunities, getFigures, getEvents, find } from "@/lib/content";
-import { PageHeader, Prose, Sources, Related } from "@/components/shared/ui";
+import { PageHeader, Prose, Sources, Related, RoutePlates } from "@/components/shared/ui";
 
 export function PeriodChapterView({ periodSlug, slug }: { periodSlug: string; slug: string }) {
   const periods = getPeriods();
@@ -45,6 +45,8 @@ export function PeriodChapterView({ periodSlug, slug }: { periodSlug: string; sl
         <dt className="catalog-ref">Chapter</dt>
         <dd>{chapter.order} of {chapters.length} in {period.title}</dd>
       </dl>
+
+      <RoutePlates route={chapter.href} />
 
       <Prose html={chapter.html} />
 

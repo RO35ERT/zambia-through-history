@@ -1,6 +1,41 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Status } from "@/lib/types";
+import type { ArchivalPlateItem } from "@/lib/archive-plates";
+import { getPlatesForRoute } from "@/lib/archive-plates";
+
+export function ArchivalPlate({ plate, compact = false }: { plate: ArchivalPlateItem; compact?: boolean }) {
+  return (
+    <figure className={`archival-plate ${compact ? "" : "my-6 max-w-2xl"}`}>
+      <div className="archival-plate-frame">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={plate.src} alt={plate.alt} loading="lazy" className="archival-plate-img" />
+      </div>
+      <figcaption className="mt-2 text-xs leading-relaxed">
+        <div className="catalog-ref flex flex-wrap justify-between gap-2">
+          <span>Plate {plate.id}</span>
+          <span>{plate.year}</span>
+        </div>
+        <p className="mt-1 font-serif text-sm font-bold text-[var(--ink)]">{plate.title}</p>
+        <p className="mt-0.5 text-[var(--ink-soft)]">{plate.caption}</p>
+        <p className="mt-1 italic text-[var(--ink-soft)]">Credit: {plate.credit}</p>
+      </figcaption>
+    </figure>
+  );
+}
+
+export function RoutePlates({ route }: { route: string }) {
+  const plates = getPlatesForRoute(route);
+  if (!plates.length) return null;
+  if (plates.length === 1) return <ArchivalPlate plate={plates[0]} />;
+  return (
+    <div className="my-6 grid gap-6 md:grid-cols-2">
+      {plates.map((p) => (
+        <ArchivalPlate key={p.id} plate={p} compact />
+      ))}
+    </div>
+  );
+}
 
 export function StatusBadge({ status }: { status: Status }) {
   const label = status === "reviewed" ? "Reviewed" : status === "stub" ? "Awaiting research" : "Draft: unverified";

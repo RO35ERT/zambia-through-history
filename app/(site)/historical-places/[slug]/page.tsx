@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { getPlaces, getFigures, getEvents, getCommunities, getAllChapters, find } from "@/lib/content";
-import { PageHeader, Prose, Sources, Related } from "@/components/shared/ui";
+import { PageHeader, Prose, Sources, Related, RoutePlates } from "@/components/shared/ui";
 
 type P = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -25,6 +25,7 @@ export default async function PlacePage({ params }: P) {
         <dt className="font-semibold">Coordinates</dt>
         <dd>{p.lat}, {p.lon} {p.coordinatesVerified ? "" : "(approximate, not yet verified)"}</dd>
       </dl>
+      <RoutePlates route={`/historical-places/${p.slug}/`} />
       <Prose html={p.html} />
       <Related title="Timeline chapters" items={chapters.map((ch) => ({ href: ch.href, label: ch.title }))} />
       <Related title="Communities" items={communities.map((c) => ({ href: `/tribes/${c.slug}/`, label: c.name }))} />

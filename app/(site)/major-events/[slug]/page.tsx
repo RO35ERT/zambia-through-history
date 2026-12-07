@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { getEvents, getFigures, getPlaces, getGovernments, getPeriods, find } from "@/lib/content";
-import { PageHeader, Prose, Sources, Related } from "@/components/shared/ui";
+import { PageHeader, Prose, Sources, Related, RoutePlates } from "@/components/shared/ui";
 
 type P = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -23,6 +23,7 @@ export default async function EventPage({ params }: P) {
         <dt className="font-semibold">Date</dt><dd>{e.date}</dd>
         <dt className="font-semibold">Location</dt><dd>{e.location}</dd>
       </dl>
+      <RoutePlates route={`/major-events/${e.slug}/`} />
       <Prose html={e.html} />
       <Related title="Period" items={period ? [{ href: `/timeline/${period.slug}/`, label: period.title }] : []} />
       <Related title="People" items={people.map((f) => ({ href: `/historical-figures/${f.slug}/`, label: f.title }))} />

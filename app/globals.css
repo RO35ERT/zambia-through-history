@@ -75,6 +75,13 @@ a.index-card:hover { transform: translate(-1px, -1px); box-shadow: 3px 4px 0 rgb
 .prose-zth table { display: block; overflow-x: auto; width: 100%; border-collapse: collapse; margin: 1.25rem 0; background: var(--paper-light); font-size: .92rem; }
 .prose-zth td, .prose-zth th { border: 1px solid var(--rule); padding: .5rem .7rem; vertical-align: top; text-align: left; }
 .prose-zth th { background: var(--paper-dark); }
+.prose-zth img { max-width: 100%; height: auto; border: 2px solid var(--ink); padding: .35rem; background: var(--paper-light); filter: sepia(.22) contrast(1.02); margin: 1rem 0; }
+
+/* Mounted archival photographic plates */
+.archival-plate { background: var(--paper-light); border: 1px solid var(--rule); border-top: 3px solid var(--ink); padding: .85rem; box-shadow: 3px 4px 0 rgba(60, 40, 10, .2); }
+.archival-plate-frame { overflow: hidden; border: 1px solid var(--rule); background: #221c15; }
+.archival-plate-img { display: block; width: 100%; max-height: 22rem; object-fit: cover; filter: sepia(.28) contrast(1.03); transition: filter .25s ease; }
+.archival-plate:hover .archival-plate-img { filter: sepia(0) contrast(1); }
 table th { font-family: "Courier New", monospace; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; }
 
 /* Landing page: full-screen, warm, no boxes. Years on top; fading lines hang down to a titled triangle. */

@@ -11,7 +11,7 @@ import {
   getCommunities,
   find,
 } from "@/lib/content";
-import { PageHeader, Prose, Sources, Related, Card, Grid } from "@/components/shared/ui";
+import { PageHeader, Prose, Sources, Related, Card, Grid, RoutePlates } from "@/components/shared/ui";
 
 type P = { params: Promise<{ period: string }> };
 export const dynamicParams = false;
@@ -61,6 +61,7 @@ export default async function PeriodPage({ params }: P) {
         crumbs={[["Timeline", "/timeline/"]]}
       />
       <p className="mb-4 text-stone-600">{period.span}</p>
+      <RoutePlates route={`/timeline/${period.slug}/`} />
 
       {chapters.length > 0 && (
         <section className="mb-8">

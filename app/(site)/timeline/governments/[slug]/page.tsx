@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getGovernments, getFigures, getEvents, find } from "@/lib/content";
-import { PageHeader, Prose, Sources, Related } from "@/components/shared/ui";
+import { PageHeader, Prose, Sources, Related, RoutePlates } from "@/components/shared/ui";
 import { CabinetChart } from "@/components/government/CabinetChart";
 
 type P = { params: Promise<{ slug: string }> };
@@ -31,6 +31,7 @@ export default async function GovernmentPage({ params }: P) {
       <dl className="grid max-w-3xl grid-cols-[10rem_1fr] gap-x-4 gap-y-2">
         {facts.map(([k, v]) => (<div key={k} className="contents"><dt className="font-semibold">{k}</dt><dd>{v}</dd></div>))}
       </dl>
+      <RoutePlates route={`/timeline/governments/${gov.slug}/`} />
       <h2 className="mt-8 font-serif text-xl font-bold">Cabinet and ministries</h2>
       <CabinetChart government={gov} />
       <Prose html={gov.html} />
