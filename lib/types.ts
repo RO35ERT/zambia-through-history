@@ -40,6 +40,10 @@ export type PeriodChapter = PrehistoryChapter;
 export interface Government extends Base {
   order: number;
   president: string;
+  presidentImage?: string;
+  presidentCredit?: string;
+  presidentFigure?: string;
+  presidentHistory?: string;
   vicePresidents: string[];
   start: number;
   end: number | null;
@@ -52,6 +56,10 @@ export interface Government extends Base {
 export interface Ministry {
   name: string;
   minister?: string;
+  image?: string;
+  imageCredit?: string;
+  figureSlug?: string;
+  history?: string;
   deputies?: string[];
   period?: string;
   predecessor?: string;

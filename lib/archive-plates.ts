@@ -434,6 +434,36 @@ export const ARCHIVE_PLATES: ArchivalPlateItem[] = [
       "/timeline/governments/08-hichilema/",
     ],
   },
+  {
+    id: "ZTH-PLT-026",
+    src: "/images/cabinet/guy-scott.jpg",
+    alt: "Official portrait photograph of Vice-President Dr. Guy Lindsay Scott in August 2014",
+    title: "Dr. Guy Lindsay Scott — Vice-President & Acting President",
+    era: "Zambia through 2025 (Third Republic)",
+    year: "August 2014",
+    caption: "Livingstone-born agricultural economist Dr. Guy Lindsay Scott (b. 1944), Minister of Agriculture during the 1991–1992 drought relief operation, Vice-President under Michael Sata (2011–2014), and Acting President (October 2014 – January 2015).",
+    credit: "White House photograph by Amanda Lucidon (5 August 2014) · Public Domain",
+    primaryHref: "/historical-figures/guy-scott/",
+    primaryLabel: "Dr. Guy Lindsay Scott",
+    routes: [
+      "/historical-figures/guy-scott/",
+    ],
+  },
+  {
+    id: "ZTH-PLT-027",
+    src: "/images/cabinet/mutale-nalumango.jpg",
+    alt: "Portrait photograph of Vice-President W. K. Mutale Nalumango",
+    title: "W. K. Mutale Nalumango — Vice-President of Zambia",
+    era: "Zambia through 2025 (Third Republic)",
+    year: "2021",
+    caption: "Educator, former SESTUZ union leader, first female Deputy Speaker of the National Assembly (2006–2011), and second female Vice-President of the Republic of Zambia (elected August 2021).",
+    credit: "Photograph by Chellah Tukuta Rancen · Public Domain via Wikimedia Commons",
+    primaryHref: "/historical-figures/mutale-nalumango/",
+    primaryLabel: "W. K. Mutale Nalumango",
+    routes: [
+      "/historical-figures/mutale-nalumango/",
+    ],
+  },
 ];
 
 export function getPlatesForRoute(routePath: string): ArchivalPlateItem[] {
