@@ -11,10 +11,10 @@ export default function TribesPage() {
   return (
     <>
       <PageHeader title="The 72 Tribes: origins and migrations" intro="The number 72 is the project's commonly recognised organising framework. Counts and classifications differ between sources, and communities often share ancestry, language and history." />
-      <p className="mb-6 flex gap-4 underline">
-        <Link href="/tribes/societies/">Centralised and decentralised societies</Link>
-        <Link href="/tribes/ceremonies/">Traditional ceremonies</Link>
-      </p>
+      <div className="mb-6 flex flex-wrap gap-2">
+        <Link href="/tribes/societies/" className="btn no-underline">Centralised &amp; decentralised societies</Link>
+        <Link href="/tribes/ceremonies/" className="btn no-underline">Traditional ceremonies</Link>
+      </div>
       <TribeDirectory items={items} />
     </>
   );

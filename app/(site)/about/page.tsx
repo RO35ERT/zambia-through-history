@@ -33,7 +33,7 @@ export default function AboutPage() {
 
       <section className="mb-10">
         <p className="catalog-ref mb-3">2025 Draft Edition Inventory</p>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
+        <div className="grid grid-cols-1 gap-2.5 min-[340px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 sm:gap-3">
           {stats.map((s) => (
             <Link key={s.label} href={s.href} className="index-card block p-3.5 no-underline">
               <div className="font-serif text-2xl font-bold text-[#7a2e12]">{s.value}</div>

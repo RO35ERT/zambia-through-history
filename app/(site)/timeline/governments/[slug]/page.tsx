@@ -27,8 +27,8 @@ export default async function GovernmentPage({ params }: P) {
   return (
     <>
       <PageHeader title={gov.title} intro={gov.summary} status={gov.status} crumbs={[["Timeline", "/timeline/"], ["Governments", "/timeline/governments/"]]} />
-      <dl className="grid max-w-3xl grid-cols-[10rem_1fr] gap-x-4 gap-y-2">
-        {facts.map(([k, v]) => (<div key={k} className="contents"><dt className="font-semibold">{k}</dt><dd>{v}</dd></div>))}
+      <dl className="meta-dl">
+        {facts.map(([k, v]) => (<div key={k} className="contents"><dt>{k}</dt><dd>{v}</dd></div>))}
       </dl>
       <RoutePlates route={`/timeline/governments/${gov.slug}/`} />
       <h2 className="mt-8 font-serif text-xl font-bold">Cabinet and ministries</h2>

@@ -11,11 +11,11 @@ export default function TimelinePage() {
   return (
     <>
       <PageHeader title="Zambia's Historical Timeline" intro="Choose a period, chapter, or event to read its full archival account." />
-      <p className="mb-6 flex gap-4 underline">
-        <Link href="/timeline/governments/">Governments</Link>
-        <Link href="/timeline/elections/">Elections</Link>
-      </p>
-      <ol className="relative ml-3 border-l-2 border-[var(--rust)] pl-6">
+      <div className="mb-6 flex flex-wrap gap-2">
+        <Link href="/timeline/governments/" className="btn no-underline">Governments &amp; Cabinets</Link>
+        <Link href="/timeline/elections/" className="btn no-underline">National Elections</Link>
+      </div>
+      <ol className="relative ml-2 border-l-2 border-[var(--rust)] pl-4 sm:ml-3 sm:pl-6">
         {periods.map((p) => {
           const chapters = getPeriodChapters(p.slug);
           return (

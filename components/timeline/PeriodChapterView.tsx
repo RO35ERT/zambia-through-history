@@ -37,12 +37,12 @@ export function PeriodChapterView({ periodSlug, slug }: { periodSlug: string; sl
           [period.title, `/timeline/${period.slug}/`],
         ]}
       />
-      <dl className="mb-6 grid max-w-2xl grid-cols-[10rem_1fr] gap-x-4 gap-y-1 text-sm">
-        <dt className="catalog-ref">Chronology</dt>
+      <dl className="meta-dl mb-6 text-sm">
+        <dt>Chronology</dt>
         <dd>{chapter.span}</dd>
-        <dt className="catalog-ref">Primary evidence</dt>
+        <dt>Primary evidence</dt>
         <dd>{chapter.evidence.replace(/-/g, " ")}</dd>
-        <dt className="catalog-ref">Chapter</dt>
+        <dt>Chapter</dt>
         <dd>{chapter.order} of {chapters.length} in {period.title}</dd>
       </dl>
 
@@ -69,22 +69,22 @@ export function PeriodChapterView({ periodSlug, slug }: { periodSlug: string; sl
 
       <Sources sources={chapter.sources} />
 
-      <nav aria-label="Chapter navigation" className="mt-8 flex flex-wrap justify-between gap-4 border-t border-[var(--rule)] pt-4">
+      <nav aria-label="Chapter navigation" className="mt-8 flex flex-col gap-3 border-t border-[var(--rule)] pt-4 sm:flex-row sm:flex-wrap sm:justify-between sm:gap-4">
         {prev ? (
-          <Link href={prev.href} className="btn no-underline">
+          <Link href={prev.href} className="btn w-full no-underline sm:w-auto">
             &larr; {prev.title}
           </Link>
         ) : (
-          <Link href={`/timeline/${period.slug}/`} className="btn no-underline">
+          <Link href={`/timeline/${period.slug}/`} className="btn w-full no-underline sm:w-auto">
             &larr; {period.title} overview
           </Link>
         )}
         {next ? (
-          <Link href={next.href} className="btn btn-solid no-underline">
+          <Link href={next.href} className="btn btn-solid w-full no-underline sm:w-auto">
             {next.title} &rarr;
           </Link>
         ) : nextPeriod ? (
-          <Link href={`/timeline/${nextPeriod.slug}/`} className="btn btn-solid no-underline">
+          <Link href={`/timeline/${nextPeriod.slug}/`} className="btn btn-solid w-full no-underline sm:w-auto">
             Next period: {nextPeriod.title} &rarr;
           </Link>
         ) : null}

@@ -25,8 +25,8 @@ export default async function FigurePage({ params }: P) {
   return (
     <>
       <PageHeader title={f.title} intro={f.summary} status={f.status} crumbs={[["Historical Figures", "/historical-figures/"]]} />
-      <dl className="grid max-w-3xl grid-cols-[8rem_1fr] gap-x-4 gap-y-2">
-        {facts.map(([k, v]) => (<div key={k} className="contents"><dt className="font-semibold">{k}</dt><dd>{v}</dd></div>))}
+      <dl className="meta-dl">
+        {facts.map(([k, v]) => (<div key={k} className="contents"><dt>{k}</dt><dd>{v}</dd></div>))}
       </dl>
       <RoutePlates route={`/historical-figures/${f.slug}/`} />
       <Prose html={f.html} />

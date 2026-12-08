@@ -1,32 +1,178 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
 
 export const NAV: [string, string][] = [
-  ["Timeline", "/timeline/"], ["The 72 Tribes", "/tribes/"], ["Figures", "/historical-figures/"],
-  ["Events", "/major-events/"], ["Places", "/historical-places/"], ["About", "/about/"],
+  ["Timeline", "/timeline/"],
+  ["The 72 Tribes", "/tribes/"],
+  ["Figures", "/historical-figures/"],
+  ["Events", "/major-events/"],
+  ["Places", "/historical-places/"],
+  ["About", "/about/"],
 ];
-const MORE: [string, string][] = [["Archives", "/archives/"], ["Museum", "/museum/"], ["Search", "/search/"]];
+
+export const MORE: [string, string][] = [
+  ["Archives", "/archives/"],
+  ["Museum", "/museum/"],
+  ["Search", "/search/"],
+];
+
+function isActive(pathname: string, href: string): boolean {
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(href);
+}
 
 export function SiteHeader() {
+  const pathname = usePathname() || "/";
+  const [openForPath, setOpenForPath] = useState<string | null>(null);
+  const open = openForPath === pathname;
+
   return (
-    <header className="h-[3.25rem] border-b border-[#b9733a]/40">
-      <nav aria-label="Primary" className="mx-auto flex h-full max-w-6xl items-center gap-5 px-4">
-        <Link href="/" className="mono text-sm font-bold" style={{ color: "#a8531f" }}>ZTH</Link>
-        <ul className="mono flex flex-wrap gap-x-4 gap-y-1 text-xs uppercase tracking-wide">
-          {NAV.map(([label, href]) => (
-            <li key={href}><Link href={href} className="no-underline hover:underline" style={{ color: "var(--ink)" }}>{label}</Link></li>
-          ))}
-        </ul>
-      </nav>
+    <header className="sticky top-0 z-[1000] border-b border-[#b9733a]/45 bg-[var(--paper-light)]/95 backdrop-blur-xs">
+      <div className="mx-auto flex min-h-[3.25rem] max-w-7xl items-center justify-between gap-2 px-3 sm:px-5 lg:px-8">
+        <Link
+          href="/"
+          className="mono inline-flex min-h-10 items-center gap-2 py-1 text-sm font-bold no-underline"
+          style={{ color: "#a8531f" }}
+        >
+          <span className="border border-[#a8531f] px-1.5 py-0.5 tracking-widest">ZTH</span>
+          <span className="hidden font-serif text-xs font-normal tracking-normal text-[var(--ink-soft)] xl:inline">
+            Zambia Through History
+          </span>
+        </Link>
+
+        {/* Tablet & Desktop Primary Navigation (768px+) */}
+        <nav aria-label="Primary" className="hidden md:block">
+          <ul className="mono flex items-center gap-1 lg:gap-2 text-xs uppercase tracking-wide">
+            {NAV.map(([label, href]) => {
+              const active = isActive(pathname, href);
+              return (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    aria-current={active ? "page" : undefined}
+                    className={`inline-flex min-h-9 items-center px-2 py-1 no-underline transition-colors lg:px-2.5 ${
+                      active
+                        ? "border-b-2 border-[var(--rust)] font-bold text-[var(--rust)]"
+                        : "text-[var(--ink)] hover:text-[var(--rust)] hover:underline"
+                    }`}
+                  >
+                    {label}
+                  </Link>
+                </li>
+              );
+            })}
+            <li className="ml-1 border-l border-[var(--rule)]/50 pl-2">
+              <Link
+                href="/search/"
+                aria-current={isActive(pathname, "/search/") ? "page" : undefined}
+                className="btn inline-flex min-h-8 items-center px-2.5 py-1 text-[11px] no-underline"
+              >
+                Search
+              </Link>
+            </li>
+          </ul>
+        </nav>
+
+        {/* Mobile & Foldable Quick Actions (< 768px, down to 280px Fold) */}
+        <div className="flex items-center gap-1.5 md:hidden">
+          <Link
+            href="/search/"
+            className="mono inline-flex min-h-10 items-center border border-[var(--rule)] bg-[var(--paper)] px-2.5 py-1 text-[11px] uppercase text-[var(--ink)] no-underline"
+          >
+            Search
+          </Link>
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls="zth-mobile-nav"
+            onClick={() => setOpenForPath(open ? null : pathname)}
+            className="mono inline-flex min-h-10 items-center gap-1.5 border border-[var(--ink)] bg-[var(--paper-light)] px-2.5 py-1 text-xs font-bold uppercase text-[var(--ink)]"
+          >
+            <span>{open ? "Close" : "Menu"}</span>
+            <span aria-hidden="true" className="text-sm leading-none">
+              {open ? "✕" : "☰"}
+            </span>
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile & Fold Expandable Archival Drawer */}
+      {open && (
+        <nav
+          id="zth-mobile-nav"
+          aria-label="Mobile navigation"
+          className="border-t-2 border-[var(--ink)] bg-[var(--paper-light)] px-3 py-3 shadow-md md:hidden"
+        >
+          <p className="catalog-ref mb-1.5 px-1 text-[10px]">Primary Collections</p>
+          <ul className="grid grid-cols-1 gap-1 min-[360px]:grid-cols-2">
+            {NAV.map(([label, href]) => {
+              const active = isActive(pathname, href);
+              return (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    onClick={() => setOpenForPath(null)}
+                    aria-current={active ? "page" : undefined}
+                    className={`mono flex min-h-11 items-center justify-between border px-3 py-2 text-xs uppercase no-underline ${
+                      active
+                        ? "border-[var(--rust)] bg-[var(--paper-dark)] font-bold text-[var(--rust)]"
+                        : "border-[var(--rule)]/60 bg-[var(--paper)]/60 text-[var(--ink)]"
+                    }`}
+                  >
+                    <span>{label}</span>
+                    <span aria-hidden="true">&rsaquo;</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="catalog-ref mt-3 mb-1.5 px-1 text-[10px]">Repositories &amp; Tools</p>
+          <ul className="grid grid-cols-1 gap-1 min-[340px]:grid-cols-3">
+            {MORE.map(([label, href]) => {
+              const active = isActive(pathname, href);
+              return (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    onClick={() => setOpenForPath(null)}
+                    className={`mono flex min-h-10 items-center justify-center border px-2 py-1.5 text-[11px] uppercase no-underline ${
+                      active
+                        ? "border-[var(--rust)] bg-[var(--paper-dark)] font-bold text-[var(--rust)]"
+                        : "border-[var(--rule)]/60 bg-[var(--paper-light)] text-[var(--rust)]"
+                    }`}
+                  >
+                    {label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      )}
     </header>
   );
 }
 
 export function SiteFooter() {
   return (
-    <footer className="h-10 py-2 text-center">
-      <ul className="mono flex justify-center gap-4 text-xs uppercase">
-        {MORE.map(([l, h]) => <li key={h}><Link href={h}>{l}</Link></li>)}
-      </ul>
+    <footer className="border-t border-[#b9733a]/35 bg-[var(--paper-light)]/80 py-2.5 text-center">
+      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-3 sm:flex-row sm:px-5 lg:px-8">
+        <ul className="mono flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs uppercase">
+          {MORE.map(([l, h]) => (
+            <li key={h}>
+              <Link href={h} className="inline-flex min-h-8 items-center py-0.5 hover:underline">
+                {l}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="catalog-ref text-[10px] opacity-80">
+          First Edition &middot; Prehistory to 31 Dec 2025
+        </p>
+      </div>
     </footer>
   );
 }

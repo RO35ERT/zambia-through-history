@@ -15,9 +15,8 @@ function extractInitials(raw?: string): string {
 }
 
 /**
- * Interactive archival organizational chart with portraits & historical briefs:
- * Government → President Dossier → Ministry Cards (Portrait/Monogram + Historical Brief + Expandable Succession Record).
- * Built with native <details>/<summary> so it works with zero JavaScript.
+ * Mobile-first archival organizational chart with portraits & historical briefs:
+ * Adapts cleanly from 280px Galaxy Z Fold cover up to 2-column tablet & desktop grids.
  */
 export function CabinetChart({ government }: { government: Government }) {
   if (!government.cabinet.length) {
@@ -32,9 +31,9 @@ export function CabinetChart({ government }: { government: Government }) {
       <p className="catalog-ref mb-3">
         Organisational chart &amp; portfolio histories &middot; select &ldquo;Full portfolio dossier&rdquo; on any card for succession &amp; attribution
       </p>
-      <div className="border-l-2 border-[var(--rust)] pl-4">
+      <div className="border-l-2 border-[var(--rust)] pl-2.5 sm:pl-4">
         {/* Head of State & Government Root Card */}
-        <div className="index-card flex flex-col gap-4 p-4 sm:flex-row sm:items-start">
+        <div className="index-card flex flex-col gap-3 p-3.5 min-[420px]:flex-row min-[420px]:items-start sm:gap-4 sm:p-4">
           {government.presidentImage ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -58,7 +57,7 @@ export function CabinetChart({ government }: { government: Government }) {
             <div className="catalog-ref">
               Head of State &amp; Government &middot; {government.start}–{government.end ?? "present (31 Dec 2025)"}
             </div>
-            <div className="mt-0.5 font-serif text-lg font-bold">
+            <div className="mt-0.5 font-serif text-base font-bold sm:text-lg">
               {government.presidentFigure ? (
                 <Link className="underline hover:text-[var(--rust)]" href={`/historical-figures/${government.presidentFigure}/`}>
                   {government.president}
@@ -68,7 +67,7 @@ export function CabinetChart({ government }: { government: Government }) {
               )}
             </div>
             {government.presidentHistory && (
-              <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink)]">
+              <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink)] sm:text-sm">
                 {government.presidentHistory}
               </p>
             )}
@@ -85,8 +84,8 @@ export function CabinetChart({ government }: { government: Government }) {
           {government.cabinet.map((m) => {
             const initials = extractInitials(m.minister);
             return (
-              <li key={`${m.name}-${m.minister ?? ""}`} className="index-card flex flex-col justify-between p-3.5">
-                <div className="flex gap-3.5">
+              <li key={`${m.name}-${m.minister ?? ""}`} className="index-card flex flex-col justify-between p-3 sm:p-3.5">
+                <div className="flex flex-col gap-2.5 min-[360px]:flex-row min-[360px]:gap-3.5">
                   {m.image ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -99,23 +98,23 @@ export function CabinetChart({ government }: { government: Government }) {
                   ) : (
                     <div
                       title="Archival portrait awaiting National Archives / ZANIS rights clearance"
-                      className="flex h-20 w-16 shrink-0 flex-col items-center justify-center border border-[var(--rule)] bg-[var(--paper)] text-center"
+                      className="flex h-16 w-14 min-[360px]:h-20 min-[360px]:w-16 shrink-0 flex-col items-center justify-center border border-[var(--rule)] bg-[var(--paper)] text-center"
                     >
                       <span className="catalog-ref text-[9px] leading-none">CABINET</span>
                       <span className="mt-1 font-serif text-base font-bold text-[var(--rust)]">
                         {initials}
                       </span>
-                      <span className="mt-1 text-[8px] uppercase tracking-wider text-[var(--ink-soft)]">
+                      <span className="mt-0.5 text-[8px] uppercase tracking-wider text-[var(--ink-soft)]">
                         Archive
                       </span>
                     </div>
                   )}
                   <div className="min-w-0 flex-1">
-                    <div className="font-serif text-base font-bold leading-snug text-[var(--ink)]">
+                    <div className="font-serif text-sm font-bold leading-snug text-[var(--ink)] sm:text-base">
                       {m.name}
                     </div>
                     {m.minister && (
-                      <div className="mt-0.5 text-sm font-medium text-[var(--rust)]">
+                      <div className="mt-0.5 text-xs font-medium text-[var(--rust)] sm:text-sm">
                         {m.figureSlug ? (
                           <Link className="underline" href={`/historical-figures/${m.figureSlug}/`}>
                             {m.minister}
@@ -138,43 +137,43 @@ export function CabinetChart({ government }: { government: Government }) {
                 )}
 
                 <details className="mt-2.5 border-t border-[var(--rule)] pt-2">
-                  <summary className="catalog-ref cursor-pointer select-none text-[10px] hover:text-[var(--rust)]">
+                  <summary className="catalog-ref cursor-pointer select-none py-1 text-[10px] hover:text-[var(--rust)]">
                     Full portfolio dossier &amp; succession
                   </summary>
-                  <dl className="mt-2 grid grid-cols-[6.75rem_1fr] gap-x-2 gap-y-1 text-xs">
-                    <dt className="catalog-ref">Minister(s)</dt>
-                    <dd>{m.minister ?? "To be verified"}</dd>
-                    <dt className="catalog-ref">Portfolio</dt>
-                    <dd>{m.name}</dd>
-                    <dt className="catalog-ref">Administration</dt>
-                    <dd>{government.title}</dd>
+                  <dl className="mt-2 grid grid-cols-1 gap-y-1 text-xs sm:grid-cols-[6.75rem_minmax(0,1fr)] sm:gap-x-2">
+                    <dt className="catalog-ref font-bold">Minister(s)</dt>
+                    <dd className="mb-1 sm:mb-0">{m.minister ?? "To be verified"}</dd>
+                    <dt className="catalog-ref font-bold">Portfolio</dt>
+                    <dd className="mb-1 sm:mb-0">{m.name}</dd>
+                    <dt className="catalog-ref font-bold">Administration</dt>
+                    <dd className="mb-1 sm:mb-0">{government.title}</dd>
                     {m.period && (
                       <>
-                        <dt className="catalog-ref">Tenure</dt>
-                        <dd>{m.period}</dd>
+                        <dt className="catalog-ref font-bold">Tenure</dt>
+                        <dd className="mb-1 sm:mb-0">{m.period}</dd>
                       </>
                     )}
                     {m.predecessor && (
                       <>
-                        <dt className="catalog-ref">Predecessor</dt>
-                        <dd>{m.predecessor}</dd>
+                        <dt className="catalog-ref font-bold">Predecessor</dt>
+                        <dd className="mb-1 sm:mb-0">{m.predecessor}</dd>
                       </>
                     )}
                     {m.successor && (
                       <>
-                        <dt className="catalog-ref">Succession</dt>
-                        <dd>{m.successor}</dd>
+                        <dt className="catalog-ref font-bold">Succession</dt>
+                        <dd className="mb-1 sm:mb-0">{m.successor}</dd>
                       </>
                     )}
                     {m.deputies && m.deputies.length > 0 && (
                       <>
-                        <dt className="catalog-ref">Deputies / State</dt>
-                        <dd>{m.deputies.join("; ")}</dd>
+                        <dt className="catalog-ref font-bold">Deputies / State</dt>
+                        <dd className="mb-1 sm:mb-0">{m.deputies.join("; ")}</dd>
                       </>
                     )}
                     {m.imageCredit && (
                       <>
-                        <dt className="catalog-ref">Image credit</dt>
+                        <dt className="catalog-ref font-bold">Image credit</dt>
                         <dd>{m.imageCredit}</dd>
                       </>
                     )}

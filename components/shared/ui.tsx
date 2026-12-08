@@ -48,17 +48,17 @@ export function PageHeader({ title, intro, status, crumbs }: {
   title: string; intro?: string; status?: Status; crumbs?: [string, string][];
 }) {
   return (
-    <header className="mb-8 border-b-4 border-double border-[var(--ink)] pb-5">
+    <header className="mb-6 border-b-4 border-double border-[var(--ink)] pb-4 sm:mb-8 sm:pb-5">
       <p className="catalog-ref">
         {crumbs?.length ? crumbs.map(([label, href]) => (
           <span key={href}><Link href={href}>{label}</Link> &rsaquo; </span>
         )) : "Collection"}
       </p>
-      <div className="mt-1 flex flex-wrap items-start justify-between gap-3">
-        <h1 className="font-serif text-3xl font-bold md:text-4xl">{title}</h1>
+      <div className="mt-1.5 flex flex-wrap items-start justify-between gap-2.5 sm:gap-3">
+        <h1 className="min-w-0 font-serif text-2xl leading-tight font-bold break-words sm:text-3xl md:text-4xl">{title}</h1>
         {status && <StatusBadge status={status} />}
       </div>
-      {intro && <p className="mt-3 max-w-3xl text-lg italic text-[var(--ink-soft)]">{intro}</p>}
+      {intro && <p className="mt-2.5 max-w-3xl text-base italic leading-relaxed text-[var(--ink-soft)] sm:mt-3 sm:text-lg">{intro}</p>}
     </header>
   );
 }
@@ -88,7 +88,7 @@ export function Sources({ sources }: { sources: string[] }) {
               >
                 {resolved.text} <span aria-hidden="true">&nearr;</span>
               </a>
-              <span className="ml-2 inline-flex flex-wrap items-center gap-1.5 align-baseline">
+              <span className="mt-1.5 flex flex-wrap items-center gap-1.5 sm:mt-0 sm:ml-2 sm:inline-flex align-baseline">
                 <a
                   href={resolved.href}
                   target="_blank"

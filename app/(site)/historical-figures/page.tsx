@@ -10,7 +10,10 @@ export default function FiguresPage() {
       <PageHeader title="Historical figures" intro="People of historical significance, chosen for documented contribution, not political preference." />
       <Grid>
         {getFigures().map((f) => (
-          <Card key={f.slug} href={`/historical-figures/${f.slug}/`} title={f.title}>{f.born} to {f.died}<br />{f.summary}</Card>
+          <Card key={f.slug} href={`/historical-figures/${f.slug}/`} title={f.title}>
+            <span className="catalog-ref block">{f.died ? `${f.born} – ${f.died}` : `Born ${f.born}`}</span>
+            <span className="mt-1 block">{f.summary}</span>
+          </Card>
         ))}
       </Grid>
     </>

@@ -18,9 +18,9 @@ export default async function EventPage({ params }: P) {
   return (
     <>
       <PageHeader title={e.title} intro={e.summary} status={e.status} crumbs={[["Major Events", "/major-events/"]]} />
-      <dl className="grid max-w-3xl grid-cols-[8rem_1fr] gap-x-4 gap-y-2">
-        <dt className="font-semibold">Date</dt><dd>{e.date}</dd>
-        <dt className="font-semibold">Location</dt><dd>{e.location}</dd>
+      <dl className="meta-dl">
+        <dt>Date</dt><dd>{e.date}</dd>
+        <dt>Location</dt><dd>{e.location}</dd>
       </dl>
       <RoutePlates route={`/major-events/${e.slug}/`} />
       <Prose html={e.html} />

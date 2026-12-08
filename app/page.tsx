@@ -21,6 +21,8 @@ const PERIOD_YEAR: Record<string, string> = {
   "f-through-2025": "1991–2025",
 };
 
+const TIERS = ["zth-tier-0", "zth-tier-1", "zth-tier-2", "zth-tier-3"] as const;
+
 export default function Home() {
   const items: Item[] = [
     ...getPeriods().map((p) => ({
@@ -44,19 +46,17 @@ export default function Home() {
   ].sort((a, b) => a.sort - b.sort);
 
   return (
-    <>
-      <TimelineScroller>
-        <ol className="zth-h-list">
-          {items.map((it, n) => (
-            <li key={`${it.kind}-${it.href}`} className="zth-col" style={{ minHeight: `${22 + (n % 4) * 12}vh` }}>
-              <span className="zth-year mono">{it.year}</span>
-              <Link href={it.href} className="zth-flag no-underline" title={it.text}>
-                <span>{it.title}</span>
-              </Link>
-            </li>
-          ))}
-        </ol>
-      </TimelineScroller>
-    </>
+    <TimelineScroller>
+      <ol className="zth-h-list">
+        {items.map((it, n) => (
+          <li key={`${it.kind}-${it.href}`} className={`zth-col ${TIERS[n % 4]}`}>
+            <span className="zth-year mono">{it.year}</span>
+            <Link href={it.href} className="zth-flag no-underline" title={it.text}>
+              <span>{it.title}</span>
+            </Link>
+          </li>
+        ))}
+      </ol>
+    </TimelineScroller>
   );
 }

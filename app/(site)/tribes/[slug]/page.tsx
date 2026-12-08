@@ -29,8 +29,8 @@ export default async function CommunityPage({ params }: P) {
   return (
     <>
       <PageHeader title={c.name} intro={c.summary || "This profile is awaiting research."} status={c.status} crumbs={[["The 72 Tribes", "/tribes/"]]} />
-      <dl className="grid max-w-3xl grid-cols-[11rem_1fr] gap-x-4 gap-y-2">
-        {facts.map(([k, v]) => (<div key={k} className="contents"><dt className="font-semibold">{k}</dt><dd>{v}</dd></div>))}
+      <dl className="meta-dl">
+        {facts.map(([k, v]) => (<div key={k} className="contents"><dt>{k}</dt><dd>{v}</dd></div>))}
       </dl>
       <RoutePlates route={`/tribes/${c.slug}/`} />
 

@@ -25,7 +25,7 @@ export default function ElectionsPage() {
         crumbs={[["Timeline", "/timeline/"]]}
       />
 
-      <div className="mb-6 grid gap-3 sm:grid-cols-3">
+      <div className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <div className="index-card p-3.5">
           <div className="catalog-ref">Electoral System Shifts</div>
           <p className="mt-1 text-xs leading-relaxed">
@@ -38,7 +38,7 @@ export default function ElectionsPage() {
             Peaceful incumbent defeats via the ballot box in <strong>October 1991</strong> (UNIP &rarr; MMD), <strong>September 2011</strong> (MMD &rarr; PF), and <strong>August 2021</strong> (PF &rarr; UPND).
           </p>
         </div>
-        <div className="index-card p-3.5">
+        <div className="index-card p-3.5 sm:col-span-2 lg:col-span-1">
           <div className="catalog-ref">Turnout &amp; Roll Notes</div>
           <p className="mt-1 text-xs leading-relaxed">
             Where published ECZ total-ballot and valid-ballot turnout denominators differ (e.g. 2008, 2011, 2021), both figures and judicial petition outcomes are noted transparently.
@@ -46,8 +46,30 @@ export default function ElectionsPage() {
         </div>
       </div>
 
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[44rem] text-left text-sm">
+      {/* Mobile & Fold Stacked Archival Index Cards (< 768px — zero horizontal scroll) */}
+      <div className="space-y-3.5 md:hidden">
+        {elections.map((e) => (
+          <article key={`${e.year}-${e.type}`} className="index-card p-3.5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--rule)]/60 pb-1.5">
+              <span className="font-serif text-xl font-bold text-[var(--rust)]">{e.year}</span>
+              <span className="catalog-ref text-[10px]">Turnout: {e.turnout ?? "To be verified"}</span>
+            </div>
+            <h2 className="mt-1.5 font-serif text-sm font-bold leading-snug">{e.type}</h2>
+            <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink)]">{e.winner}</p>
+            <div className="mt-2 border-t border-dotted border-[var(--rule)] pt-1.5 text-[11px] text-[var(--ink-soft)]">
+              <span className="catalog-ref text-[10px]">Registered voters: </span>
+              <span className="font-mono">{e.registeredVoters?.toLocaleString("en") ?? "To be verified"}</span>
+            </div>
+            {e.note && (
+              <p className="mt-1.5 text-xs italic leading-relaxed text-[var(--ink-soft)]">{e.note}</p>
+            )}
+          </article>
+        ))}
+      </div>
+
+      {/* Tablet & Desktop Comparative Table (768px+) */}
+      <div className="hidden overflow-x-auto md:block">
+        <table className="w-full text-left text-sm">
           <thead>
             <tr className="border-b-2 border-[var(--ink)]">
               <th className="py-2 pr-3 font-serif">Year</th>

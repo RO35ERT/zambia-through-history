@@ -18,10 +18,10 @@ export default async function PlacePage({ params }: P) {
   return (
     <>
       <PageHeader title={p.title} intro={p.summary} status={p.status} crumbs={[["Historical Places", "/historical-places/"]]} />
-      <dl className="grid max-w-3xl grid-cols-[10rem_1fr] gap-x-4 gap-y-2">
-        <dt className="font-semibold">Type</dt><dd>{p.category}</dd>
-        <dt className="font-semibold">Period</dt><dd>{p.period}</dd>
-        <dt className="font-semibold">Coordinates</dt>
+      <dl className="meta-dl">
+        <dt>Type</dt><dd>{p.category}</dd>
+        <dt>Period</dt><dd>{p.period}</dd>
+        <dt>Coordinates</dt>
         <dd>{p.lat}, {p.lon} {p.coordinatesVerified ? "" : "(approximate, not yet verified)"}</dd>
       </dl>
       <RoutePlates route={`/historical-places/${p.slug}/`} />
