@@ -35,13 +35,15 @@ export function CabinetChart({ government }: { government: Government }) {
         {/* Head of State & Government Root Card */}
         <div className="index-card flex flex-col gap-3 p-3.5 min-[420px]:flex-row min-[420px]:items-start sm:gap-4 sm:p-4">
           {government.presidentImage ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={government.presidentImage}
-              alt={`Archival portrait of ${government.president}`}
-              className="h-24 w-20 shrink-0 border border-[var(--rule)] object-cover object-top"
-              style={{ filter: "sepia(0.24) contrast(1.03)" }}
-            />
+            <div className="flex h-28 w-24 shrink-0 items-center justify-center border border-[var(--rule)] bg-[#241d16] p-1 sm:h-32 sm:w-28">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={government.presidentImage}
+                alt={`Archival portrait of ${government.president}`}
+                className="max-h-full max-w-full h-auto w-auto object-contain"
+                style={{ filter: "sepia(0.24) contrast(1.03)" }}
+              />
+            </div>
           ) : (
             <div
               aria-hidden="true"
@@ -87,14 +89,16 @@ export function CabinetChart({ government }: { government: Government }) {
               <li key={`${m.name}-${m.minister ?? ""}`} className="index-card flex flex-col justify-between p-3 sm:p-3.5">
                 <div className="flex flex-col gap-2.5 min-[360px]:flex-row min-[360px]:gap-3.5">
                   {m.image ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={m.image}
-                      alt={`Portrait of ${m.minister ?? m.name}`}
-                      loading="lazy"
-                      className="h-20 w-16 shrink-0 border border-[var(--rule)] object-cover object-top"
-                      style={{ filter: "sepia(0.24) contrast(1.03)" }}
-                    />
+                    <div className="flex h-22 w-20 shrink-0 items-center justify-center border border-[var(--rule)] bg-[#241d16] p-1 sm:h-24 sm:w-22">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={m.image}
+                        alt={`Portrait of ${m.minister ?? m.name}`}
+                        loading="lazy"
+                        className="max-h-full max-w-full h-auto w-auto object-contain"
+                        style={{ filter: "sepia(0.24) contrast(1.03)" }}
+                      />
+                    </div>
                   ) : (
                     <div
                       title="Archival portrait awaiting National Archives / ZANIS rights clearance"

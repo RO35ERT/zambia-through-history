@@ -206,22 +206,33 @@ a.index-card:hover { transform: translate(-1px, -1px); box-shadow: 3px 4px 0 rgb
 .prose-zth th { background: var(--paper-dark); }
 .prose-zth img { max-width: 100%; height: auto; border: 2px solid var(--ink); padding: .3rem; background: var(--paper-light); filter: sepia(.22) contrast(1.02); margin: 1rem 0; }
 
-/* Mounted archival photographic plates */
+/* Mounted archival photographic plates — full uncropped frame across mobile, tablet & large PC screens */
 .archival-plate {
   background: var(--paper-light);
   border: 1px solid var(--rule);
   border-top: 3px solid var(--ink);
-  padding: clamp(0.55rem, 2vw, 0.85rem);
+  padding: clamp(0.55rem, 2vw, 0.9rem);
   box-shadow: 3px 4px 0 rgba(60, 40, 10, .2);
   max-width: 100%;
 }
-.archival-plate-frame { overflow: hidden; border: 1px solid var(--rule); background: #221c15; }
+.archival-plate-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 12rem;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background: #241d16;
+  padding: clamp(0.35rem, 1.1vw, 0.75rem);
+}
 .archival-plate-img {
   display: block;
-  width: 100%;
-  max-height: clamp(14rem, 42vw, 22rem);
-  object-fit: cover;
-  object-position: center top;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: clamp(18rem, 56vh, 32rem);
+  object-fit: contain;
+  margin-inline: auto;
   filter: sepia(.28) contrast(1.03);
   transition: filter .25s ease;
 }
