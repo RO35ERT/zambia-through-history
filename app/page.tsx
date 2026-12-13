@@ -51,7 +51,7 @@ export default function Home() {
         {items.map((it, n) => (
           <li key={`${it.kind}-${it.href}`} className={`zth-col ${TIERS[n % 4]}`}>
             <span className="zth-year mono">{it.year}</span>
-            <Link href={it.href} className="zth-flag no-underline" title={it.text}>
+            <Link href={it.href} prefetch={false} className="zth-flag no-underline" title={it.text}>
               <span>{it.title}</span>
             </Link>
           </li>

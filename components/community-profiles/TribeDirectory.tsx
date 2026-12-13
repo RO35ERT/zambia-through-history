@@ -17,7 +17,7 @@ export function TribeDirectory({ items }: { items: Item[] }) {
       <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((i) => (
           <li key={i.slug} className="index-card p-3">
-            <Link href={`/tribes/${i.slug}/`} className="font-serif text-lg font-bold underline">{i.name}</Link>
+            <Link href={`/tribes/${i.slug}/`} prefetch={false} className="font-serif text-lg font-bold underline">{i.name}</Link>
             <div className="text-sm text-stone-600">{i.region}</div>
             <div className="text-xs text-stone-500">{i.status === "stub" ? "Awaiting research" : "Draft profile"}</div>
           </li>

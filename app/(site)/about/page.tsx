@@ -35,7 +35,7 @@ export default function AboutPage() {
         <p className="catalog-ref mb-3">2025 Draft Edition Inventory</p>
         <div className="grid grid-cols-1 gap-2.5 min-[340px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 sm:gap-3">
           {stats.map((s) => (
-            <Link key={s.label} href={s.href} className="index-card block p-3.5 no-underline">
+            <Link prefetch={false} key={s.label} href={s.href} className="index-card block p-3.5 no-underline">
               <div className="font-serif text-2xl font-bold text-[#7a2e12]">{s.value}</div>
               <div className="mt-0.5 text-xs text-[#594b36]">{s.label}</div>
             </Link>
@@ -53,7 +53,7 @@ export default function AboutPage() {
             <li><strong>Evidence classification:</strong> Claims distinguish explicitly between archaeological and radiometric findings, primary archival documents, peer-reviewed secondary scholarship, oral traditions preserved by royal establishments and community elders, official institutional records, and contested historical interpretations.</li>
             <li><strong>Transparent disagreement:</strong> Where colonial dispatches, oral histories, or electoral petitions disagree, the archive documents the competing accounts neutrally rather than inventing false certainty.</li>
             <li><strong>Defined edition cut-off:</strong> Coverage of the First Edition concludes strictly on <strong>31 December 2025</strong>. Subsequent developments belong to future scheduled editions rather than rolling updates.</li>
-            <li><strong>Rights-cleared visual plates:</strong> Every photographic plate mounted in the <Link href="/archives/">Archival Gallery</Link> carries verified public-domain or open Creative Commons provenance and creator attribution.</li>
+            <li><strong>Rights-cleared visual plates:</strong> Every photographic plate mounted in the <Link prefetch={false} href="/archives/">Archival Gallery</Link> carries verified public-domain or open Creative Commons provenance and creator attribution.</li>
           </ol>
         </section>
 

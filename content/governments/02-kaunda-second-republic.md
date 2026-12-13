@@ -3,7 +3,7 @@ title: "Kaunda: Second Republic (1973–1991)"
 order: 2
 status: draft
 president: "Dr. Kenneth David Kaunda"
-presidentImage: "/images/archive/kaunda-frontline-diplomacy.jpg"
+presidentImage: "/images/archive/kaunda-frontline-diplomacy.webp"
 presidentCredit: "Public Domain archival diplomatic photograph via Wikimedia Commons"
 presidentFigure: "kenneth-kaunda"
 presidentHistory: "Presided over the one-party Second Republic ('One-Party Participatory Democracy') from August 1973 to October 1991—making Lusaka the diplomatic sanctuary of Southern African liberation movements while confronting the post-1975 copper-price collapse before peacefully restoring multiparty democracy in 1990–1991."
@@ -38,7 +38,7 @@ cabinet:
     history: "Fourth-ranking constitutional office created at the height of Rhodesian and apartheid South African aerial raids on ZAPU, SWAPO, and ANC camps inside Zambia to coordinate the Zambia National Defence Force and intelligence services."
   - name: "Ministry of Foreign Affairs"
     minister: "Rupiah B. Banda (1975–1976); Vernon J. Mwaanga (1973–1975); Dr. Siteke Mwale (1976–1979); Prof. Lameck Goma (1980–1986)"
-    image: "/images/archive/rupiah-banda.jpg"
+    image: "/images/archive/rupiah-banda.webp"
     imageCredit: "Antonio Cruz / Agência Brasil · CC BY 3.0 BR"
     figureSlug: "rupiah-banda"
     period: "1973–1991"

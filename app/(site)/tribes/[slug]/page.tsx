@@ -75,7 +75,7 @@ export default async function CommunityPage({ params }: P) {
       <Related title="Historical places" items={places.map((p) => ({ href: `/historical-places/${p.slug}/`, label: p.title }))} />
       <Related title="Related communities" items={related.map((r) => ({ href: `/tribes/${r!.slug}/`, label: r!.name }))} />
       <Related title="Traditional ceremonies" items={ceremonies.map((x) => ({ href: `/tribes/ceremonies/${x.slug}/`, label: x.title }))} />
-      <p className="mt-6"><Link className="underline" href="/tribes/societies/">How societies organised authority</Link></p>
+      <p className="mt-6"><Link prefetch={false} className="underline" href="/tribes/societies/">How societies organised authority</Link></p>
       <Sources sources={c.sources.length ? c.sources : ["To be added"]} />
     </>
   );

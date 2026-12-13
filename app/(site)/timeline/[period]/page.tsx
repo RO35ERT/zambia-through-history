@@ -86,26 +86,26 @@ export default async function PeriodPage({ params }: P) {
         <ul className="list-disc pl-5">
           {events.map((e) => (
             <li key={e.slug}>
-              {e.date}: <Link className="underline" href={`/major-events/${e.slug}/`}>{e.title}</Link>
+              {e.date}: <Link prefetch={false} className="underline" href={`/major-events/${e.slug}/`}>{e.title}</Link>
             </li>
           ))}
           {isPrehistory && (
             <>
               <li>
                 17 June 1921 find (Middle Stone Age fossil):{" "}
-                <Link className="underline" href="/major-events/kabwe-skull-1921/">
+                <Link prefetch={false} className="underline" href="/major-events/kabwe-skull-1921/">
                   Discovery of the Kabwe skull
                 </Link>
               </li>
               <li>
                 February 2022 publication (Later Stone Age genome):{" "}
-                <Link className="underline" href="/major-events/kalemba-ancient-dna-2022/">
+                <Link prefetch={false} className="underline" href="/major-events/kalemba-ancient-dna-2022/">
                   Kalemba ancient DNA sequenced
                 </Link>
               </li>
               <li>
                 September 2023 publication (Earlier Stone Age carpentry):{" "}
-                <Link className="underline" href="/major-events/kalambo-wood-structure-2023/">
+                <Link prefetch={false} className="underline" href="/major-events/kalambo-wood-structure-2023/">
                   Kalambo Falls wood structure reported
                 </Link>
               </li>

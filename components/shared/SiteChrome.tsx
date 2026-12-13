@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef } from "react";
 
 export const NAV: [string, string][] = [
   ["Timeline", "/timeline/"],
@@ -24,16 +24,26 @@ function isActive(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(href);
 }
 
+/**
+ * Progressive-enhancement masthead:
+ * - Uses native HTML <details>/<summary> for the mobile/Fold drawer so the menu opens instantly
+ *   at millisecond 0 on Slow-2G connections even before JavaScript finishes downloading.
+ * - Uses prefetch={false} so navigation links never waste 2G bandwidth on background prefetches.
+ */
 export function SiteHeader() {
   const pathname = usePathname() || "/";
-  const [openForPath, setOpenForPath] = useState<string | null>(null);
-  const open = openForPath === pathname;
+  const menuRef = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    if (menuRef.current) menuRef.current.open = false;
+  }, [pathname]);
 
   return (
     <header className="sticky top-0 z-[1000] border-b border-[#b9733a]/45 bg-[var(--paper-light)]/95 backdrop-blur-xs">
       <div className="mx-auto flex min-h-[3.25rem] max-w-7xl items-center justify-between gap-2 px-3 sm:px-5 lg:px-8">
         <Link
           href="/"
+          prefetch={false}
           className="mono inline-flex min-h-10 items-center gap-2 py-1 text-sm font-bold no-underline"
           style={{ color: "#a8531f" }}
         >
@@ -52,6 +62,7 @@ export function SiteHeader() {
                 <li key={href}>
                   <Link
                     href={href}
+                    prefetch={false}
                     aria-current={active ? "page" : undefined}
                     className={`inline-flex min-h-9 items-center px-2 py-1 no-underline transition-colors lg:px-2.5 ${
                       active
@@ -67,6 +78,7 @@ export function SiteHeader() {
             <li className="ml-1 border-l border-[var(--rule)]/50 pl-2">
               <Link
                 href="/search/"
+                prefetch={false}
                 aria-current={isActive(pathname, "/search/") ? "page" : undefined}
                 className="btn inline-flex min-h-8 items-center px-2.5 py-1 text-[11px] no-underline"
               >
@@ -76,82 +88,86 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        {/* Mobile & Foldable Quick Actions (< 768px, down to 280px Fold) */}
+        {/* Mobile & Foldable Zero-JS <details> Menu (< 768px, down to 280px Fold) */}
         <div className="flex items-center gap-1.5 md:hidden">
           <Link
             href="/search/"
+            prefetch={false}
             className="mono inline-flex min-h-10 items-center border border-[var(--rule)] bg-[var(--paper)] px-2.5 py-1 text-[11px] uppercase text-[var(--ink)] no-underline"
           >
             Search
           </Link>
-          <button
-            type="button"
-            aria-expanded={open}
-            aria-controls="zth-mobile-nav"
-            onClick={() => setOpenForPath(open ? null : pathname)}
-            className="mono inline-flex min-h-10 items-center gap-1.5 border border-[var(--ink)] bg-[var(--paper-light)] px-2.5 py-1 text-xs font-bold uppercase text-[var(--ink)]"
-          >
-            <span>{open ? "Close" : "Menu"}</span>
-            <span aria-hidden="true" className="text-sm leading-none">
-              {open ? "✕" : "☰"}
-            </span>
-          </button>
+          <details ref={menuRef} className="group">
+            <summary className="mono inline-flex min-h-10 cursor-pointer list-none items-center gap-1.5 border border-[var(--ink)] bg-[var(--paper-light)] px-2.5 py-1 text-xs font-bold uppercase text-[var(--ink)] select-none [&::-webkit-details-marker]:hidden">
+              <span className="group-open:hidden">Menu</span>
+              <span className="hidden group-open:inline">Close</span>
+              <span aria-hidden="true" className="text-sm leading-none group-open:hidden">
+                ☰
+              </span>
+              <span aria-hidden="true" className="hidden text-sm leading-none group-open:inline">
+                ✕
+              </span>
+            </summary>
+
+            <nav
+              id="zth-mobile-nav"
+              aria-label="Mobile navigation"
+              className="absolute right-0 left-0 top-full border-t-2 border-b-2 border-[var(--ink)] bg-[var(--paper-light)] px-3 py-3 shadow-md"
+            >
+              <p className="catalog-ref mb-1.5 px-1 text-[10px]">Primary Collections</p>
+              <ul className="grid grid-cols-1 gap-1 min-[360px]:grid-cols-2">
+                {NAV.map(([label, href]) => {
+                  const active = isActive(pathname, href);
+                  return (
+                    <li key={href}>
+                      <Link
+                        href={href}
+                        prefetch={false}
+                        onClick={() => {
+                          if (menuRef.current) menuRef.current.open = false;
+                        }}
+                        aria-current={active ? "page" : undefined}
+                        className={`mono flex min-h-11 items-center justify-between border px-3 py-2 text-xs uppercase no-underline ${
+                          active
+                            ? "border-[var(--rust)] bg-[var(--paper-dark)] font-bold text-[var(--rust)]"
+                            : "border-[var(--rule)]/60 bg-[var(--paper)]/60 text-[var(--ink)]"
+                        }`}
+                      >
+                        <span>{label}</span>
+                        <span aria-hidden="true">&rsaquo;</span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+              <p className="catalog-ref mt-3 mb-1.5 px-1 text-[10px]">Repositories &amp; Tools</p>
+              <ul className="grid grid-cols-1 gap-1 min-[340px]:grid-cols-3">
+                {MORE.map(([label, href]) => {
+                  const active = isActive(pathname, href);
+                  return (
+                    <li key={href}>
+                      <Link
+                        href={href}
+                        prefetch={false}
+                        onClick={() => {
+                          if (menuRef.current) menuRef.current.open = false;
+                        }}
+                        className={`mono flex min-h-10 items-center justify-center border px-2 py-1.5 text-[11px] uppercase no-underline ${
+                          active
+                            ? "border-[var(--rust)] bg-[var(--paper-dark)] font-bold text-[var(--rust)]"
+                            : "border-[var(--rule)]/60 bg-[var(--paper-light)] text-[var(--rust)]"
+                        }`}
+                      >
+                        {label}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+          </details>
         </div>
       </div>
-
-      {/* Mobile & Fold Expandable Archival Drawer */}
-      {open && (
-        <nav
-          id="zth-mobile-nav"
-          aria-label="Mobile navigation"
-          className="border-t-2 border-[var(--ink)] bg-[var(--paper-light)] px-3 py-3 shadow-md md:hidden"
-        >
-          <p className="catalog-ref mb-1.5 px-1 text-[10px]">Primary Collections</p>
-          <ul className="grid grid-cols-1 gap-1 min-[360px]:grid-cols-2">
-            {NAV.map(([label, href]) => {
-              const active = isActive(pathname, href);
-              return (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    onClick={() => setOpenForPath(null)}
-                    aria-current={active ? "page" : undefined}
-                    className={`mono flex min-h-11 items-center justify-between border px-3 py-2 text-xs uppercase no-underline ${
-                      active
-                        ? "border-[var(--rust)] bg-[var(--paper-dark)] font-bold text-[var(--rust)]"
-                        : "border-[var(--rule)]/60 bg-[var(--paper)]/60 text-[var(--ink)]"
-                    }`}
-                  >
-                    <span>{label}</span>
-                    <span aria-hidden="true">&rsaquo;</span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-          <p className="catalog-ref mt-3 mb-1.5 px-1 text-[10px]">Repositories &amp; Tools</p>
-          <ul className="grid grid-cols-1 gap-1 min-[340px]:grid-cols-3">
-            {MORE.map(([label, href]) => {
-              const active = isActive(pathname, href);
-              return (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    onClick={() => setOpenForPath(null)}
-                    className={`mono flex min-h-10 items-center justify-center border px-2 py-1.5 text-[11px] uppercase no-underline ${
-                      active
-                        ? "border-[var(--rust)] bg-[var(--paper-dark)] font-bold text-[var(--rust)]"
-                        : "border-[var(--rule)]/60 bg-[var(--paper-light)] text-[var(--rust)]"
-                    }`}
-                  >
-                    {label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-      )}
     </header>
   );
 }
@@ -163,14 +179,14 @@ export function SiteFooter() {
         <ul className="mono flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs uppercase">
           {MORE.map(([l, h]) => (
             <li key={h}>
-              <Link href={h} className="inline-flex min-h-8 items-center py-0.5 hover:underline">
+              <Link href={h} prefetch={false} className="inline-flex min-h-8 items-center py-0.5 hover:underline">
                 {l}
               </Link>
             </li>
           ))}
         </ul>
         <p className="catalog-ref text-[10px] opacity-80">
-          First Edition &middot; Prehistory to 31 Dec 2025
+          First Edition &middot; Prehistory to 31 Dec 2025 &middot; 2G &amp; Offline Ready
         </p>
       </div>
     </footer>

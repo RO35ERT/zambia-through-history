@@ -71,20 +71,20 @@ export function PeriodChapterView({ periodSlug, slug }: { periodSlug: string; sl
 
       <nav aria-label="Chapter navigation" className="mt-8 flex flex-col gap-3 border-t border-[var(--rule)] pt-4 sm:flex-row sm:flex-wrap sm:justify-between sm:gap-4">
         {prev ? (
-          <Link href={prev.href} className="btn w-full no-underline sm:w-auto">
+          <Link prefetch={false} href={prev.href} className="btn w-full no-underline sm:w-auto">
             &larr; {prev.title}
           </Link>
         ) : (
-          <Link href={`/timeline/${period.slug}/`} className="btn w-full no-underline sm:w-auto">
+          <Link prefetch={false} href={`/timeline/${period.slug}/`} className="btn w-full no-underline sm:w-auto">
             &larr; {period.title} overview
           </Link>
         )}
         {next ? (
-          <Link href={next.href} className="btn btn-solid w-full no-underline sm:w-auto">
+          <Link prefetch={false} href={next.href} className="btn btn-solid w-full no-underline sm:w-auto">
             {next.title} &rarr;
           </Link>
         ) : nextPeriod ? (
-          <Link href={`/timeline/${nextPeriod.slug}/`} className="btn btn-solid w-full no-underline sm:w-auto">
+          <Link prefetch={false} href={`/timeline/${nextPeriod.slug}/`} className="btn btn-solid w-full no-underline sm:w-auto">
             Next period: {nextPeriod.title} &rarr;
           </Link>
         ) : null}

@@ -21,7 +21,7 @@ export default function ArchivesPage() {
             <ArchivalPlate plate={plate} compact />
             <div className="mt-2 text-xs">
               <span className="catalog-ref">{plate.era}: </span>
-              <Link href={plate.primaryHref} className="underline">
+              <Link prefetch={false} href={plate.primaryHref} className="underline">
                 Open {plate.primaryLabel} &rarr;
               </Link>
             </div>

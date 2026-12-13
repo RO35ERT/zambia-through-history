@@ -18,7 +18,7 @@ export default function GovernmentsPage() {
         {govs.map((g) => (
           <article key={g.slug} className="index-card flex flex-col gap-3.5 p-3.5 min-[400px]:flex-row min-[400px]:gap-4 sm:p-4">
             {g.presidentImage && (
-              <Link
+              <Link prefetch={false}
                 href={`/timeline/governments/${g.slug}/`}
                 className="flex h-28 w-24 shrink-0 items-center justify-center border border-[var(--rule)] bg-[#241d16] p-1 sm:h-32 sm:w-28"
               >
@@ -40,7 +40,7 @@ export default function GovernmentsPage() {
                 <StatusBadge status={g.status} />
               </div>
               <h2 className="mt-1 font-serif text-base font-bold sm:text-lg">
-                <Link className="underline hover:text-[var(--rust)]" href={`/timeline/governments/${g.slug}/`}>
+                <Link prefetch={false} className="underline hover:text-[var(--rust)]" href={`/timeline/governments/${g.slug}/`}>
                   {g.title}
                 </Link>
               </h2>
@@ -51,7 +51,7 @@ export default function GovernmentsPage() {
                 {g.summary}
               </p>
               <p className="mt-2.5 text-xs">
-                <Link className="font-serif underline text-[var(--rust)]" href={`/timeline/governments/${g.slug}/`}>
+                <Link prefetch={false} className="font-serif underline text-[var(--rust)]" href={`/timeline/governments/${g.slug}/`}>
                   Inspect Cabinet portraits &amp; ministry histories &rarr;
                 </Link>
               </p>

@@ -15,7 +15,7 @@ export default function PlacesPage() {
       <PlacesMap places={pins} />
       <h2 className="mt-10 font-serif text-2xl font-bold">All places</h2>
       <ul className="mt-2 list-disc pl-5">
-        {places.map((p) => <li key={p.slug}><Link className="underline" href={`/historical-places/${p.slug}/`}>{p.title}</Link> ({p.category})</li>)}
+        {places.map((p) => <li key={p.slug}><Link prefetch={false} className="underline" href={`/historical-places/${p.slug}/`}>{p.title}</Link> ({p.category})</li>)}
       </ul>
     </>
   );

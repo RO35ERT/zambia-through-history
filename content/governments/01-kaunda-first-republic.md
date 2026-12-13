@@ -3,7 +3,7 @@ title: "Kaunda: First Republic (1964–1972)"
 order: 1
 status: draft
 president: "Dr. Kenneth David Kaunda"
-presidentImage: "/images/archive/kenneth-kaunda-1968.jpg"
+presidentImage: "/images/archive/kenneth-kaunda-1968.webp"
 presidentCredit: "Urpo Rouhiainen (28 July 1968) · CC BY 4.0 via Wikimedia Commons"
 presidentFigure: "kenneth-kaunda"
 presidentHistory: "Former Lubwa Mission headmaster, ANC Secretary-General (1953–1958), ZANC founder (1958), and UNIP President (from 1960); led Northern Rhodesia through self-government in January 1964 to become founding President of the Republic of Zambia at midnight on 24 October 1964."
@@ -24,7 +24,7 @@ amendments:
 cabinet:
   - name: "Office of the President & Ministry of Defence"
     minister: "Dr. Kenneth David Kaunda (Defence later held by Alexander Grey Zulu, 1970–1973)"
-    image: "/images/archive/kenneth-kaunda-1968.jpg"
+    image: "/images/archive/kenneth-kaunda-1968.webp"
     imageCredit: "Urpo Rouhiainen (1968) · CC BY 4.0"
     figureSlug: "kenneth-kaunda"
     period: "1964–1972"

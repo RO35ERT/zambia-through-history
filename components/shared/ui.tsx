@@ -10,7 +10,15 @@ export function ArchivalPlate({ plate, compact = false }: { plate: ArchivalPlate
     <figure className={`archival-plate ${compact ? "" : "my-6 max-w-2xl"}`}>
       <div className="archival-plate-frame">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={plate.src} alt={plate.alt} loading="lazy" className="archival-plate-img" />
+        <img
+          src={plate.src}
+          alt={plate.alt}
+          width={plate.width}
+          height={plate.height}
+          loading="lazy"
+          decoding="async"
+          className="archival-plate-img"
+        />
       </div>
       <figcaption className="mt-2 text-xs leading-relaxed">
         <div className="catalog-ref flex flex-wrap justify-between gap-2">
@@ -51,7 +59,7 @@ export function PageHeader({ title, intro, status, crumbs }: {
     <header className="mb-6 border-b-4 border-double border-[var(--ink)] pb-4 sm:mb-8 sm:pb-5">
       <p className="catalog-ref">
         {crumbs?.length ? crumbs.map(([label, href]) => (
-          <span key={href}><Link href={href}>{label}</Link> &rsaquo; </span>
+          <span key={href}><Link href={href} prefetch={false}>{label}</Link> &rsaquo; </span>
         )) : "Collection"}
       </p>
       <div className="mt-1.5 flex flex-wrap items-start justify-between gap-2.5 sm:gap-3">
@@ -123,7 +131,7 @@ export function Related({ title, items }: { title: string; items: { href: string
       <h2 className="catalog-ref">See also: {title}</h2>
       <ul className="mt-2 flex flex-wrap gap-2">
         {items.map((i) => (
-          <li key={i.href}><Link href={i.href} className="btn no-underline">{i.label}</Link></li>
+          <li key={i.href}><Link href={i.href} prefetch={false} className="btn no-underline">{i.label}</Link></li>
         ))}
       </ul>
     </section>
@@ -132,7 +140,7 @@ export function Related({ title, items }: { title: string; items: { href: string
 
 export function Card({ href, title, children }: { href: string; title: string; children?: ReactNode }) {
   return (
-    <Link href={href} className="index-card p-4">
+    <Link href={href} prefetch={false} className="index-card p-4">
       <h3 className="font-serif text-lg font-bold">{title}</h3>
       {children && <div className="mt-1 text-sm text-stone-700">{children}</div>}
     </Link>

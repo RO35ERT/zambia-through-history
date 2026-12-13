@@ -1,6 +1,8 @@
 export interface ArchivalPlateItem {
   id: string;
   src: string;
+  width: number;
+  height: number;
   alt: string;
   title: string;
   era: string;
@@ -17,6 +19,8 @@ export const ARCHIVE_PLATES: ArchivalPlateItem[] = [
   {
     id: "ZTH-PLT-001",
     src: "/images/archive/kalambo-wood-476k.webp",
+    width: 760,
+    height: 500,
     alt: "Excavated 476,000-year-old notched interlocking wood logs from Kalambo Falls showing stone-tool shaping marks",
     title: "Interlocking Structural Wood at Kalambo Falls (~476,000 ya)",
     era: "Prehistoric Zambia",
@@ -33,7 +37,9 @@ export const ARCHIVE_PLATES: ArchivalPlateItem[] = [
   },
   {
     id: "ZTH-PLT-002",
-    src: "/images/archive/kalambo-falls.jpg",
+    src: "/images/archive/kalambo-falls.webp",
+    width: 296,
+    height: 450,
     alt: "Kalambo Falls dropping into the Rift escarpment gorge on the Zambia–Tanzania border",
     title: "Kalambo Falls Gorge and Basin",
     era: "Prehistoric Zambia",
@@ -49,7 +55,9 @@ export const ARCHIVE_PLATES: ArchivalPlateItem[] = [
   },
   {
     id: "ZTH-PLT-003",
-    src: "/images/archive/kabwe-skull.jpg",
+    src: "/images/archive/kabwe-skull.webp",
+    width: 384,
+    height: 316,
     alt: "Kabwe 1 (Broken Hill) Middle Pleistocene hominin cranium showing prominent brow ridges",
     title: "Kabwe 1 ('Broken Hill') Hominin Cranium (~299,000 ya)",
     era: "Prehistoric Zambia",
@@ -66,7 +74,9 @@ export const ARCHIVE_PLATES: ArchivalPlateItem[] = [
   },
   {
     id: "ZTH-PLT-004",
-    src: "/images/archive/lewanika-court-reception.jpg",
+    src: "/images/archive/lewanika-court-reception.webp",
+    width: 760,
+    height: 491,
     alt: "Late 1880s archival photograph of a formal royal reception at Litunga Lewanika's court in Bulozi",
     title: "Royal Reception at Litunga Lewanika's Court in Bulozi",
     era: "Pre-colonial Zambia",
@@ -84,7 +94,9 @@ export const ARCHIVE_PLATES: ArchivalPlateItem[] = [
   },
   {
     id: "ZTH-PLT-005",
-    src: "/images/archive/lewanika-edinburgh-1902.jpg",
+    src: "/images/archive/lewanika-edinburgh-1902.webp",
+    width: 397,
+    height: 653,
     alt: "Portrait photograph of Litunga Lewanika of Barotseland during his 1902 diplomatic visit to Britain",
     title: "Litunga Lewanika (Lubosi) of Barotseland",
     era: "Pre-colonial & Early Colonial",
@@ -101,7 +113,9 @@ export const ARCHIVE_PLATES: ArchivalPlateItem[] = [
   },
   {
     id: "ZTH-PLT-006",
-    src: "/images/archive/kuomboka-barge.jpg",
+    src: "/images/archive/kuomboka-barge.webp",
+    width: 760,
+    height: 427,
     alt: "The royal striped barge Nalikwanda manned by paddlers on the flooded Barotse Plain during Kuomboka",
     title: "The Royal Barge Nalikwanda During Kuomboka",
     era: "Pre-colonial & Living Heritage",
@@ -116,7 +130,9 @@ export const ARCHIVE_PLATES: ArchivalPlateItem[] = [
   },
   {
     id: "ZTH-PLT-007",
-    src: "/images/archive/chokwe-pwo-mask.jpg",
+    src: "/images/archive/chokwe-pwo-mask.webp",
+    width: 637,
+    height: 760,
     alt: "Carved wooden Chokwe Pwo female ancestor mask with incised scarification motifs and woven raffia",
     title: "Classical Chokwe Pwo Ancestral Mask",
     era: "Pre-colonial & North-Western Heritage",
@@ -132,7 +148,9 @@ export const ARCHIVE_PLATES: ArchivalPlateItem[] = [
   },
   {
     id: "ZTH-PLT-008",
-    src: "/images/archive/mosi-oa-tunya-archival.jpg",
+    src: "/images/archive/mosi-oa-tunya-archival.webp",
+    width: 760,
+    height: 550,
     alt: "Early twentieth-century archival photographic plate of the Main Fall at Mosi-oa-Tunya (Victoria Falls)",
     title: "Mosi-oa-Tunya (Victoria Falls) — Early Archival Plate",
     era: "Natural & Sacred Heritage",
@@ -148,7 +166,9 @@ export const ARCHIVE_PLATES: ArchivalPlateItem[] = [
   },
   {
     id: "ZTH-PLT-009",
-    src: "/images/archive/victoria-falls-bridge-1905.jpg",
+    src: "/images/archive/victoria-falls-bridge-1905.webp",
+    width: 728,
+    height: 528,
     alt: "The newly completed steel arch of the Victoria Falls Railway Bridge spanning the Zambezi gorge in November 1905",
     title: "Completion of the Victoria Falls Railway Bridge (1905)",
     era: "Colonial Zambia / Northern Rhodesia",
@@ -165,7 +185,9 @@ export const ARCHIVE_PLATES: ArchivalPlateItem[] = [
   },
   {
     id: "ZTH-PLT-010",
-    src: "/images/archive/nkana-mine-headgear.jpg",
+    src: "/images/archive/nkana-mine-headgear.webp",
+    width: 760,
+    height: 580,
     alt: "Steel mine shaft headgear rising above the Nkana underground copper mine at Kitwe on the Copperbelt",
     title: "Underground Shaft Headgear at Nkana Mine, Kitwe",
     era: "Colonial Zambia / Copperbelt",
@@ -183,7 +205,9 @@ export const ARCHIVE_PLATES: ArchivalPlateItem[] = [
   },
   {
     id: "ZTH-PLT-011",
-    src: "/images/archive/roy-welensky.jpg",
+    src: "/images/archive/roy-welensky.webp",
+    width: 363,
+    height: 480,
     alt: "Archival portrait photograph of Sir Roy Welensky, Prime Minister of the Federation of Rhodesia and Nyasaland",
     title: "Sir Roy Welensky (c. 1960)",
     era: "Colonial & Federal Era",
@@ -199,7 +223,9 @@ export const ARCHIVE_PLATES: ArchivalPlateItem[] = [
   },
   {
     id: "ZTH-PLT-012",
-    src: "/images/archive/kariba-dam-construction.jpg",
+    src: "/images/archive/kariba-dam-construction.webp",
+    width: 485,
+    height: 760,
     alt: "1955 archival photograph of early cofferdam and gorge construction works on the Zambezi River for Kariba Dam",
     title: "Construction of the Kariba Hydroelectric Dam on the Zambezi",
     era: "Independence Movement / Federal Era",
@@ -215,7 +241,9 @@ export const ARCHIVE_PLATES: ArchivalPlateItem[] = [
   },
   {
     id: "ZTH-PLT-013",
-    src: "/images/archive/kenneth-kaunda-1968.jpg",
+    src: "/images/archive/kenneth-kaunda-1968.webp",
+    width: 760,
+    height: 508,
     alt: "Archival photograph of President Kenneth David Kaunda in July 1968",
     title: "Dr. Kenneth David Kaunda, First President of Zambia",
     era: "Independence Movement & First Republic",
@@ -232,7 +260,9 @@ export const ARCHIVE_PLATES: ArchivalPlateItem[] = [
   },
   {
     id: "ZTH-PLT-014",
-    src: "/images/archive/freedom-statue-lusaka.jpg",
+    src: "/images/archive/freedom-statue-lusaka.webp",
+    width: 570,
+    height: 760,
     alt: "The Freedom Statue on Independence Avenue in Lusaka depicting a freedom fighter snapping colonial chains",
     title: "The Freedom Statue, Independence Avenue, Lusaka",
     era: "Independence Movement",
@@ -249,7 +279,9 @@ export const ARCHIVE_PLATES: ArchivalPlateItem[] = [
   },
   {
     id: "ZTH-PLT-015",
-    src: "/images/archive/unza-lusaka-campus.jpg",
+    src: "/images/archive/unza-lusaka-campus.webp",
+    width: 760,
+    height: 342,
     alt: "Modernist campus architecture of the University of Zambia (UNZA) at Great East Road, Lusaka",
     title: "The University of Zambia (UNZA), Great East Road Campus",
     era: "Post-independence Zambia (First Republic)",
@@ -265,7 +297,9 @@ export const ARCHIVE_PLATES: ArchivalPlateItem[] = [
   },
   {
     id: "ZTH-PLT-016",
-    src: "/images/archive/tazara-railway-zambia.jpg",
+    src: "/images/archive/tazara-railway-zambia.webp",
+    width: 507,
+    height: 760,
     alt: "Passenger train and station vendors along the TAZARA Railway line in northern Zambia",
     title: "The TAZARA (Uhuru) Railway Corridor in Northern Zambia",
     era: "Post-independence Zambia",
@@ -282,7 +316,9 @@ export const ARCHIVE_PLATES: ArchivalPlateItem[] = [
   },
   {
     id: "ZTH-PLT-017",
-    src: "/images/archive/kaunda-frontline-diplomacy.jpg",
+    src: "/images/archive/kaunda-frontline-diplomacy.webp",
+    width: 612,
+    height: 760,
     alt: "Archival diplomatic photograph of President Kenneth David Kaunda during the Second Republic Frontline States era",
     title: "President Kenneth Kaunda During the Frontline States Era",
     era: "Post-independence Zambia (Second Republic)",
@@ -299,7 +335,9 @@ export const ARCHIVE_PLATES: ArchivalPlateItem[] = [
   },
   {
     id: "ZTH-PLT-018",
-    src: "/images/archive/frederick-chiluba.jpg",
+    src: "/images/archive/frederick-chiluba.webp",
+    width: 170,
+    height: 210,
     alt: "Archival portrait of President Frederick Jacob Titus Chiluba in February 1992 shortly after Zambia's return to multiparty democracy",
     title: "Frederick J. T. Chiluba, Trade Union Leader & Second President",
     era: "Return to Multiparty Democracy (1991)",
@@ -317,7 +355,9 @@ export const ARCHIVE_PLATES: ArchivalPlateItem[] = [
   },
   {
     id: "ZTH-PLT-019",
-    src: "/images/archive/levy-mwanawasa-2004.jpg",
+    src: "/images/archive/levy-mwanawasa-2004.webp",
+    width: 420,
+    height: 500,
     alt: "Official portrait photograph of President Levy Patrick Mwanawasa in September 2004",
     title: "Levy Patrick Mwanawasa, SC — Third President of Zambia",
     era: "Zambia through 2025 (Third Republic)",
@@ -335,7 +375,9 @@ export const ARCHIVE_PLATES: ArchivalPlateItem[] = [
   },
   {
     id: "ZTH-PLT-020",
-    src: "/images/archive/rupiah-banda.jpg",
+    src: "/images/archive/rupiah-banda.webp",
+    width: 760,
+    height: 740,
     alt: "Official diplomatic portrait photograph of President Rupiah Bwezani Banda",
     title: "Rupiah Bwezani Banda — Fourth President of Zambia",
     era: "Zambia through 2025 (Third Republic)",
@@ -352,7 +394,9 @@ export const ARCHIVE_PLATES: ArchivalPlateItem[] = [
   },
   {
     id: "ZTH-PLT-021",
-    src: "/images/archive/michael-sata-2014.jpg",
+    src: "/images/archive/michael-sata-2014.webp",
+    width: 565,
+    height: 760,
     alt: "Portrait photograph of President Michael Chilufya Sata in April 2014",
     title: "Michael Chilufya Sata — Fifth President of Zambia",
     era: "Zambia through 2025 (Third Republic)",
@@ -369,7 +413,9 @@ export const ARCHIVE_PLATES: ArchivalPlateItem[] = [
   },
   {
     id: "ZTH-PLT-022",
-    src: "/images/archive/edgar-lungu-2015.jpg",
+    src: "/images/archive/edgar-lungu-2015.webp",
+    width: 537,
+    height: 760,
     alt: "Diplomatic photograph of President Edgar Chagwa Lungu in January 2015",
     title: "Edgar Chagwa Lungu — Sixth President of Zambia",
     era: "Zambia through 2025 (Third Republic)",
@@ -386,7 +432,9 @@ export const ARCHIVE_PLATES: ArchivalPlateItem[] = [
   },
   {
     id: "ZTH-PLT-023",
-    src: "/images/archive/inonge-wina.jpg",
+    src: "/images/archive/inonge-wina.webp",
+    width: 432,
+    height: 599,
     alt: "Portrait photograph of Inonge Mutukwa Wina, Zambia's first female Vice-President",
     title: "Inonge Mutukwa Wina — First Female Vice-President of Zambia",
     era: "Zambia through 2025 (Third Republic)",
@@ -402,7 +450,9 @@ export const ARCHIVE_PLATES: ArchivalPlateItem[] = [
   },
   {
     id: "ZTH-PLT-024",
-    src: "/images/archive/kazungula-bridge.jpg",
+    src: "/images/archive/kazungula-bridge.webp",
+    width: 570,
+    height: 760,
     alt: "The curved extradosed cable-stayed Kazungula Bridge spanning the Zambezi River between Zambia and Botswana",
     title: "The Kazungula Bridge Across the Zambezi River (Opened May 2021)",
     era: "Zambia through 2025 (Infrastructure)",
@@ -419,7 +469,9 @@ export const ARCHIVE_PLATES: ArchivalPlateItem[] = [
   },
   {
     id: "ZTH-PLT-025",
-    src: "/images/archive/hakainde-hichilema-2023.jpg",
+    src: "/images/archive/hakainde-hichilema-2023.webp",
+    width: 760,
+    height: 667,
     alt: "Photograph of President Hakainde Hichilema speaking in Lusaka in 2023",
     title: "Hakainde Hichilema — Seventh President of Zambia",
     era: "Zambia through 2025 (Third Republic)",
@@ -436,7 +488,9 @@ export const ARCHIVE_PLATES: ArchivalPlateItem[] = [
   },
   {
     id: "ZTH-PLT-026",
-    src: "/images/cabinet/guy-scott.jpg",
+    src: "/images/cabinet/guy-scott.webp",
+    width: 244,
+    height: 300,
     alt: "Official portrait photograph of Vice-President Dr. Guy Lindsay Scott in August 2014",
     title: "Dr. Guy Lindsay Scott — Vice-President & Acting President",
     era: "Zambia through 2025 (Third Republic)",
@@ -451,7 +505,9 @@ export const ARCHIVE_PLATES: ArchivalPlateItem[] = [
   },
   {
     id: "ZTH-PLT-027",
-    src: "/images/cabinet/mutale-nalumango.jpg",
+    src: "/images/cabinet/mutale-nalumango.webp",
+    width: 200,
+    height: 300,
     alt: "Portrait photograph of Vice-President W. K. Mutale Nalumango",
     title: "W. K. Mutale Nalumango — Vice-President of Zambia",
     era: "Zambia through 2025 (Third Republic)",

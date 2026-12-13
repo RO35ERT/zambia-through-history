@@ -18,7 +18,7 @@ export function SearchBox() {
       <p className="mt-2 text-sm text-stone-600" aria-live="polite">{term ? `${results.length} results` : index ? "Type to search." : "Loading index..."}</p>
       <ul className="mt-3 space-y-2">
         {results.map((r) => (
-          <li key={r.href}><Link href={r.href} className="font-semibold underline">{r.title}</Link> <span className="text-sm text-stone-600">({r.type})</span><div className="text-sm">{r.summary}</div></li>
+          <li key={r.href}><Link prefetch={false} href={r.href} className="font-semibold underline">{r.title}</Link> <span className="text-sm text-stone-600">({r.type})</span><div className="text-sm">{r.summary}</div></li>
         ))}
       </ul>
     </div>

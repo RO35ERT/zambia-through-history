@@ -1,0 +1,9 @@
+{
+  "name": "Zambia Through History",
+  "short_name": "ZTH Archive",
+  "description": "Independently researched historical archive of Zambia from prehistory to 31 December 2025.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ece1c6",
+  "theme_color": "#7a2e12"
+}

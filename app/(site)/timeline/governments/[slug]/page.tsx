@@ -36,7 +36,7 @@ export default async function GovernmentPage({ params }: P) {
       <Prose html={gov.html} />
       <Related title="People" items={figures.map((f) => ({ href: `/historical-figures/${f.slug}/`, label: f.title }))} />
       <Related title="Events" items={events.map((e) => ({ href: `/major-events/${e.slug}/`, label: e.title }))} />
-      <p className="mt-6"><Link className="underline" href="/timeline/elections/">See elections</Link></p>
+      <p className="mt-6"><Link prefetch={false} className="underline" href="/timeline/elections/">See elections</Link></p>
       <Sources sources={gov.sources} />
     </>
   );

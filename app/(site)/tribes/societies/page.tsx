@@ -23,7 +23,7 @@ export default function SocietiesPage() {
           </p>
           <ul className="mt-3 list-disc pl-5">
             {group("centralised").map((c) => (
-              <li key={c.slug}><Link className="underline" href={`/tribes/${c.slug}/`}>{c.name}</Link></li>
+              <li key={c.slug}><Link prefetch={false} className="underline" href={`/tribes/${c.slug}/`}>{c.name}</Link></li>
             ))}
           </ul>
         </section>
@@ -35,7 +35,7 @@ export default function SocietiesPage() {
           </p>
           <ul className="mt-3 list-disc pl-5">
             {group("mixed").map((c) => (
-              <li key={c.slug}><Link className="underline" href={`/tribes/${c.slug}/`}>{c.name}</Link></li>
+              <li key={c.slug}><Link prefetch={false} className="underline" href={`/tribes/${c.slug}/`}>{c.name}</Link></li>
             ))}
           </ul>
         </section>
@@ -47,7 +47,7 @@ export default function SocietiesPage() {
           </p>
           <ul className="mt-3 list-disc pl-5">
             {group("decentralised").map((c) => (
-              <li key={c.slug}><Link className="underline" href={`/tribes/${c.slug}/`}>{c.name}</Link></li>
+              <li key={c.slug}><Link prefetch={false} className="underline" href={`/tribes/${c.slug}/`}>{c.name}</Link></li>
             ))}
           </ul>
         </section>
@@ -56,10 +56,10 @@ export default function SocietiesPage() {
       <section className="mt-10">
         <h2 className="font-serif text-2xl font-bold">In-depth pre-colonial chapters</h2>
         <ul className="mt-2 list-disc pl-5">
-          <li><Link className="underline" href="/timeline/pre-colonial/03-maravi-state-system-and-eastern-zambia/">The Maravi States, Undi&rsquo;s Kingdom &amp; Eastern Polities</Link></li>
-          <li><Link className="underline" href="/timeline/pre-colonial/04-luba-lunda-dispersal-bemba-and-kazembe/">The Luba-Lunda Dispersal: Bemba, Kazembe &amp; Northern Kingdoms</Link></li>
-          <li><Link className="underline" href="/timeline/pre-colonial/05-bulozi-upper-zambezi-and-western-societies/">Bulozi, the Upper Zambezi &amp; North-Western Societies</Link></li>
-          <li><Link className="underline" href="/timeline/pre-colonial/06-decentralised-societies-and-local-authority/">Decentralised Societies, Earth Shrines &amp; Consensus Governance</Link></li>
+          <li><Link prefetch={false} className="underline" href="/timeline/pre-colonial/03-maravi-state-system-and-eastern-zambia/">The Maravi States, Undi&rsquo;s Kingdom &amp; Eastern Polities</Link></li>
+          <li><Link prefetch={false} className="underline" href="/timeline/pre-colonial/04-luba-lunda-dispersal-bemba-and-kazembe/">The Luba-Lunda Dispersal: Bemba, Kazembe &amp; Northern Kingdoms</Link></li>
+          <li><Link prefetch={false} className="underline" href="/timeline/pre-colonial/05-bulozi-upper-zambezi-and-western-societies/">Bulozi, the Upper Zambezi &amp; North-Western Societies</Link></li>
+          <li><Link prefetch={false} className="underline" href="/timeline/pre-colonial/06-decentralised-societies-and-local-authority/">Decentralised Societies, Earth Shrines &amp; Consensus Governance</Link></li>
         </ul>
       </section>
 

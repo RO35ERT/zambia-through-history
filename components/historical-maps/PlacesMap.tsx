@@ -79,7 +79,7 @@ export function PlacesMap({ places }: { places: PlacePin[] }) {
               </p>
               <h3 className="mt-1 font-serif text-lg font-bold sm:text-xl">{current.title}</h3>
               <p className="mt-2 text-sm leading-relaxed">{current.summary}</p>
-              <Link
+              <Link prefetch={false}
                 href={`/historical-places/${current.slug}/`}
                 className="btn btn-solid mt-3 w-full no-underline sm:w-auto"
               >

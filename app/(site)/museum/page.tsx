@@ -122,7 +122,7 @@ export default function MuseumPage() {
 
               <div className="mt-4 flex flex-wrap gap-2 border-t border-[var(--rule)] pt-3">
                 {g.links.map((l) => (
-                  <Link key={l.href} href={l.href} className="btn text-xs no-underline">
+                  <Link prefetch={false} key={l.href} href={l.href} className="btn text-xs no-underline">
                     {l.label} &rarr;
                   </Link>
                 ))}

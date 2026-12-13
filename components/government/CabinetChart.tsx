@@ -40,6 +40,8 @@ export function CabinetChart({ government }: { government: Government }) {
               <img
                 src={government.presidentImage}
                 alt={`Archival portrait of ${government.president}`}
+                loading="lazy"
+                decoding="async"
                 className="max-h-full max-w-full h-auto w-auto object-contain"
                 style={{ filter: "sepia(0.24) contrast(1.03)" }}
               />
@@ -61,7 +63,7 @@ export function CabinetChart({ government }: { government: Government }) {
             </div>
             <div className="mt-0.5 font-serif text-base font-bold sm:text-lg">
               {government.presidentFigure ? (
-                <Link className="underline hover:text-[var(--rust)]" href={`/historical-figures/${government.presidentFigure}/`}>
+                <Link prefetch={false} className="underline hover:text-[var(--rust)]" href={`/historical-figures/${government.presidentFigure}/`}>
                   {government.president}
                 </Link>
               ) : (
@@ -95,6 +97,7 @@ export function CabinetChart({ government }: { government: Government }) {
                         src={m.image}
                         alt={`Portrait of ${m.minister ?? m.name}`}
                         loading="lazy"
+                        decoding="async"
                         className="max-h-full max-w-full h-auto w-auto object-contain"
                         style={{ filter: "sepia(0.24) contrast(1.03)" }}
                       />
@@ -120,7 +123,7 @@ export function CabinetChart({ government }: { government: Government }) {
                     {m.minister && (
                       <div className="mt-0.5 text-xs font-medium text-[var(--rust)] sm:text-sm">
                         {m.figureSlug ? (
-                          <Link className="underline" href={`/historical-figures/${m.figureSlug}/`}>
+                          <Link prefetch={false} className="underline" href={`/historical-figures/${m.figureSlug}/`}>
                             {m.minister}
                           </Link>
                         ) : (
@@ -184,7 +187,7 @@ export function CabinetChart({ government }: { government: Government }) {
                   </dl>
                   {m.figureSlug && (
                     <p className="mt-2 text-xs">
-                      <Link className="font-serif underline text-[var(--rust)]" href={`/historical-figures/${m.figureSlug}/`}>
+                      <Link prefetch={false} className="font-serif underline text-[var(--rust)]" href={`/historical-figures/${m.figureSlug}/`}>
                         Read full biographical profile &rarr;
                       </Link>
                     </p>
