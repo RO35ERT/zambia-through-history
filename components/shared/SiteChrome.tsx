@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { OfflineArchiveStatus } from "@/components/shared/ServiceWorkerRegister";
 
 export const NAV: [string, string][] = [
   ["Timeline", "/timeline/"],
@@ -185,9 +186,7 @@ export function SiteFooter() {
             </li>
           ))}
         </ul>
-        <p className="catalog-ref text-[10px] opacity-80">
-          First Edition &middot; Prehistory to 31 Dec 2025 &middot; 2G &amp; Offline Ready
-        </p>
+        <OfflineArchiveStatus />
       </div>
     </footer>
   );

@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 
 /**
  * Responsive horizontal timeline scroller:
+ * - Always starts at scrollLeft = 0 on initial mount so Prehistory & Prehistoric Zambia are 100% in view
  * - Touch swipeable on mobile, Galaxy Fold, and tablets with momentum scrolling
  * - Mouse wheel translates vertical scroll into horizontal scroll on PC
  * - Prev / Next archival controls assist one-handed mobile/Fold & keyboard navigation
@@ -13,6 +14,7 @@ export function TimelineScroller({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    el.scrollLeft = 0;
     const onWheel = (e: WheelEvent) => {
       if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
         el.scrollLeft += e.deltaY;
