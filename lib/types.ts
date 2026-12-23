@@ -100,6 +100,8 @@ export interface Ceremony extends Base {
   community: string;
   location: string;
   season: string;
+  lat: number;
+  lon: number;
 }
 
 export interface Figure extends Base {
@@ -116,6 +118,7 @@ export interface Figure extends Base {
 export interface HistEvent extends Base {
   date: string;
   year: number;
+  sort?: number;
   location: string;
   period: string;
   people: string[];

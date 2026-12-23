@@ -6,6 +6,7 @@ status: draft
 summary: "Multiparty democratic consolidation, three peaceful ruling-party turnovers, economic liberalization and ZCCM privatization, constitutional reforms (1996, 2001 Oasis Forum, 2016, 2025), HIPC debt cancellation and 2020–2025 debt restructuring, the 1993 Gabon Air Disaster and 2012 AFCON triumph, and social and climatic challenges up to 31 December 2025."
 topics:
   - "Third Republic economic liberalization, council-house sales & ZCCM privatization (1991–2001)"
+  - "29 December 1991 Christian Nation declaration, religious transition & freedom of conscience"
   - "Constitutional struggles: 1996 Amendment, 2001 Oasis Forum, 2016 Overhaul & 2025 Act No. 13"
   - "The 1993 Gabon Air Disaster, national football renewal & 2012 AFCON championship"
   - "Mwanawasa's 'New Deal', anti-corruption reforms & 2005–2006 HIPC debt cancellation"

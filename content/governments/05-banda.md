@@ -19,6 +19,7 @@ amendments:
 cabinet:
   - name: "Office of the Vice-President & Ministry of Justice"
     minister: "George Kunda, SC (Nov 2008 – Sep 2011)"
+    figureSlug: "george-kunda"
     period: "2008–2011"
     history: "Senior Counsel and Muchinga MP George Kunda (1956–2012) combined the Vice-Presidency, Leadership of Government Business in the House, and Ministry of Justice—piloting the National Constitutional Conference (NCC) draft bill that fell short of a two-thirds vote in March 2011."
   - name: "Ministry of Finance and National Planning"

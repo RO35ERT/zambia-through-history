@@ -20,11 +20,14 @@ export default async function CommunityPage({ params }: P) {
   const chapters = getAllChapters().filter((ch) => ch.communities.includes(c.slug));
   const places = getPlaces().filter((p) => p.communities.includes(c.slug));
   const figures = getFigures().filter((f) => f.communities.includes(c.slug));
+  const formattedGovernance = c.governance
+    ? c.governance.charAt(0).toUpperCase() + c.governance.slice(1)
+    : "To be researched";
   const facts: [string, string][] = [
     ["Alternative names", c.altNames.join(", ") || "To be researched"],
     ["Language", c.language],
     ["Geographical distribution", c.region],
-    ["Governance (contextual)", c.governance],
+    ["Governance (contextual)", formattedGovernance],
   ];
   return (
     <>

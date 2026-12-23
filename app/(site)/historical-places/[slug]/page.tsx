@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getPlaces, getFigures, getEvents, getCommunities, getAllChapters, find } from "@/lib/content";
+import { getPlaces, getPeriods, getFigures, getEvents, getCommunities, getAllChapters, find } from "@/lib/content";
 import { PageHeader, Prose, Sources, Related, RoutePlates } from "@/components/shared/ui";
 
 type P = { params: Promise<{ slug: string }> };
@@ -11,18 +11,20 @@ export async function generateMetadata({ params }: P) {
 export default async function PlacePage({ params }: P) {
   const p = find(getPlaces(), (await params).slug);
   if (!p) notFound();
+  const periodObj = find(getPeriods(), p.period);
   const people = getFigures().filter((f) => p.people.includes(f.slug) || f.places.includes(p.slug));
   const events = getEvents().filter((e) => p.events.includes(e.slug) || e.places.includes(p.slug));
   const communities = getCommunities().filter((c) => p.communities.includes(c.slug));
   const chapters = getAllChapters().filter((ch) => ch.places.includes(p.slug));
+  const formattedCategory = p.category.charAt(0).toUpperCase() + p.category.slice(1);
   return (
     <>
       <PageHeader title={p.title} intro={p.summary} status={p.status} crumbs={[["Historical Places", "/historical-places/"]]} />
       <dl className="meta-dl">
-        <dt>Type</dt><dd>{p.category}</dd>
-        <dt>Period</dt><dd>{p.period}</dd>
+        <dt>Type</dt><dd>{formattedCategory}</dd>
+        <dt>Period</dt><dd>{periodObj ? periodObj.title : p.period}</dd>
         <dt>Coordinates</dt>
-        <dd>{p.lat}, {p.lon} {p.coordinatesVerified ? "" : "(approximate, not yet verified)"}</dd>
+        <dd className="tabular-nums">{p.lat}, {p.lon} {p.coordinatesVerified ? "" : "(approximate, not yet verified)"}</dd>
       </dl>
       <RoutePlates route={`/historical-places/${p.slug}/`} />
       <Prose html={p.html} />

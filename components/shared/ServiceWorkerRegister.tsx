@@ -175,7 +175,7 @@ export function OfflineArchiveStatus() {
     );
   }
   return (
-    <span className="catalog-ref text-[10px] opacity-80">
+    <span className="catalog-ref text-[10px]">
       First Edition &middot; Prehistory to 31 Dec 2025
     </span>
   );

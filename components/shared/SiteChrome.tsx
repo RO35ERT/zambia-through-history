@@ -39,17 +39,39 @@ export function SiteHeader() {
     if (menuRef.current) menuRef.current.open = false;
   }, [pathname]);
 
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && menuRef.current?.open) {
+        menuRef.current.open = false;
+        menuRef.current.querySelector("summary")?.focus();
+      }
+    };
+    const onPointerDown = (e: MouseEvent) => {
+      const el = menuRef.current;
+      if (el?.open && e.target instanceof Node && !el.contains(e.target)) {
+        el.open = false;
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("mousedown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("mousedown", onPointerDown);
+    };
+  }, []);
+
+  const searchActive = isActive(pathname, "/search/");
+
   return (
-    <header className="sticky top-0 z-[1000] border-b border-[#b9733a]/45 bg-[var(--paper-light)]/95 backdrop-blur-xs">
+    <header className="sticky top-0 z-[1000] border-b border-[var(--rule)]/55 bg-[var(--paper-light)]/95 backdrop-blur-xs">
       <div className="mx-auto flex min-h-[3.25rem] max-w-7xl items-center justify-between gap-2 px-3 sm:px-5 lg:px-8">
         <Link
           href="/"
           prefetch={false}
-          className="mono inline-flex min-h-10 items-center gap-2 py-1 text-sm font-bold no-underline"
-          style={{ color: "#a8531f" }}
+          className="mono inline-flex min-h-10 items-center gap-2.5 py-1 text-sm font-bold text-[var(--rust)] no-underline hover:opacity-90"
         >
-          <span className="border border-[#a8531f] px-1.5 py-0.5 tracking-widest">ZTH</span>
-          <span className="hidden font-serif text-xs font-normal tracking-normal text-[var(--ink-soft)] xl:inline">
+          <span className="border-b-2 border-[var(--rust)] pb-0.5 tracking-widest">ZTH</span>
+          <span className="hidden border-l border-[var(--rule)]/65 pl-2.5 font-serif text-xs font-normal tracking-normal text-[var(--ink-soft)] xl:inline">
             Zambia Through History
           </span>
         </Link>
@@ -80,8 +102,10 @@ export function SiteHeader() {
               <Link
                 href="/search/"
                 prefetch={false}
-                aria-current={isActive(pathname, "/search/") ? "page" : undefined}
-                className="btn inline-flex min-h-8 items-center px-2.5 py-1 text-[11px] no-underline"
+                aria-current={searchActive ? "page" : undefined}
+                className={`btn inline-flex min-h-8 items-center px-2.5 py-1 text-[11px] no-underline ${
+                  searchActive ? "btn-solid" : ""
+                }`}
               >
                 Search
               </Link>
@@ -94,20 +118,45 @@ export function SiteHeader() {
           <Link
             href="/search/"
             prefetch={false}
-            className="mono inline-flex min-h-10 items-center border border-[var(--rule)] bg-[var(--paper)] px-2.5 py-1 text-[11px] uppercase text-[var(--ink)] no-underline"
+            aria-current={searchActive ? "page" : undefined}
+            className={`mono inline-flex min-h-10 items-center border px-2.5 py-1 text-[11px] uppercase no-underline transition-colors ${
+              searchActive
+                ? "border-[var(--ink)] bg-[var(--ink)] font-bold text-[var(--paper-light)]"
+                : "border-[var(--rule)] bg-[var(--paper)] text-[var(--ink)] hover:border-[var(--rust)]"
+            }`}
           >
             Search
           </Link>
           <details ref={menuRef} className="group">
-            <summary className="mono inline-flex min-h-10 cursor-pointer list-none items-center gap-1.5 border border-[var(--ink)] bg-[var(--paper-light)] px-2.5 py-1 text-xs font-bold uppercase text-[var(--ink)] select-none [&::-webkit-details-marker]:hidden">
+            <summary className="mono inline-flex min-h-10 cursor-pointer list-none items-center gap-1.5 border border-[var(--ink)] bg-[var(--paper-light)] px-2.5 py-1 text-xs font-bold uppercase text-[var(--ink)] select-none transition-colors hover:bg-[var(--paper-dark)] [&::-webkit-details-marker]:hidden">
               <span className="group-open:hidden">Menu</span>
               <span className="hidden group-open:inline">Close</span>
-              <span aria-hidden="true" className="text-sm leading-none group-open:hidden">
-                ☰
-              </span>
-              <span aria-hidden="true" className="hidden text-sm leading-none group-open:inline">
-                ✕
-              </span>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 16 16"
+                width="14"
+                height="14"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="square"
+                className="group-open:hidden"
+              >
+                <path d="M2 4h12M2 8h12M2 12h12" />
+              </svg>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 16 16"
+                width="14"
+                height="14"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="square"
+                className="hidden group-open:inline"
+              >
+                <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />
+              </svg>
             </summary>
 
             <nav

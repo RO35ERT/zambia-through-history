@@ -8,6 +8,7 @@ import type {
   Base, Period, PrehistoryChapter, Government, Election, Community, Ceremony, Figure, HistEvent, Place,
 } from "./types";
 import { COMMUNITY_NAMES, slugify } from "./communities-list";
+import { CEREMONY_COORDS } from "./ceremony-coords";
 
 const ROOT = path.join(process.cwd(), "content");
 
@@ -69,7 +70,8 @@ export const getAllChapters = (): PrehistoryChapter[] =>
 export const getPeriods = () => loadDir<Period>("timeline").sort((a, b) => a.order - b.order);
 export const getGovernments = () => loadDir<Government>("governments").sort((a, b) => a.order - b.order);
 export const getFigures = () => loadDir<Figure>("historical-figures").sort(byTitle);
-export const getEvents = () => loadDir<HistEvent>("major-events").sort((a, b) => a.year - b.year);
+export const getEvents = () =>
+  loadDir<HistEvent>("major-events").sort((a, b) => (a.sort ?? a.year) - (b.sort ?? b.year));
 export const getPlaces = () => loadDir<Place>("historical-places").sort(byTitle);
 export const getElections = (): Election[] =>
   JSON.parse(fs.readFileSync(path.join(ROOT, "elections", "elections.json"), "utf8"));
@@ -100,8 +102,10 @@ export function getCeremonies(): Ceremony[] {
     const cdir = path.join(dir, entry, "ceremonies");
     if (!fs.existsSync(cdir)) continue;
     for (const f of fs.readdirSync(cdir).filter((x) => x.endsWith(".md"))) {
-      const c = readMd(path.join(cdir, f), f.replace(/\.md$/, "")) as unknown as Ceremony;
-      out.push({ ...c, community: entry });
+      const slug = f.replace(/\.md$/, "");
+      const c = readMd(path.join(cdir, f), slug) as unknown as Ceremony;
+      const coords = CEREMONY_COORDS[slug] ?? { lat: -13.5, lon: 27.8 };
+      out.push({ ...c, community: entry, lat: c.lat ?? coords.lat, lon: c.lon ?? coords.lon });
     }
   }
   return out.sort(byTitle);

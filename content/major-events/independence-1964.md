@@ -2,6 +2,7 @@
 title: "Independence of Zambia"
 date: "24 October 1964"
 year: 1964
+sort: 1964.81
 location: "Independence Stadium, Lusaka"
 period: e-post-independence
 timeline: true

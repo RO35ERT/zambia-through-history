@@ -8,7 +8,7 @@ summary: "How the Chiluba administration dismantled Second Republic price and fo
 places: [nkana-kitwe, ndola-copperbelt, garden-house-lusaka]
 communities: []
 people: [frederick-chiluba, levy-mwanawasa]
-events: [return-to-multiparty-1991]
+events: [return-to-multiparty-1991, privatization-and-zccm-1992-2000]
 sources:
   - "L. Rakner, Political and Economic Liberalisation in Zambia 1991–2001 (Nordic Africa Institute, 2003)"
   - "A. Fraser & J. Lungu, For Whom the Windfalls? Winners and Losers in the Privatisation of Zambia's Copper Mines (CSTNZ / Civil Society Trade Network of Zambia, 2007)"
@@ -25,7 +25,7 @@ Inheriting external debt exceeding **$7.2 billion**, triple-digit inflation, emp
 
 ## The Presidential Housing Initiative & Sale of Council and Mine Houses (1996)
 
-One of the Chiluba administration's most enduring and socially transformative policies was the **1996 Presidential Directive on the Sale of Council, GovernmentPool, and ZCCM Mine Houses** to sitting tenants at heavily discounted valuations (with older pre-1960 municipal townships transferred virtually free aside from title-processing charges):
+One of the Chiluba administration's most enduring and socially transformative policies was the **1996 Presidential Directive on the Sale of Council, Government Pool, and ZCCM Mine Houses** to sitting tenants at heavily discounted valuations (with older pre-1960 municipal townships transferred virtually free aside from title-processing charges):
 
 - **Empowerment of urban homeowners:** Throughout the colonial and UNIP eras, African urban residence had remained tied to an employer's housing lease; retirement or redundancy meant immediate eviction from mine or council quarters. Overnight, tens of thousands of teachers, civil servants, miners, and pensioners in Lusaka, **[Kitwe](/historical-places/nkana-kitwe/)**, Ndola, Mufulira, Chingola, Luanshya, and Kabwe acquired **registered leasehold title**—creating an enduring urban property-owning middle and working class and providing rental income buffers during redundancy.
 - **Fiscal strain on municipal councils:** Conversely, stripping city and district councils of their recurring housing-rental revenue without compensatory fiscal transfers permanently weakened local government capacity to maintain water, sanitation, and township roads.

@@ -37,6 +37,7 @@ cabinet:
     history: "Seasoned technocrat and former Lima Bank/ZANACO executive Ng'andu Magande re-established multi-year National Development Planning (Vision 2030 & FNDP), maintained strict fiscal discipline to win the April 2005 HIPC / 2006 MDRI cancellation of ~$6.6 billion in external debt, and brought inflation into single digits (8.2% in 2006)."
   - name: "Ministry of Justice and Attorney-General"
     minister: "George Kunda, SC (2002–2008)"
+    figureSlug: "george-kunda"
     period: "2002–2008"
     history: "Former Law Association of Zambia Chairman who became the first jurist to hold both Minister of Justice and Attorney-General concurrently; oversaw the Mung'omba Constitutional Review Commission, the 2007 NCC Act, and landmark London civil recovery litigation against former officials."
   - name: "Ministry of Foreign Affairs"

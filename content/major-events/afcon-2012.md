@@ -6,7 +6,7 @@ location: "Stade d'Angondjé, Libreville, Gabon"
 period: f-through-2025
 timeline: true
 status: draft
-people: [kalusha-bwalya, michael-sata]
+people: [kalusha-bwalya, christopher-katongo, michael-sata]
 places: [heroes-acre-independence-stadium]
 governments: [06-sata]
 summary: "Zambia defeated Côte d'Ivoire 8–7 on sudden-death penalties after a 0–0 draw in Libreville—kilometres from the 1993 Gabon Air Disaster crash site—to claim the nation's first Africa Cup of Nations championship."
@@ -17,7 +17,7 @@ sources:
 ---
 ## Road to Libreville (January–February 2012)
 
-Previously beaten finalists in **1974** (Cairo replay vs. Zaire) and **1994** (Tunis vs. Nigeria, eleven months after the **[Gabon Air Disaster](/major-events/gabon-air-disaster-1993/)**), Zambia entered the **2012 Africa Cup of Nations**—co-hosted by **Equatorial Guinea and Gabon**—under French head coach **Hervé Renard**, assistant coach **Patrice Beaumelle**, and FAZ President **[Kalusha Bwalya](/historical-figures/kalusha-bwalya/)**, captained on the pitch by **Christopher Katongo**:
+Previously beaten finalists in **1974** (Cairo replay vs. Zaire) and **1994** (Tunis vs. Nigeria, eleven months after the **[Gabon Air Disaster](/major-events/gabon-air-disaster-1993/)**), Zambia entered the **2012 Africa Cup of Nations**—co-hosted by **Equatorial Guinea and Gabon**—under French head coach **Hervé Renard**, assistant coach **Patrice Beaumelle**, and FAZ President **[Kalusha Bwalya](/historical-figures/kalusha-bwalya/)**, captained on the pitch by **[Christopher Katongo](/historical-figures/christopher-katongo/)**:
 
 - **Group A (Bata, Equatorial Guinea):** Opened with a stunning **2–1** win over tournament co-favourites **Senegal** (goals by Emmanuel Mayuka and Rainford Kalaba), drew **2–2** on a waterlogged pitch against **Libya** (Mayuka, Katongo), and defeated co-hosts **Equatorial Guinea 1–0** (Katongo) in Malabo to top Group A.
 - **Quarter-Final & Semi-Final (Bata):** Defeated **Sudan 3–0** (Stoppila Sunzu, Christopher Katongo, James Chamanga), then upset four-time champions **Ghana 1–0** on 8 February 2012 courtesy of substitute **Emmanuel Mayuka's** curling 78th-minute strike (after goalkeeper **Kennedy Mweene** saved an early Asamoah Gyan penalty)—earning the flight across to **Libreville** that the 1993 generation had never completed.

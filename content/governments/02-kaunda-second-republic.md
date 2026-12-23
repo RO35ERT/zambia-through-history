@@ -28,6 +28,7 @@ cabinet:
     history: "Created after the 1972 Chona Commission to chair day-to-day Cabinet administration and lead government business in Parliament; held successively by jurists Mainza Chona and Daniel Lisulo, agronomist Elijah Mudenda, former UP oppositionist Nalumino Mundia, educator Kebby Musokotwane, and Army Commander Gen. Malimba Masheke."
   - name: "Secretary-General of the Party (de facto Deputy Head of State)"
     minister: "Alexander Grey Zulu (1973–1978; 1985–1991)"
+    figureSlug: "alexander-grey-zulu"
     period: "1973–1991"
     successor: "Mainza M. Chona (1978–1981); Humphrey Mulemba (1981–1985)"
     deputies: ["Members of the UNIP Central Committee chairing Sub-Committees shadowing Cabinet ministries"]

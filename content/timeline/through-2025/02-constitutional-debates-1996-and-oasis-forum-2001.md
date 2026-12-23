@@ -8,7 +8,7 @@ summary: "The December 1991 Christian Nation declaration, the contentious 1996 c
 places: [freedom-statue-lusaka, garden-house-lusaka]
 communities: []
 people: [frederick-chiluba, kenneth-kaunda, levy-mwanawasa]
-events: [return-to-multiparty-1991]
+events: [return-to-multiparty-1991, christian-nation-declaration-1991]
 sources:
   - "Constitution of Zambia (Amendment) Act, No. 18 of 1996"
   - "Report of the Mwanakatwe Constitutional Review Commission (Lusaka: Government Printer, 1995)"
@@ -18,7 +18,7 @@ sources:
 ---
 ## The 1991 "Christian Nation" Declaration
 
-On **29 December 1991**—less than two months after his inauguration—**[President Frederick Chiluba](/historical-figures/frederick-chiluba/)** stood on the pillars of State House in Lusaka and declared Zambia a **"Christian Nation"** committed to governing by biblical righteousness while pledging tolerance toward all other faiths. Made without prior Cabinet or parliamentary debate, the declaration drew mixed initial theological and legal reactions from the **Zambia Episcopal Conference (ZEC)**, **Christian Council of Zambia (CCZ)**, and **Evangelical Fellowship of Zambia (EFZ)**, before being formally inscribed into the **Preamble of the Constitution of Zambia (Amendment) Act, No. 18 of 1996** alongside explicit Bill of Rights guarantees of freedom of conscience and worship.
+On **29 December 1991**—less than two months after his inauguration—**[President Frederick Chiluba](/historical-figures/frederick-chiluba/)** stood on the pillars of State House in Lusaka and declared Zambia a **"Christian Nation"** committed to governing by biblical righteousness while pledging tolerance toward all other faiths. Situated within a century-long religious transition from pre-colonial African traditional religions (*Lesa*, *Leza*, *Nyambe*, *Mulungu*, ancestral veneration, and territorial shrines) through nineteenth-century missionary schooling, African-initiated churches, and post-independence *Zambian Humanism*, the State House proclamation was made without prior Cabinet or parliamentary debate. It drew mixed initial theological and legal reactions from the **Zambia Episcopal Conference (ZEC)**, **Christian Council of Zambia (CCZ)**, and **Evangelical Fellowship of Zambia (EFZ)**, before being formally inscribed into the **Preamble of the Constitution of Zambia (Amendment) Act, No. 18 of 1996** alongside explicit Bill of Rights guarantees of freedom of conscience and worship. Read the full account and pre-colonial-to-1991 spiritual history in [Declaration of Zambia as a Christian Nation (29 December 1991)](/major-events/christian-nation-declaration-1991/).
 
 ## Early MMD Fractures and the 1996 Constitutional Crisis
 

@@ -16,11 +16,11 @@ export default function GovernmentsPage() {
       />
       <div className="grid gap-4 md:grid-cols-2">
         {govs.map((g) => (
-          <article key={g.slug} className="index-card flex flex-col gap-3.5 p-3.5 min-[400px]:flex-row min-[400px]:gap-4 sm:p-4">
+          <article key={g.slug} className="index-card flex flex-col gap-3.5 p-3.5 min-[360px]:flex-row min-[360px]:gap-4 sm:p-4">
             {g.presidentImage && (
               <Link prefetch={false}
                 href={`/timeline/governments/${g.slug}/`}
-                className="flex h-28 w-24 shrink-0 items-center justify-center border border-[var(--rule)] bg-[#241d16] p-1 sm:h-32 sm:w-28"
+                className="flex h-26 w-22 shrink-0 items-center justify-center border border-[var(--rule)] bg-[#241d16] p-1 sm:h-32 sm:w-28"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img

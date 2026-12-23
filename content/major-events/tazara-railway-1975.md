@@ -2,6 +2,7 @@
 title: "Completion of the TAZARA (Uhuru) Railway"
 date: "October 1975 (official handover July 1976)"
 year: 1975
+sort: 1975.8
 location: "New Kapiri Mposhi (Zambia) to Dar es Salaam (Tanzania)"
 period: e-post-independence
 timeline: false

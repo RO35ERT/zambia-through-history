@@ -7,7 +7,7 @@ import { resolveSourceLink } from "@/lib/source-links";
 
 export function ArchivalPlate({ plate, compact = false }: { plate: ArchivalPlateItem; compact?: boolean }) {
   return (
-    <figure className={`archival-plate ${compact ? "" : "my-6 max-w-2xl"}`}>
+    <figure tabIndex={0} className={`archival-plate ${compact ? "" : "my-6 max-w-2xl"}`}>
       <div className="archival-plate-frame">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -57,12 +57,19 @@ export function PageHeader({ title, intro, status, crumbs }: {
 }) {
   return (
     <header className="mb-6 border-b-4 border-double border-[var(--ink)] pb-4 sm:mb-8 sm:pb-5">
-      <p className="catalog-ref">
-        {crumbs?.length ? crumbs.map(([label, href]) => (
-          <span key={href}><Link href={href} prefetch={false}>{label}</Link> &rsaquo; </span>
-        )) : "Collection"}
-      </p>
-      <div className="mt-1.5 flex flex-wrap items-start justify-between gap-2.5 sm:gap-3">
+      {crumbs && crumbs.length > 0 && (
+        <nav aria-label="Breadcrumb" className="catalog-ref mb-1.5">
+          {crumbs.map(([label, href]) => (
+            <span key={href}>
+              <Link href={href} prefetch={false} className="hover:underline">
+                {label}
+              </Link>{" "}
+              <span aria-hidden="true">&rsaquo;</span>{" "}
+            </span>
+          ))}
+        </nav>
+      )}
+      <div className="flex flex-wrap items-start justify-between gap-2.5 sm:gap-3">
         <h1 className="min-w-0 font-serif text-2xl leading-tight font-bold break-words sm:text-3xl md:text-4xl">{title}</h1>
         {status && <StatusBadge status={status} />}
       </div>
@@ -81,9 +88,9 @@ export function Sources({ sources }: { sources: string[] }) {
     <section className="index-card mt-10 p-4" aria-labelledby="sources">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 id="sources" className="catalog-ref">Sources &amp; external verification</h2>
-        <span className="catalog-ref text-[10px] opacity-80">Select any source to verify in external archive or catalog &nearr;</span>
+        <span className="catalog-ref text-[10px]">Select any source to verify in external archive or catalog &nearr;</span>
       </div>
-      <ul className="mt-3 space-y-2.5 pl-0 list-none text-sm text-stone-800">
+      <ul className="mt-3 space-y-2.5 pl-0 list-none text-sm text-[var(--ink)]">
         {sources.map((s) => {
           const resolved = resolveSourceLink(s);
           return (
@@ -141,8 +148,8 @@ export function Related({ title, items }: { title: string; items: { href: string
 export function Card({ href, title, children }: { href: string; title: string; children?: ReactNode }) {
   return (
     <Link href={href} prefetch={false} className="index-card p-4">
-      <h3 className="font-serif text-lg font-bold">{title}</h3>
-      {children && <div className="mt-1 text-sm text-stone-700">{children}</div>}
+      <h3 className="font-serif text-lg font-bold text-[var(--ink)]">{title}</h3>
+      {children && <div className="mt-1 text-sm text-[var(--ink-soft)]">{children}</div>}
     </Link>
   );
 }

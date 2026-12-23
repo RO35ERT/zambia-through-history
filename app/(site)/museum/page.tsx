@@ -73,7 +73,11 @@ const NATIONAL_MUSEUMS = [
   {
     name: "Moto Moto Museum (founded 1974 by Fr. Jean-Jacques Corbeil)",
     city: "Mbala, Northern Province",
-    focus: "Renowned northern ethnographic, initiation (*chisungu*), musical-instrument, Bemba/Mambwe/Lungu material-culture, and Kalambo Basin prehistoric collections.",
+    focus: (
+      <>
+        Renowned northern ethnographic, initiation (<em>chisungu</em>), musical-instrument, Bemba/Mambwe/Lungu material-culture, and Kalambo Basin prehistoric collections.
+      </>
+    ),
   },
   {
     name: "Lusaka National Museum (opened October 1996)",
@@ -133,8 +137,8 @@ export default function MuseumPage() {
       </div>
 
       <section className="mt-12">
-        <p className="catalog-ref">Physical Repositories in Zambia</p>
-        <h2 className="mt-1 font-serif text-2xl font-bold">National &amp; Community Museums Directory</h2>
+        <h2 className="font-serif text-2xl font-bold">National &amp; Community Museums Directory</h2>
+        <p className="catalog-ref mt-1">Physical Repositories in Zambia</p>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           {NATIONAL_MUSEUMS.map((m) => (
             <div key={m.name} className="index-card p-4">
