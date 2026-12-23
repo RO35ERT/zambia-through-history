@@ -2,8 +2,8 @@
 // Once synced on initial visit, all 278 HTML pages, search-index.json, CSS/JS bundles,
 // and 35 WebP archival/cabinet images work 100% offline until browser cache is cleared.
 
-const CACHE_STATIC = "zth-static-v2";
-const CACHE_PAGES = "zth-pages-v2";
+const CACHE_STATIC = "zth-static-v3";
+const CACHE_PAGES = "zth-pages-v3";
 let syncInFlight = false;
 
 function normalizePagePath(pathname) {
@@ -118,6 +118,8 @@ async function runFullArchiveSync(extraStaticUrls = []) {
       "/search/",
       "/tribes/",
       "/tribes/lozi/",
+      "/tribes/ceremonies/",
+      "/tribes/societies/",
       "/historical-places/",
       "/timeline/governments/08-hichilema/",
     ]);

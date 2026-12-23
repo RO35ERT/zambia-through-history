@@ -32,12 +32,12 @@ function collectLoadedStaticBundles(): string[] {
 }
 
 const STORAGE_KEY = "zth-offline-version";
-const CURRENT_VERSION = "zth-2025-ed-v2";
+const CURRENT_VERSION = "zth-2025-ed-v3";
 
 export function OfflineArchiveStatus() {
   const [status, setStatus] = useState<"idle" | "syncing" | "ready" | "offline" | "offer2g">("idle");
   const [pct, setPct] = useState<number>(0);
-  const [pageCount, setPageCount] = useState<number>(278);
+  const [pageCount, setPageCount] = useState<number>(450);
 
   const triggerSync = useCallback(async () => {
     if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) return;
@@ -90,7 +90,7 @@ export function OfflineArchiveStatus() {
       try {
         await navigator.serviceWorker.register("/sw.js");
         // Verify if CacheStorage actually still holds the pages (survives until user clears browser cache)
-        const hasCache = "caches" in window && (await caches.has("zth-pages-v2"));
+        const hasCache = "caches" in window && (await caches.has("zth-pages-v3"));
         const savedVersion = localStorage.getItem(STORAGE_KEY);
 
         if (!navigator.onLine) {
@@ -103,7 +103,7 @@ export function OfflineArchiveStatus() {
           const reg = await navigator.serviceWorker.ready;
           const bundles = collectLoadedStaticBundles();
           if (bundles.length && "caches" in window) {
-            const sc = await caches.open("zth-static-v2");
+            const sc = await caches.open("zth-static-v3");
             bundles.forEach((b) => {
               sc.match(b).then((h) => {
                 if (!h) return sc.add(b).catch(() => {});

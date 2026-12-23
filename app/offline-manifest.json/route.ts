@@ -63,7 +63,7 @@ export function GET() {
   ];
 
   return Response.json({
-    version: "zth-2025-ed-v2",
+    version: "zth-2025-ed-v3",
     totalPages: pages.length,
     pages,
     assets,
