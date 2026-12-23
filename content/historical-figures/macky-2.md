@@ -19,6 +19,6 @@ sources:
 ---
 ## Copperbelt Voice and the *Kopala Swag* Movement
 
-Born in **[Chingola](/historical-places/chingola-nchanga-mine/)** on the Copperbelt, **Mulaza Kaira ("Macky 2")** became the standard-bearer of Copperbelt urban youth culture. Mixing sharp Town Bemba storytelling, self-taught studio production, and catchy hooks on breakout tracks such as *"I Declare"*, *"Ndimupondo"*, *"Lolo Lolo"*, and *"Ghetto President"*, Macky 2 founded the **Kopala Swag** collective—turning pride in Copperbelt identity into a national movement alongside his younger brother **[Chef 187](/historical-figures/chef-187/)** and friendly Lusaka rival **[Slapdee](/historical-figures/slapdee/)**.
+Born in **[Chingola](/historical-places/chingola-nchanga-mine/)** on the Copperbelt, **Mulaza Kaira ("Macky 2")** became the standard-bearer of Copperbelt urban youth culture. Mixing sharp Town Bemba storytelling, self-taught studio production, and catchy hooks on breakout tracks such as *"I Declare"*, *"Ndimupondo"*, *"Lolo Lolo"*, and *"Ghetto President"*, Macky 2 founded the **Kopala Swag** collective—turning pride in Copperbelt identity into a national movement alongside his younger brother **Chef 187** and friendly Lusaka rival **[Slapdee](/historical-figures/slapdee/)**.
 
 Winning major Zambian Music Awards, representing Zambia to the finals of *Big Brother Africa* (2014), and founding the **Macky 2 Hope Foundation** supporting vulnerable children, he helped anchor the 2005–2025 golden age of Zambian hip-hop.
