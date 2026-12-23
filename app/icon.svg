@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="sealBg" cx="50%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#8f3818"/>
+      <stop offset="100%" stop-color="#61220c"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Copper-rust archival seal base -->
+  <rect width="512" height="512" rx="96" fill="url(#sealBg)"/>
+
+  <!-- Inner parchment border -->
+  <rect x="34" y="34" width="444" height="444" rx="68" fill="none" stroke="#ece1c6" stroke-width="10" stroke-opacity="0.9"/>
+
+  <!-- Stylized Zambian Fish Eagle crest in antique gold -->
+  <path
+    d="M256 80
+       C266 80 272 88 273 98
+       C298 86 332 80 374 90
+       C344 102 322 114 294 122
+       C280 126 268 130 256 138
+       C244 130 232 126 218 122
+       C190 114 168 102 138 90
+       C180 80 214 86 239 98
+       C240 88 246 80 256 80 Z"
+    fill="#e8b85a"
+  />
+
+  <!-- Classic bold archival serif Z monogram -->
+  <path
+    d="M150 166
+       H362
+       V198
+       L214 342
+       H324
+       C336 342 344 334 346 314
+       H364
+       V378
+       H148
+       V346
+       L296 202
+       H188
+       C176 202 168 210 166 230
+       H150
+       Z"
+    fill="#f5edd8"
+  />
+
+  <!-- Zambian heritage archival bar (green, ink black, copper) -->
+  <rect x="136" y="414" width="74" height="20" rx="5" fill="#2a7a42"/>
+  <rect x="219" y="414" width="74" height="20" rx="5" fill="#1f1a14"/>
+  <rect x="302" y="414" width="74" height="20" rx="5" fill="#e08428"/>
+</svg>
